@@ -1,0 +1,90 @@
+{
+  "status": "method_locked",
+  "method_name": "Frozen-shared causal comparison for QNLI PFM",
+  "primary_claim": "PFM protects an inactive task because peer-task training moves the shared shared-private LoRA substrate; private-only functional maintenance compensates that measured shared-function drift.",
+  "prior_evidence": "The main three-seed comparison established recovery and locality but did not distinguish compensation for shared change from generic private replay.",
+  "required_information_flow_nodes": [
+    "same_seed_post_initial_training_residual_parent",
+    "fixed_qnli_train_anchor_rows",
+    "same_seed_post_initial_training_teacher_logits",
+    "identical_peer_interference_stream_within_causal_pair",
+    "ordinary_or_frozen_shared_interference_intervention",
+    "isolated_qnli_private_A_B_maintenance",
+    "heldout_function_drift_probe",
+    "ordinary_shared_private_lora_inference"
+  ],
+  "required_inference_inputs": [
+    "input_ids",
+    "attention_mask",
+    "task_id"
+  ],
+  "forbidden_artifacts": [
+    "validation_or_test_labels_for_training_or_model_selection",
+    "different_parent_within_a_causal_pair",
+    "different_interference_rows_or_order_within_a_causal_pair",
+    "post_hoc_drift_threshold_selection",
+    "changed_anchor_rows_temperature_lr_or_maintenance_interval",
+    "peer_private_or_shared_updates_during_private_maintenance",
+    "using_checkpoint_accuracy_as_the_only_shared_drift_measure"
+  ],
+  "allowed_old_artifacts": {
+    "main_pfm_aggregate": "prerequisite_and_analysis_reference",
+    "same_seed_post_initial_training_checkpoint": "initialization",
+    "same_seed_post_initial_training_teacher_logits": "train_only_teacher",
+    "qnli_training_rows": "train_only",
+    "first_512_qnli_validation_rows": "analysis_only_function_drift_probe"
+  },
+  "primary_target": "KL divergence to same-seed frozen post-initial_training QNLI teacher logits on deterministic train-only anchors",
+  "auxiliary_targets": [
+    "QNLI heldout retention accuracy",
+    "heldout margin RMSE to the post-initial_training function",
+    "heldout KL to the post-initial_training function",
+    "seven-peer paper-metric average"
+  ],
+  "final_prediction_columns": [
+    "qnli_active_accuracy",
+    "qnli_private_knockout_accuracy",
+    "active_margin_rmse",
+    "uncompensated_margin_rmse",
+    "active_kl_to_initial_training",
+    "uncompensated_kl_to_initial_training",
+    "non_qnli_paper_average"
+  ],
+  "required_controls": [
+    "ordinary_noop",
+    "ordinary_private_kd",
+    "frozen_noop",
+    "frozen_private_kd"
+  ],
+  "locked_schedule": {
+    "model_seeds": [
+      42,
+      43
+    ],
+    "data_seed": 42,
+    "anchor_rows": 256,
+    "drift_probe_rows": 512,
+    "maintenance_interval_optimizer_steps": 64,
+    "maintenance_updates": 32,
+    "maintenance_effective_batch_size": 32,
+    "temperature": 2.0,
+    "maintenance_lr": 6e-05,
+    "interference_optimizer_steps": 2048,
+    "interference_checkpoints": [
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "success_criterion": {
+    "ordinary_private_kd_gain_over_noop_min": 0.05,
+    "frozen_private_kd_absolute_gain_max": 0.01,
+    "frozen_to_ordinary_gain_ratio_max": 0.25,
+    "frozen_uncompensated_drift_ratio_max": 0.1,
+    "drift_to_kl_recovery_spearman_min": 0.6,
+    "same_stream_and_shared_trajectory_within_pair": true,
+    "seed_consistency": "2/2"
+  },
+  "hard_stop": "Failure of either the frozen-shared prediction or the drift-dose prediction blocks the shared-change compensation claim and the later stream-composition analysis."
+}

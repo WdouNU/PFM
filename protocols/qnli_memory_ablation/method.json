@@ -1,0 +1,92 @@
+{
+  "status": "method_locked",
+  "experiment": "qnli_memory_ablation",
+  "paper_role": "post-hoc sensitivity and same-checkpoint causal ablation",
+  "primary_questions": [
+    "How does PFM generalization change with the number of unique train-only anchors when total replay exposure is fixed?",
+    "Under an identical private-only parameter mask, how much of the result is attributable to the maintenance loss?"
+  ],
+  "shared_constraints": {
+    "model_seeds": [
+      42,
+      43,
+      44
+    ],
+    "data_seed": 42,
+    "initialization": "same-seed locked post-initial-training checkpoint",
+    "later_task_stream": "same deterministic target-excluded GLUE stream",
+    "updated_parameters": "QNLI private LoRA A/B only",
+    "frozen_during_maintenance": [
+      "shared parameters",
+      "task head",
+      "task-conditioned mixing",
+      "all non-QNLI private parameters"
+    ],
+    "maintenance_lr": 6e-05,
+    "maintenance_effective_batch_rows": 32,
+    "temperature": 2.0,
+    "evaluation_rows": {
+      "anchor": "the selected train-only memory rows",
+      "unseen_train": "512 fixed QNLI train rows outside the maximum 1024-row memory",
+      "validation": "the same deterministic first 2048 official QNLI validation rows"
+    }
+  },
+  "studies": {
+    "memory_curve": {
+      "arms": [
+        "private_kd",
+        "no_maintenance"
+      ],
+      "formal_private_kd_memory_sizes": [
+        16,
+        64,
+        256,
+        1024
+      ],
+      "noop_reference_memory_size": 1024,
+      "nested_memory": "16 is a strict subset of 64, which is a strict subset of the previously specified 256, which is a strict subset of 1024",
+      "maintenance_interval_optimizer_steps": 32,
+      "maintenance_updates": 64,
+      "total_replay_example_presentations": 2048,
+      "locked_inference": "The 256-row set is exactly the original set; smaller sets are deterministic subsets and 1024 is a deterministic extension.",
+      "blocked_inference": "No memory size may be selected post hoc to replace the paper default."
+    },
+    "loss_decomposition": {
+      "arms": [
+        "private_kd",
+        "private_label",
+        "private_kd_ce",
+        "private_mse"
+      ],
+      "anchor_rows": 256,
+      "maintenance_interval_optimizer_steps": 64,
+      "maintenance_updates": 32,
+      "total_replay_example_presentations": 1024,
+      "objectives": {
+        "private_kd": "temperature-2 KL from initial logits",
+        "private_label": "ground-truth cross entropy",
+        "private_kd_ce": "0.5 times temperature-2 KL plus 0.5 times cross entropy on each draw",
+        "private_mse": "raw-logit mean squared error"
+      },
+      "related_protocol": "Online private/full DER++-objective controls are isolated in protocols/qnli_locality_controls."
+    }
+  },
+  "required_outputs": [
+    "target validation accuracy",
+    "anchor initial-output KL and agreement",
+    "unseen-train initial-output KL and agreement",
+    "validation initial-output KL and agreement",
+    "KL recovery fraction relative to paired no maintenance",
+    "accuracy recovery fraction relative to initial training and paired no maintenance",
+    "maintenance rows, calls, tokens, wall time, CUDA time, peak memory, and updated parameter count",
+    "maintenance-local parameter and peer-output isolation audits"
+  ],
+  "forbidden_artifacts": [
+    "validation or test outcomes used for anchor selection",
+    "different checkpoints or later-task streams across arms",
+    "non-nested memory rows",
+    "changing total replay exposure across memory sizes",
+    "allowing maintenance gradients into shared, head, routing, or other-task parameters",
+    "selecting a best loss or memory size after observing validation results"
+  ]
+}

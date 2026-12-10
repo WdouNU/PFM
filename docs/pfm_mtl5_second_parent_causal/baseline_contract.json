@@ -1,0 +1,37 @@
+{
+  "aggregation_policy": "paired per seed, then unweighted three-seed mean; source-blocked seeds are excluded from retention interpretation and block confirmation",
+  "allowed_claim": "architecture-local causal replication only",
+  "baseline_name": "normal_noop",
+  "blocked_claims": [
+    "official MTL5 or MoCL benchmark superiority",
+    "universal continual-learning superiority",
+    "PFM superiority over DER++"
+  ],
+  "comparison_tier": "same_parent_same_stream_second_topology_causal_p0",
+  "display_name": "No maintenance on evolving shared LoRA",
+  "expected_locked_metric": {
+    "seed42_normal_noop_agnews": 0.7890625,
+    "seed42_normal_pfm_kd_agnews": 0.8544921875,
+    "seed43_normal_noop_agnews": 0.7197265625,
+    "seed43_normal_pfm_kd_agnews": 0.8564453125
+  },
+  "final_results": "artifacts/bert_replication/reference.json",
+  "historical_provenance_status": "locked_reproduced_for_seed42_seed43; seed44_pending",
+  "metric_definition": "classification accuracy",
+  "prediction_column": "AGNews official-test logits",
+  "provenance_status": "final_three_seed_results_verified_in_release",
+  "row_universe": "256 pinned official-test rows per AGNews class",
+  "source_artifact": "seed-specific post-acquisition parent plus deterministic MTL5 peer stream",
+  "source_batch_seed42_seed43": "${BERT_SOURCE_ROOT}",
+  "source_batch_seed44": "generated once inside the new batch with the unchanged locked acquisition configuration",
+  "split_policy": "640 fit and 128 train-cal rows per class from the pinned normalized train set; official test never selects checkpoints or hyperparameters",
+  "status": "baseline_locked",
+  "target_column": "label_id",
+  "tasks": [
+    "agnews",
+    "yelp",
+    "amazon",
+    "yahoo",
+    "dbpedia"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "method_locked",
+  "experiment": "tweeteval6_all_target_drift_census",
+  "primary_claim": "Estimate how often target-excluded peer training causes harmful shared-substrate drift across the complete TweetEval-6 task universe, and measure PFM recovery without selecting positive targets.",
+  "old_effective_signal": "Target-selected QNLI, Emotion, and Irony initial_training-to-overwrite results.",
+  "required_information_flow_nodes": [
+    "deterministic_train_only_four_way_split",
+    "target_only_initial_training",
+    "same_parent_target_excluded_peer_stream",
+    "compute_matched_no_maintenance",
+    "target_private_kd_maintenance",
+    "all_cell_aggregation"
+  ],
+  "required_inference_inputs": [
+    "TweetEval text tokens",
+    "known TweetEval task identity"
+  ],
+  "forbidden_artifacts": [
+    "TweetEval test text or labels",
+    "validation-selected target inclusion",
+    "validation-selected peer mixture",
+    "positive-only PFM execution",
+    "dropping source-weak cells from the unconditional denominator"
+  ],
+  "allowed_old_artifacts": {
+    "TweetEval train-only initial_training logits": "train_only_teacher",
+    "post-initial_training checkpoint": "initialization",
+    "TweetEval validation labels": "analysis_only",
+    "existing Emotion and Irony results": "analysis_only"
+  },
+  "primary_target": "Unconditional prevalence of harmful target drift over all 36 target-seed-mixture cells.",
+  "auxiliary_targets": [
+    "source-competent harmful-drift prevalence",
+    "PFM recovery magnitude and recovery fraction",
+    "cross-fitted train-fold drift versus validation recovery Spearman association",
+    "PFM-minus-no_maintenance peer-function delta",
+    "held-out initial_training-to-no_maintenance and initial_training-to-PFM output KL",
+    "held-out initial_training prediction agreement and centered-logit correlation",
+    "count of cells with score recovery but no initial_training-KL recovery"
+  ],
+  "secondary_function_analysis": {
+    "status": "locked_before_complete_aggregate_inspection",
+    "training_cost": "zero_new_training",
+    "row_universe": "the same official validation rows saved for initial_training, no_maintenance, and private_kd in every cell",
+    "metrics": [
+      "initial_training_to_candidate_kl",
+      "prediction_agreement",
+      "centered_logit_correlation",
+      "score_recovery_but_nonpositive_kl_recovery"
+    ],
+    "claim_limit": "Score recovery is not interpreted as initial_training-function restoration unless held-out output fidelity also improves."
+  },
+  "final_prediction_columns": [
+    "post_initial_training_target_logits",
+    "noop_target_logits",
+    "pfm_target_logits",
+    "peer_validation_logits"
+  ],
+  "required_controls": [
+    "same-parent compute-matched no_maintenance",
+    "same-parent private_kd",
+    "proportional peer mixture",
+    "uniform peer mixture",
+    "three independently ordered model/data seeds"
+  ],
+  "success_criterion": "This is a descriptive census, not a positive-result gate. All 36 planned cells must be reported. No target, seed, mixture, or PFM result may be removed because initial_training, drift, or recovery is weak."
+}

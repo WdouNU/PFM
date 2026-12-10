@@ -1,0 +1,41 @@
+{
+  "status": "data_locked",
+  "dataset": "CardiffNLP TweetEval",
+  "task_universe": [
+    "emotion",
+    "hate",
+    "irony",
+    "offensive",
+    "sentiment",
+    "stance"
+  ],
+  "excluded_task": "emoji, because its 20-class emoji-token output and label semantics require a different head/evaluation protocol than the six text-label classification tasks audited for the existing shared/private runner",
+  "allowed_splits": [
+    "train",
+    "validation"
+  ],
+  "forbidden_splits": [
+    "test"
+  ],
+  "locked_file_manifest_sha256": "a076673ecd625eec802a1a8527ecf69cf7ba1d038614c959b7f422b6af68c46b",
+  "target_train_partition": "deterministic class-stratified 70/10/10/10",
+  "train_validation_decontamination": "for every task, before target selection, drop train rows whose normalized text hash appears in official validation; validation remains unchanged; test is never opened",
+  "expected_train_validation_overlap_unique_hashes": {
+    "emotion": 0,
+    "hate": 2,
+    "irony": 0,
+    "offensive": 6,
+    "sentiment": 0,
+    "stance": 2
+  },
+  "peer_mixtures": {
+    "proportional": "exact microbatch counts apportioned by peer train batch counts",
+    "uniform": "exact microbatch counts apportioned equally across all five peers"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "test_access": false
+}

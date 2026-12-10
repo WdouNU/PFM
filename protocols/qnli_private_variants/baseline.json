@@ -1,0 +1,25 @@
+{
+  "status": "baseline_locked",
+  "baseline_name": "qnli_same_parent_private_kd_ce_reference",
+  "source_artifacts": {
+    "reference_aggregate": "unbundled_source_artifact",
+    "reference_aggregate_sha256": "b4ec326da685b207eb9e07197d4d5741d3561b82b4376cdc5c66e63ca57b62a7",
+    "reference_per_seed": "unbundled_source_artifact",
+    "reference_per_seed_sha256": "e348726f90d8095880a935c856f2c89c8ce1952e0501ce62f08575c7029e117b",
+    "locked_legacy_controls": "unbundled_source_artifact",
+    "locked_legacy_controls_sha256": "89e9be48250792cb942fb264bc34136270c6953d008bbe9d2ddb06a97452f803",
+    "seed42_parent": "unbundled_source_artifact",
+    "seed43_parent": "unbundled_source_artifact",
+    "seed44_parent": "unbundled_source_artifact"
+  },
+  "reference_arm": "private_kd_ce",
+  "prediction_column": "new_arms_per_seed.csv rows where arm=private_kd_ce",
+  "target_column": "official GLUE labels",
+  "row_universe": "deterministic first 2048 official validation rows",
+  "split_policy": "official GLUE train/validation; target memory is train-only",
+  "aggregation_policy": "paired within seed before three-seed mean and standard deviation",
+  "metric_definition": "QNLI accuracy, initial-output KL/agreement, and official paper metric for each non-QNLI task",
+  "provenance_status": "locked_reproduced",
+  "allowed_claim": "same-parent loss-only and timing-only comparisons within the QNLI target-absent protocol",
+  "blocked_claim": "not an official continual-learning benchmark, official DER++ reproduction, or universal objective ranking"
+}

@@ -1,0 +1,26 @@
+{
+  "anchors": 256,
+  "calibration_rows_per_class": 128,
+  "fit_rows_per_class": 640,
+  "later_main_steps": 5440,
+  "maintenance_interval": 64,
+  "maintenance_updates": 85,
+  "model": "google-bert/bert-base-uncased",
+  "no_op": "same maintenance forward/backward passes, no optimizer step; not equal total compute",
+  "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "stored_outputs": "numeric logits and labels, hashed row IDs; no input text or checkpoints",
+  "tasks": [
+    "agnews",
+    "yelp",
+    "amazon",
+    "yahoo",
+    "dbpedia"
+  ],
+  "test_rows": 1024,
+  "test_rows_per_class": 256
+}

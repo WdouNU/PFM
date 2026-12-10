@@ -1,0 +1,15 @@
+{
+  "status": "baseline_locked",
+  "experiment": "qnli_s1_to_s0_rollback",
+  "baseline_name": "seed-matched QNLI post-interference endpoint",
+  "display_name": "No maintenance (S1)",
+  "source_artifact": "Each seed uses the no-maintenance endpoint and seed-matched post-initial_training checkpoint produced by the main QNLI PFM workflow.",
+  "prediction_column": "post-interference task logits",
+  "target_column": "official GLUE validation labels",
+  "row_universe": "deterministic first at most 2048 official validation rows per task",
+  "split_policy": "official GLUE train/validation splits; validation is evaluation-only",
+  "aggregation_policy": "per-seed metrics followed by the arithmetic mean over seeds 42, 43, and 44",
+  "provenance_status": "locked_reproduced",
+  "allowed_claim": "The S0 rollback and no-maintenance endpoint may be compared as a deterministic checkpoint intervention on the same model and rows.",
+  "blocked_claim": "The rollback comparison does not reproduce frozen-shared training and does not estimate the effect of a separately retrained versioned model."
+}

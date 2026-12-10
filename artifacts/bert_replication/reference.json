@@ -1,0 +1,44 @@
+{
+  "42": {
+    "accuracy": {
+      "frozen_noop": 0.89453125,
+      "frozen_pfm_kd": 0.896484375,
+      "normal_noop": 0.7890625,
+      "normal_pfm_kd": 0.8544921875
+    },
+    "acquisition_accuracy": 0.89453125,
+    "component_swap_max_logit_errors": {
+      "forward_vs_noop": 0.0,
+      "private_repair_vs_pfm": 0.0,
+      "reverse_vs_acquisition": 0.0
+    }
+  },
+  "43": {
+    "accuracy": {
+      "frozen_noop": 0.8857421875,
+      "frozen_pfm_kd": 0.892578125,
+      "normal_noop": 0.7197265625,
+      "normal_pfm_kd": 0.8564453125
+    },
+    "acquisition_accuracy": 0.8857421875,
+    "component_swap_max_logit_errors": {
+      "forward_vs_noop": 0.0,
+      "private_repair_vs_pfm": 0.0,
+      "reverse_vs_acquisition": 0.0
+    }
+  },
+  "44": {
+    "accuracy": {
+      "frozen_noop": 0.8974609375,
+      "frozen_pfm_kd": 0.892578125,
+      "normal_noop": 0.76171875,
+      "normal_pfm_kd": 0.873046875
+    },
+    "acquisition_accuracy": 0.8974609375,
+    "component_swap_max_logit_errors": {
+      "forward_vs_noop": 0.0,
+      "private_repair_vs_pfm": 0.0,
+      "reverse_vs_acquisition": 0.0
+    }
+  }
+}

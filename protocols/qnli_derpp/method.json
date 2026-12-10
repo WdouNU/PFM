@@ -1,0 +1,121 @@
+{
+  "status": "method_locked",
+  "experiment_name": "faithful_derpp_lora_qnli",
+  "scientific_question": "Under the same pretrained initialization and identical QNLI-initial_training to seven-peer-overwrite stream, does PFM provide a better target-retention, peer-no-harm, and resource tradeoff than a faithful algorithmic port of DER++ to the same shared-private LoRA topology?",
+  "method_under_test": "PFM redirects train-only label or cached-logit maintenance into the pre-existing QNLI-private A/B memory while leaving the shared and peer pathways unchanged during maintenance.",
+  "required_arms": [
+    "sequential_shared_private_lora",
+    "derpp_native",
+    "derpp_budget_matched",
+    "pfm_label",
+    "pfm_kd"
+  ],
+  "new_training_arms": [
+    "derpp_native",
+    "derpp_budget_matched"
+  ],
+  "reused_locked_arms": {
+    "sequential_shared_private_lora": "no_maintenance",
+    "pfm_label": "private_label",
+    "pfm_kd": "private_kd"
+  },
+  "official_derpp_identity": {
+    "repository": "https://github.com/aimagelab/mammoth",
+    "audited_commit": "e75a491c69fd729edeb01431afb753d9157d9a81",
+    "license": "MIT",
+    "inspected_algorithm_file": "models/derpp.py",
+    "inspected_buffer_file": "utils/buffer.py",
+    "required_semantics": [
+      "online_reservoir_insertion",
+      "pre_update_raw_logits",
+      "two_independently_sampled_replay_draws",
+      "raw_logit_mse_on_first_draw",
+      "supervised_label_loss_on_second_draw",
+      "current_and_replay_losses_in_one_optimizer_update",
+      "buffer_insertion_after_optimizer_update",
+      "replay_updates_all_currently_trainable_model_parameters"
+    ]
+  },
+  "locked_data_protocol": {
+    "model_seeds": [
+      42,
+      43
+    ],
+    "data_seed": 42,
+    "target": "qnli",
+    "initial_training_optimizer_steps": 2048,
+    "overwrite_optimizer_steps": 2048,
+    "overwrite_tasks": [
+      "cola",
+      "mnli",
+      "mrpc",
+      "qqp",
+      "rte",
+      "sst2",
+      "stsb"
+    ],
+    "main_microbatch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "effective_main_batch_size": 32,
+    "validation_cap_per_task": 2048
+  },
+  "locked_model_protocol": {
+    "backbone": "meta-llama/Llama-2-7b-hf",
+    "topology": "shared-private LoRA residual",
+    "shared_rank": 4,
+    "task_rank": 1,
+    "shared_b_experts": 2,
+    "gamma": 0.75,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "task_weights": "sqrt_inverse",
+    "learning_rate": 6e-05
+  },
+  "locked_replay_protocol": {
+    "buffer_capacity_rows": 256,
+    "storage_contract": "256-row reservoir whose measured tensor payload must remain within 1% of the locked 256-row PFM anchor payload; the small tolerance covers mixed-task task IDs and 3-logit MNLI rows; both serialized and tensor bytes are reported",
+    "replay_effective_batch_size_per_draw": 32,
+    "der_alpha": 0.5,
+    "derpp_beta": 0.5,
+    "alpha_beta_source": "official Mammoth tests/test_der_example.py generic DER++ execution contract; no NLP-specific official hyperparameters exist",
+    "der_distance": "raw_logit_mse",
+    "native_schedule": "replay on every optimizer step after the reservoir becomes non-empty",
+    "budget_matched_schedule": "replay every 256 global optimizer steps; 16 events x two 32-example draws = 1024 replay example presentations, matching the main PFM comparison",
+    "hyperparameter_rescue": "forbidden"
+  },
+  "required_integrity": [
+    "same_initial_metric_as_locked_seed_reference",
+    "exact_initial_training_stream_hash",
+    "exact_overwrite_stream_hash",
+    "no_qnli_main_rows_during_overwrite",
+    "private_reservoir_rng_does_not_change_main_stream",
+    "two_distinct_replay_draw_calls_per_event",
+    "entry_logits_are_pre_update",
+    "buffer_insertion_occurs_after_update",
+    "all_trainable_parameters_are_in_derpp_optimizer",
+    "same_deployment_parameter_count_across_arms"
+  ],
+  "primary_endpoint": "QNLI validation accuracy after 2048 overwrite optimizer steps",
+  "secondary_endpoints": [
+    "QNLI retention curve at 256/512/1024/2048 overwrite steps",
+    "seven-peer official paper-metric mean",
+    "worst peer delta",
+    "buffer tensor and serialized bytes",
+    "replay row and token forwards",
+    "optimizer steps and optimizer-state bytes",
+    "wall time and CUDA peak memory"
+  ],
+  "decision_rule": {
+    "pfm_beats_budget_matched_target_by": 0.005,
+    "pfm_peer_mean_drop_max": 0.005,
+    "pfm_worst_peer_drop_max": 0.005,
+    "seed_direction": "2/2 same sign",
+    "collapse_condition": "DER++-budget-matched is within 0.005 of PFM target retention, satisfies peer no-harm, and uses no greater measured storage/compute",
+    "native_interpretation": "DER++-native is compared on outcome and Pareto cost, not treated as compute matched"
+  },
+  "hard_stop": "Any failed provenance, stream, reservoir, pre-update-logit, double-draw, optimizer-membership, evaluator, or deployment-parameter check invalidates the arm. Formal training cannot start after a failed true-backward smoke."
+}

@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/cmnfriend/O-LoRA",
+  "provenance": "author-linked official implementation",
+  "commit": "07117e1fc4a5f5ad9308a815a42cee8f46502dc8",
+  "commit_date": "2024-06-15T12:08:22+08:00",
+  "license": "MIT",
+  "archive_url": "https://github.com/cmnfriend/O-LoRA/archive/07117e1fc4a5f5ad9308a815a42cee8f46502dc8.tar.gz",
+  "archive_sha256": "b66e85533e1d5990171744c520005acb703f66ac280ee6d12232110067a6440a",
+  "files": {
+    "src/uie_trainer_lora.py": "5843626829ad3ab9d401c223965b96f80baa927023e200b15d7e79a0e4df2e15",
+    "src/run_uie_lora.py": "f338117bc2a0f63680b06b827ca62f8660f29f3c6ffa3730f2d8a05d056dd0ab",
+    "src/peft/tuners/lora.py": "999261a982e6030a99709bd66c4e47db56fb981bb81e15ffec88549a71b613a2",
+    "src/peft/utils/save_and_load.py": "439659ce70d00db79778fd85f20ab5b43664cfb9e59d62320bbfcd735ec4eb3b",
+    "scripts_llama/order_1.sh": "c372dcfe1937ad25385f62dea1035295a2aac5856bd50e9cc63b9bd9f6707d27"
+  },
+  "supporting_files": {
+    "src/peft/utils/other.py": "6028f676e8aad5eea237d3a37863ec92714d7464895da4d41a6652492f19c710",
+    "README.md": "97dabd5b5f9bd4eade56d8902bbfaceef252da671ce4ab957e3265c3f6a9b180",
+    "LICENSE": "d11f7c0538b2e696cd9a10147af26176df0b04bbb122ce0c2abff78d95e2a82a"
+  },
+  "last_reverified": "2026-07-27",
+  "evidence_level": "official commit archive re-downloaded; immutable hashes, license, method semantics, and local port boundary statically reviewed",
+  "adoption": "port pattern with formula, transition, freeze, and save-concatenation parity tests"
+}

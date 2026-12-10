@@ -1,0 +1,249 @@
+{
+  "all_peft_minus_private": {
+    "peer_mean_delta": {
+      "per_seed": {
+        "42": 0.0030169989997476327,
+        "43": -0.0008879369008496958,
+        "44": -0.01379809183823897
+      },
+      "summary": {
+        "mean": -0.0038896765797803447,
+        "n": 3,
+        "std": 0.008800264245889736
+      }
+    },
+    "target_accuracy": {
+      "per_seed": {
+        "42": 0.013671875,
+        "43": 0.00732421875,
+        "44": 0.01953125
+      },
+      "summary": {
+        "mean": 0.013509114583333334,
+        "n": 3,
+        "std": 0.006105143012210629
+      }
+    },
+    "validation_kl_t2": {
+      "per_seed": {
+        "42": -0.025527033306148708,
+        "43": -0.013828268731877327,
+        "44": -0.022358501675678003
+      },
+      "summary": {
+        "mean": -0.02057126790456801,
+        "n": 3,
+        "std": 0.006050696369468872
+      }
+    },
+    "validation_prediction_agreement": {
+      "per_seed": {
+        "42": 0.0185546875,
+        "43": 0.01220703125,
+        "44": 0.01953125
+      },
+      "summary": {
+        "mean": 0.016764322916666668,
+        "n": 3,
+        "std": 0.003976820222288613
+      }
+    },
+    "worst_peer_delta": {
+      "per_seed": {
+        "42": 0.03266984892239781,
+        "43": 0.003049416484940795,
+        "44": -0.06662391792116351
+      },
+      "summary": {
+        "mean": -0.010301550837941634,
+        "n": 3,
+        "std": 0.05097547723992769
+      }
+    }
+  },
+  "allowed_claim": "Same-parent, same-stream, same-memory comparison of private versus all-PEFT updated parameter set under the locked DER rule.",
+  "arms": {
+    "all_peft_der": {
+      "cuda_peak_allocated_bytes": {
+        "mean": 65774186496.0,
+        "n": 3,
+        "std": 0.0
+      },
+      "endpoint_peer_max_abs_logit_delta_vs_noop": {
+        "mean": 7.15234375,
+        "n": 3,
+        "std": 0.7706606559827013
+      },
+      "peer_mean_delta": {
+        "mean": -0.00903132357770936,
+        "n": 3,
+        "std": 0.002785646043216535
+      },
+      "replay_parameter_count": {
+        "mean": 14764032.0,
+        "n": 3,
+        "std": 0.0
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_accuracy": {
+        "mean": 0.9270833333333334,
+        "n": 3,
+        "std": 0.005128890383004144
+      },
+      "validation_kl_t2": {
+        "mean": 0.021459838519762086,
+        "n": 3,
+        "std": 0.002721098943025016
+      },
+      "validation_prediction_agreement": {
+        "mean": 0.9539388020833334,
+        "n": 3,
+        "std": 0.003697205954297053
+      },
+      "wall_seconds": {
+        "mean": 3722.7276716573783,
+        "n": 3,
+        "std": 19.598208464129847
+      },
+      "worst_peer_delta": {
+        "mean": -0.05511387000628256,
+        "n": 3,
+        "std": 0.019012689805035246
+      }
+    },
+    "private_der": {
+      "cuda_peak_allocated_bytes": {
+        "mean": 63620984832.0,
+        "n": 3,
+        "std": 0.0
+      },
+      "endpoint_peer_max_abs_logit_delta_vs_noop": {
+        "mean": 7.046875,
+        "n": 3,
+        "std": 0.4223810622160397
+      },
+      "peer_mean_delta": {
+        "mean": -0.005141646997929018,
+        "n": 3,
+        "std": 0.006050129297720951
+      },
+      "replay_parameter_count": {
+        "mean": 1048576.0,
+        "n": 3,
+        "std": 0.0
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_accuracy": {
+        "mean": 0.91357421875,
+        "n": 3,
+        "std": 0.005920095533682686
+      },
+      "validation_kl_t2": {
+        "mean": 0.04203110642433009,
+        "n": 3,
+        "std": 0.007525338710288384
+      },
+      "validation_prediction_agreement": {
+        "mean": 0.9371744791666666,
+        "n": 3,
+        "std": 0.006665232822084398
+      },
+      "wall_seconds": {
+        "mean": 3708.6180282222726,
+        "n": 3,
+        "std": 9.023159192732749
+      },
+      "worst_peer_delta": {
+        "mean": -0.04481231916834092,
+        "n": 3,
+        "std": 0.03199353494444096
+      }
+    }
+  },
+  "baseline_identity": "Clean-room QNLI language-PEFT implementation of DER: online stored-raw-logit MSE replay with no replay-memory label CE.",
+  "blocked_claim": "Official DER reproduction, universal DER behavior, or an exact maintenance-step locality guarantee for online replay.",
+  "experiment": "qnli_der_parameter_set",
+  "identity_audit": {
+    "seed42_all_peft_der": {
+      "anchor_indices_sha256": "3319e1fd6b42451a96941a31e8cdab9ca1b9fa4407c4ebc2f441c479f01f0fd0",
+      "backward_calls": 128,
+      "events": 32,
+      "main_stream_sha256": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687",
+      "replay_rows_sha256": "4620de6002093808d636ea9195c9656d6a61d7bd3aa49021e44cdd43311026ad",
+      "rows": 1024,
+      "source_run_dir": "<RESULT_ROOT>",
+      "teacher_logits_sha256": "4b4380b136680366e2c8ec04fbe00efb6aff27445d0901896609484ade025509",
+      "updates": 32
+    },
+    "seed42_private_der": {
+      "anchor_indices_sha256": "3319e1fd6b42451a96941a31e8cdab9ca1b9fa4407c4ebc2f441c479f01f0fd0",
+      "backward_calls": 128,
+      "events": 32,
+      "main_stream_sha256": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687",
+      "replay_rows_sha256": "4620de6002093808d636ea9195c9656d6a61d7bd3aa49021e44cdd43311026ad",
+      "rows": 1024,
+      "source_run_dir": "<RESULT_ROOT>",
+      "teacher_logits_sha256": "4b4380b136680366e2c8ec04fbe00efb6aff27445d0901896609484ade025509",
+      "updates": 32
+    },
+    "seed43_all_peft_der": {
+      "anchor_indices_sha256": "3319e1fd6b42451a96941a31e8cdab9ca1b9fa4407c4ebc2f441c479f01f0fd0",
+      "backward_calls": 128,
+      "events": 32,
+      "main_stream_sha256": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687",
+      "replay_rows_sha256": "4620de6002093808d636ea9195c9656d6a61d7bd3aa49021e44cdd43311026ad",
+      "rows": 1024,
+      "source_run_dir": "<RESULT_ROOT>",
+      "teacher_logits_sha256": "c07101e2c35438931f0b0e32b3b82d35997bd04683cfccfe184ac255be4c0292",
+      "updates": 32
+    },
+    "seed43_private_der": {
+      "anchor_indices_sha256": "3319e1fd6b42451a96941a31e8cdab9ca1b9fa4407c4ebc2f441c479f01f0fd0",
+      "backward_calls": 128,
+      "events": 32,
+      "main_stream_sha256": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687",
+      "replay_rows_sha256": "4620de6002093808d636ea9195c9656d6a61d7bd3aa49021e44cdd43311026ad",
+      "rows": 1024,
+      "source_run_dir": "<RESULT_ROOT>",
+      "teacher_logits_sha256": "c07101e2c35438931f0b0e32b3b82d35997bd04683cfccfe184ac255be4c0292",
+      "updates": 32
+    },
+    "seed44_all_peft_der": {
+      "anchor_indices_sha256": "3319e1fd6b42451a96941a31e8cdab9ca1b9fa4407c4ebc2f441c479f01f0fd0",
+      "backward_calls": 128,
+      "events": 32,
+      "main_stream_sha256": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687",
+      "replay_rows_sha256": "4620de6002093808d636ea9195c9656d6a61d7bd3aa49021e44cdd43311026ad",
+      "rows": 1024,
+      "source_run_dir": "<RESULT_ROOT>",
+      "teacher_logits_sha256": "426781044bd7b1167d7f3a8ab55e49952f08b3b0115c109cb08391933e0723c9",
+      "updates": 32
+    },
+    "seed44_private_der": {
+      "anchor_indices_sha256": "3319e1fd6b42451a96941a31e8cdab9ca1b9fa4407c4ebc2f441c479f01f0fd0",
+      "backward_calls": 128,
+      "events": 32,
+      "main_stream_sha256": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687",
+      "replay_rows_sha256": "4620de6002093808d636ea9195c9656d6a61d7bd3aa49021e44cdd43311026ad",
+      "rows": 1024,
+      "source_run_dir": "<RESULT_ROOT>",
+      "teacher_logits_sha256": "426781044bd7b1167d7f3a8ab55e49952f08b3b0115c109cb08391933e0723c9",
+      "updates": 32
+    }
+  },
+  "interpretation_boundary": "The private mask proves direct replay-gradient ownership. Because DER is inserted into the online main-optimizer trajectory, exact peer-output invariance is measured rather than assumed.",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "status": "complete"
+}

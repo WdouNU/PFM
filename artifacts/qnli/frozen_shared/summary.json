@@ -1,0 +1,144 @@
+{
+  "aggregate": {
+    "PFM_target_gain": {
+      "max": 0.14013671875,
+      "mean": 0.12776692708333334,
+      "min": 0.1064453125,
+      "std": 0.018543976486292083
+    },
+    "initial_training_target": {
+      "max": 0.93798828125,
+      "mean": 0.9373372395833334,
+      "min": 0.9365234375,
+      "std": 0.0007458619295175521
+    },
+    "evolved_PFM_later_task_average": {
+      "max": 0.7465926679227566,
+      "mean": 0.7421816112459123,
+      "min": 0.7375406030487445,
+      "std": 0.004530411448986211
+    },
+    "evolved_PFM_target": {
+      "max": 0.92822265625,
+      "mean": 0.9251302083333334,
+      "min": 0.9228515625,
+      "std": 0.002776484718299476
+    },
+    "evolved_no_maintenance_later_task_average": {
+      "max": 0.7465926679227566,
+      "mean": 0.7421816112459123,
+      "min": 0.7375406030487445,
+      "std": 0.004530411448986211
+    },
+    "evolved_no_maintenance_target": {
+      "max": 0.82177734375,
+      "mean": 0.79736328125,
+      "min": 0.7841796875,
+      "std": 0.021165739064153557
+    },
+    "evolved_target_change": {
+      "max": -0.11572265625,
+      "mean": -0.13997395833333334,
+      "min": -0.15234375,
+      "std": 0.02100366263768277
+    },
+    "frozen_later_task_cost": {
+      "max": 0.27831662548845465,
+      "mean": 0.25770347752686,
+      "min": 0.2454111202922568,
+      "std": 0.01796161843476363
+    },
+    "frozen_shared_later_task_average": {
+      "max": 0.497209981122888,
+      "mean": 0.48447813371905235,
+      "min": 0.46409493727778134,
+      "std": 0.017834205583241745
+    },
+    "frozen_shared_target": {
+      "max": 0.93798828125,
+      "mean": 0.9373372395833334,
+      "min": 0.9365234375,
+      "std": 0.0007458619295175521
+    },
+    "frozen_target_change": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "std": 0.0
+    }
+  },
+  "allowed_claim": "In the controlled QNLI target-absent protocol, freezing the shared path preserved the acquired target but reduced later-task learning; PFM retained the evolving-shared training regime and repaired QNLI.",
+  "decision": "three_seed_practical_freeze_baseline_confirmed",
+  "experiment": "qnli_frozen_shared_seed44_confirmation",
+  "gate_consistency": {
+    "PFM_target_gain_at_least_0p05": 3,
+    "frozen_later_task_cost_at_least_0p05": 3,
+    "frozen_target_absolute_change_at_most_0p01": 3
+  },
+  "passed": true,
+  "per_seed": {
+    "42": {
+      "PFM_target_gain": 0.13671875,
+      "initial_training_target": 0.93798828125,
+      "evolved_PFM_later_task_average": 0.742411562766236,
+      "evolved_PFM_target": 0.9228515625,
+      "evolved_no_maintenance_later_task_average": 0.742411562766236,
+      "evolved_no_maintenance_target": 0.7861328125,
+      "evolved_target_change": -0.15185546875,
+      "frozen_later_task_cost": 0.27831662548845465,
+      "frozen_shared_later_task_average": 0.46409493727778134,
+      "frozen_shared_target": 0.93798828125,
+      "frozen_target_change": 0.0,
+      "gates": {
+        "PFM_target_gain_at_least_0p05": true,
+        "frozen_later_task_cost_at_least_0p05": true,
+        "frozen_target_absolute_change_at_most_0p01": true
+      }
+    },
+    "43": {
+      "PFM_target_gain": 0.14013671875,
+      "initial_training_target": 0.9365234375,
+      "evolved_PFM_later_task_average": 0.7375406030487445,
+      "evolved_PFM_target": 0.92431640625,
+      "evolved_no_maintenance_later_task_average": 0.7375406030487445,
+      "evolved_no_maintenance_target": 0.7841796875,
+      "evolved_target_change": -0.15234375,
+      "frozen_later_task_cost": 0.2454111202922568,
+      "frozen_shared_later_task_average": 0.49212948275648766,
+      "frozen_shared_target": 0.9365234375,
+      "frozen_target_change": 0.0,
+      "gates": {
+        "PFM_target_gain_at_least_0p05": true,
+        "frozen_later_task_cost_at_least_0p05": true,
+        "frozen_target_absolute_change_at_most_0p01": true
+      }
+    },
+    "44": {
+      "PFM_target_gain": 0.1064453125,
+      "initial_training_target": 0.9375,
+      "evolved_PFM_later_task_average": 0.7465926679227566,
+      "evolved_PFM_target": 0.92822265625,
+      "evolved_no_maintenance_later_task_average": 0.7465926679227566,
+      "evolved_no_maintenance_target": 0.82177734375,
+      "evolved_target_change": -0.11572265625,
+      "frozen_later_task_cost": 0.24938268679986858,
+      "frozen_shared_later_task_average": 0.497209981122888,
+      "frozen_shared_target": 0.9375,
+      "frozen_target_change": 0.0,
+      "gates": {
+        "PFM_target_gain_at_least_0p05": true,
+        "frozen_later_task_cost_at_least_0p05": true,
+        "frozen_target_absolute_change_at_most_0p01": true
+      }
+    }
+  },
+  "source_artifacts": {
+    "frozen_summaries": {
+      "42": "unbundled_source_artifact",
+      "43": "unbundled_source_artifact",
+      "44": "unbundled_source_artifact"
+    },
+    "pfm_summary": "unbundled_source_artifact"
+  },
+  "status": "complete"
+}

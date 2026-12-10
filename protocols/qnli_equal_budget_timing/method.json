@@ -1,0 +1,70 @@
+{
+  "status": "method_locked",
+  "experiment": "qnli_pfm_derpp_operating_point_fairness",
+  "study_id": "qnli_pfm_equal_budget_timing",
+  "primary_claim": "Holding total private PFM-KD optimizer updates and example presentations fixed, maintenance timing can change endpoint recovery and target retention during a target-excluded stream.",
+  "method": "private_kd",
+  "families": {
+    "pfm": [
+      "timing_e1_u32",
+      "timing_e4_u8",
+      "timing_e8_u4",
+      "timing_e32_u1"
+    ]
+  },
+  "same_parent_required": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "fixed_budget": {
+    "maintenance_optimizer_updates": 32,
+    "effective_rows_per_update": 32,
+    "maintenance_example_presentations": 1024,
+    "maintenance_forward_calls": 128,
+    "maintenance_backward_calls": 128
+  },
+  "schedules": {
+    "timing_e1_u32": {
+      "events": 1,
+      "updates_per_event": 32,
+      "interval": 2048
+    },
+    "timing_e4_u8": {
+      "events": 4,
+      "updates_per_event": 8,
+      "interval": 512
+    },
+    "timing_e8_u4": {
+      "events": 8,
+      "updates_per_event": 4,
+      "interval": 256
+    },
+    "timing_e32_u1": {
+      "events": 32,
+      "updates_per_event": 1,
+      "interval": 64
+    }
+  },
+  "locked": {
+    "model": "meta-llama/Llama-2-7b-hf",
+    "shared_rank": 4,
+    "private_rank": 1,
+    "anchor_rows": 256,
+    "temperature": 2.0,
+    "learning_rate": 6e-05,
+    "subsequent_optimizer_steps": 2048,
+    "evaluation_steps": [
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "blocked_claims": [
+    "automatic maintenance triggering",
+    "optimal timing outside the four fixed schedules",
+    "equivalent wall-clock cost despite equal row and backward-call budgets"
+  ]
+}

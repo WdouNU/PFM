@@ -1,0 +1,596 @@
+{
+  "by_ratio": {
+    "r1_p4": {
+      "all_seeds_frozen_later_cost": true,
+      "all_seeds_positive_pfm_gain": true,
+      "all_seeds_shared_drift": true,
+      "metrics": {
+        "frozen_later_average": {
+          "max": 0.5292333260195525,
+          "mean": 0.49147100852466985,
+          "min": 0.4674288354482435,
+          "std": 0.033107862145451666,
+          "values": [
+            0.4674288354482435,
+            0.4777508641062135,
+            0.5292333260195525
+          ]
+        },
+        "frozen_later_cost": {
+          "max": 0.2400830358173494,
+          "mean": 0.21697317533602617,
+          "min": 0.17482361820963133,
+          "std": 0.03655927287128259,
+          "values": [
+            0.2400830358173494,
+            0.23601287198109777,
+            0.17482361820963133
+          ]
+        },
+        "frozen_qnli": {
+          "max": 0.935546875,
+          "mean": 0.9337565104166666,
+          "min": 0.9326171875,
+          "std": 0.0015696046160470305,
+          "values": [
+            0.93310546875,
+            0.9326171875,
+            0.935546875
+          ]
+        },
+        "frozen_target_change": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "initial_qnli": {
+          "max": 0.935546875,
+          "mean": 0.9337565104166666,
+          "min": 0.9326171875,
+          "std": 0.0015696046160470305,
+          "values": [
+            0.93310546875,
+            0.9326171875,
+            0.935546875
+          ]
+        },
+        "no_maintenance_drop": {
+          "max": 0.12890625,
+          "mean": 0.07552083333333333,
+          "min": 0.04248046875,
+          "std": 0.046666848772692726,
+          "values": [
+            0.12890625,
+            0.04248046875,
+            0.05517578125
+          ]
+        },
+        "no_maintenance_later_average": {
+          "max": 0.7137637360873113,
+          "mean": 0.708444183860696,
+          "min": 0.7040569442291839,
+          "std": 0.004920097267889425,
+          "values": [
+            0.7075118712655929,
+            0.7137637360873113,
+            0.7040569442291839
+          ]
+        },
+        "no_maintenance_qnli": {
+          "max": 0.89013671875,
+          "mean": 0.8582356770833334,
+          "min": 0.80419921875,
+          "std": 0.047050993398840245,
+          "values": [
+            0.80419921875,
+            0.89013671875,
+            0.88037109375
+          ]
+        },
+        "no_maintenance_validation_agreement": {
+          "max": 0.802734375,
+          "mean": 0.791015625,
+          "min": 0.779296875,
+          "std": 0.01171875,
+          "values": [
+            0.791015625,
+            0.802734375,
+            0.779296875
+          ]
+        },
+        "no_maintenance_validation_kl": {
+          "max": 0.36183932423591614,
+          "mean": 0.29993624488512677,
+          "min": 0.26621732115745544,
+          "std": 0.05368101935810637,
+          "values": [
+            0.26621732115745544,
+            0.27175208926200867,
+            0.36183932423591614
+          ]
+        },
+        "pfm_gain": {
+          "max": 0.1142578125,
+          "mean": 0.061360677083333336,
+          "min": 0.02734375,
+          "std": 0.046431242338494765,
+          "values": [
+            0.1142578125,
+            0.02734375,
+            0.04248046875
+          ]
+        },
+        "pfm_later_average": {
+          "max": 0.7400406394204315,
+          "mean": 0.7289393170074303,
+          "min": 0.7131733444054383,
+          "std": 0.014027904561797802,
+          "values": [
+            0.7131733444054383,
+            0.733603967196421,
+            0.7400406394204315
+          ]
+        },
+        "pfm_qnli": {
+          "max": 0.9228515625,
+          "mean": 0.9195963541666666,
+          "min": 0.91748046875,
+          "std": 0.0028610670298253493,
+          "values": [
+            0.91845703125,
+            0.91748046875,
+            0.9228515625
+          ]
+        },
+        "pfm_validation_agreement": {
+          "max": 0.939453125,
+          "mean": 0.9375,
+          "min": 0.935546875,
+          "std": 0.001953125,
+          "values": [
+            0.935546875,
+            0.939453125,
+            0.9375
+          ]
+        },
+        "pfm_validation_kl": {
+          "max": 0.07865862548351288,
+          "mean": 0.0715131585796674,
+          "min": 0.0625644102692604,
+          "std": 0.008197243970634694,
+          "values": [
+            0.07865862548351288,
+            0.07331643998622894,
+            0.0625644102692604
+          ]
+        },
+        "recovery_fraction": {
+          "max": 0.8863636363636364,
+          "mean": 0.7666511005693184,
+          "min": 0.6436781609195402,
+          "std": 0.12137558515969046,
+          "values": [
+            0.8863636363636364,
+            0.6436781609195402,
+            0.7699115044247787
+          ]
+        }
+      },
+      "private_rank": 4,
+      "seed_count": 3,
+      "shared_rank": 1
+    },
+    "r2_p2": {
+      "all_seeds_frozen_later_cost": true,
+      "all_seeds_positive_pfm_gain": true,
+      "all_seeds_shared_drift": true,
+      "metrics": {
+        "frozen_later_average": {
+          "max": 0.49664854010555637,
+          "mean": 0.4817869848937607,
+          "min": 0.4621579436245667,
+          "std": 0.01773265360526253,
+          "values": [
+            0.49664854010555637,
+            0.48655447095115906,
+            0.4621579436245667
+          ]
+        },
+        "frozen_later_cost": {
+          "max": 0.2228461673385625,
+          "mean": 0.2060651023463673,
+          "min": 0.19073414779852704,
+          "std": 0.016105047809942236,
+          "values": [
+            0.19073414779852704,
+            0.20461499190201232,
+            0.2228461673385625
+          ]
+        },
+        "frozen_qnli": {
+          "max": 0.9384765625,
+          "mean": 0.9363606770833334,
+          "min": 0.93505859375,
+          "std": 0.0018486029771485266,
+          "values": [
+            0.93505859375,
+            0.935546875,
+            0.9384765625
+          ]
+        },
+        "frozen_target_change": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "initial_qnli": {
+          "max": 0.9384765625,
+          "mean": 0.9363606770833334,
+          "min": 0.93505859375,
+          "std": 0.0018486029771485266,
+          "values": [
+            0.93505859375,
+            0.935546875,
+            0.9384765625
+          ]
+        },
+        "no_maintenance_drop": {
+          "max": 0.060546875,
+          "mean": 0.047200520833333336,
+          "min": 0.02734375,
+          "std": 0.017532855481113583,
+          "values": [
+            0.060546875,
+            0.0537109375,
+            0.02734375
+          ]
+        },
+        "no_maintenance_later_average": {
+          "max": 0.6911694628531714,
+          "mean": 0.687852087240128,
+          "min": 0.6850041109631292,
+          "std": 0.0031093637266362112,
+          "values": [
+            0.6873826879040834,
+            0.6911694628531714,
+            0.6850041109631292
+          ]
+        },
+        "no_maintenance_qnli": {
+          "max": 0.9111328125,
+          "mean": 0.88916015625,
+          "min": 0.87451171875,
+          "std": 0.019378061360336356,
+          "values": [
+            0.87451171875,
+            0.8818359375,
+            0.9111328125
+          ]
+        },
+        "no_maintenance_validation_agreement": {
+          "max": 0.8828125,
+          "mean": 0.7877604166666666,
+          "min": 0.703125,
+          "std": 0.09029551274784275,
+          "values": [
+            0.703125,
+            0.77734375,
+            0.8828125
+          ]
+        },
+        "no_maintenance_validation_kl": {
+          "max": 0.5079736113548279,
+          "mean": 0.32782988746960956,
+          "min": 0.16834735870361328,
+          "std": 0.17075321844783067,
+          "values": [
+            0.5079736113548279,
+            0.3071686923503876,
+            0.16834735870361328
+          ]
+        },
+        "pfm_gain": {
+          "max": 0.0498046875,
+          "mean": 0.036783854166666664,
+          "min": 0.0166015625,
+          "std": 0.017722210402104425,
+          "values": [
+            0.0498046875,
+            0.0439453125,
+            0.0166015625
+          ]
+        },
+        "pfm_later_average": {
+          "max": 0.7442589090013282,
+          "mean": 0.7233855986074283,
+          "min": 0.6933765204047739,
+          "std": 0.026643030184539725,
+          "values": [
+            0.7325213664161828,
+            0.7442589090013282,
+            0.6933765204047739
+          ]
+        },
+        "pfm_qnli": {
+          "max": 0.927734375,
+          "mean": 0.9259440104166666,
+          "min": 0.92431640625,
+          "std": 0.0017147873946700423,
+          "values": [
+            0.92431640625,
+            0.92578125,
+            0.927734375
+          ]
+        },
+        "pfm_validation_agreement": {
+          "max": 0.96484375,
+          "mean": 0.9524739583333334,
+          "min": 0.9375,
+          "std": 0.013856638446479663,
+          "values": [
+            0.9375,
+            0.955078125,
+            0.96484375
+          ]
+        },
+        "pfm_validation_kl": {
+          "max": 0.06570787727832794,
+          "mean": 0.05833647400140762,
+          "min": 0.04623063653707504,
+          "std": 0.010566545179451227,
+          "values": [
+            0.06570787727832794,
+            0.06307090818881989,
+            0.04623063653707504
+          ]
+        },
+        "recovery_fraction": {
+          "max": 0.8225806451612904,
+          "mean": 0.7493017734953219,
+          "min": 0.6071428571428571,
+          "std": 0.12313287758993999,
+          "values": [
+            0.8225806451612904,
+            0.8181818181818182,
+            0.6071428571428571
+          ]
+        }
+      },
+      "private_rank": 2,
+      "seed_count": 3,
+      "shared_rank": 2
+    }
+  },
+  "cells": [
+    {
+      "frozen_fidelity": {
+        "margin_rmse": 0.0,
+        "validation_agreement": 1.0,
+        "validation_kl": -1.46326328831492e-09
+      },
+      "frozen_later_average": 0.49664854010555637,
+      "frozen_later_cost": 0.19073414779852704,
+      "frozen_qnli": 0.93505859375,
+      "frozen_target_change": 0.0,
+      "initial_qnli": 0.93505859375,
+      "no_maintenance_drop": 0.060546875,
+      "no_maintenance_fidelity": {
+        "margin_rmse": 3.467388153076172,
+        "validation_agreement": 0.703125,
+        "validation_kl": 0.5079736113548279
+      },
+      "no_maintenance_later_average": 0.6873826879040834,
+      "no_maintenance_qnli": 0.87451171875,
+      "peft_parameter_count": 19994624,
+      "pfm_fidelity": {
+        "margin_rmse": 1.2114136219024658,
+        "validation_agreement": 0.9375,
+        "validation_kl": 0.06570787727832794
+      },
+      "pfm_gain": 0.0498046875,
+      "pfm_later_average": 0.7325213664161828,
+      "pfm_qnli": 0.92431640625,
+      "pfm_trainable_parameter_count": 2097152,
+      "private_rank": 2,
+      "ratio_id": "r2_p2",
+      "recovery_fraction": 0.8225806451612904,
+      "seed": 42,
+      "shared_rank": 2,
+      "stream_hash": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687"
+    },
+    {
+      "frozen_fidelity": {
+        "margin_rmse": 0.0,
+        "validation_agreement": 1.0,
+        "validation_kl": 2.2299673219094984e-10
+      },
+      "frozen_later_average": 0.48655447095115906,
+      "frozen_later_cost": 0.20461499190201232,
+      "frozen_qnli": 0.935546875,
+      "frozen_target_change": 0.0,
+      "initial_qnli": 0.935546875,
+      "no_maintenance_drop": 0.0537109375,
+      "no_maintenance_fidelity": {
+        "margin_rmse": 2.9106690883636475,
+        "validation_agreement": 0.77734375,
+        "validation_kl": 0.3071686923503876
+      },
+      "no_maintenance_later_average": 0.6911694628531714,
+      "no_maintenance_qnli": 0.8818359375,
+      "peft_parameter_count": 19994624,
+      "pfm_fidelity": {
+        "margin_rmse": 1.1992456912994385,
+        "validation_agreement": 0.955078125,
+        "validation_kl": 0.06307090818881989
+      },
+      "pfm_gain": 0.0439453125,
+      "pfm_later_average": 0.7442589090013282,
+      "pfm_qnli": 0.92578125,
+      "pfm_trainable_parameter_count": 2097152,
+      "private_rank": 2,
+      "ratio_id": "r2_p2",
+      "recovery_fraction": 0.8181818181818182,
+      "seed": 43,
+      "shared_rank": 2,
+      "stream_hash": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687"
+    },
+    {
+      "frozen_fidelity": {
+        "margin_rmse": 0.0,
+        "validation_agreement": 1.0,
+        "validation_kl": 8.689085007063113e-10
+      },
+      "frozen_later_average": 0.4621579436245667,
+      "frozen_later_cost": 0.2228461673385625,
+      "frozen_qnli": 0.9384765625,
+      "frozen_target_change": 0.0,
+      "initial_qnli": 0.9384765625,
+      "no_maintenance_drop": 0.02734375,
+      "no_maintenance_fidelity": {
+        "margin_rmse": 2.1484596729278564,
+        "validation_agreement": 0.8828125,
+        "validation_kl": 0.16834735870361328
+      },
+      "no_maintenance_later_average": 0.6850041109631292,
+      "no_maintenance_qnli": 0.9111328125,
+      "peft_parameter_count": 19994624,
+      "pfm_fidelity": {
+        "margin_rmse": 0.9829986095428467,
+        "validation_agreement": 0.96484375,
+        "validation_kl": 0.04623063653707504
+      },
+      "pfm_gain": 0.0166015625,
+      "pfm_later_average": 0.6933765204047739,
+      "pfm_qnli": 0.927734375,
+      "pfm_trainable_parameter_count": 2097152,
+      "private_rank": 2,
+      "ratio_id": "r2_p2",
+      "recovery_fraction": 0.6071428571428571,
+      "seed": 44,
+      "shared_rank": 2,
+      "stream_hash": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687"
+    },
+    {
+      "frozen_fidelity": {
+        "margin_rmse": 0.0,
+        "validation_agreement": 1.0,
+        "validation_kl": 1.959733708645217e-09
+      },
+      "frozen_later_average": 0.4674288354482435,
+      "frozen_later_cost": 0.2400830358173494,
+      "frozen_qnli": 0.93310546875,
+      "frozen_target_change": 0.0,
+      "initial_qnli": 0.93310546875,
+      "no_maintenance_drop": 0.12890625,
+      "no_maintenance_fidelity": {
+        "margin_rmse": 2.746957540512085,
+        "validation_agreement": 0.791015625,
+        "validation_kl": 0.26621732115745544
+      },
+      "no_maintenance_later_average": 0.7075118712655929,
+      "no_maintenance_qnli": 0.80419921875,
+      "peft_parameter_count": 35195904,
+      "pfm_fidelity": {
+        "margin_rmse": 1.313489317893982,
+        "validation_agreement": 0.935546875,
+        "validation_kl": 0.07865862548351288
+      },
+      "pfm_gain": 0.1142578125,
+      "pfm_later_average": 0.7131733444054383,
+      "pfm_qnli": 0.91845703125,
+      "pfm_trainable_parameter_count": 4194304,
+      "private_rank": 4,
+      "ratio_id": "r1_p4",
+      "recovery_fraction": 0.8863636363636364,
+      "seed": 42,
+      "shared_rank": 1,
+      "stream_hash": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687"
+    },
+    {
+      "frozen_fidelity": {
+        "margin_rmse": 0.0,
+        "validation_agreement": 1.0,
+        "validation_kl": 1.48929757415317e-09
+      },
+      "frozen_later_average": 0.4777508641062135,
+      "frozen_later_cost": 0.23601287198109777,
+      "frozen_qnli": 0.9326171875,
+      "frozen_target_change": 0.0,
+      "initial_qnli": 0.9326171875,
+      "no_maintenance_drop": 0.04248046875,
+      "no_maintenance_fidelity": {
+        "margin_rmse": 2.6912941932678223,
+        "validation_agreement": 0.802734375,
+        "validation_kl": 0.27175208926200867
+      },
+      "no_maintenance_later_average": 0.7137637360873113,
+      "no_maintenance_qnli": 0.89013671875,
+      "peft_parameter_count": 35195904,
+      "pfm_fidelity": {
+        "margin_rmse": 1.239519476890564,
+        "validation_agreement": 0.939453125,
+        "validation_kl": 0.07331643998622894
+      },
+      "pfm_gain": 0.02734375,
+      "pfm_later_average": 0.733603967196421,
+      "pfm_qnli": 0.91748046875,
+      "pfm_trainable_parameter_count": 4194304,
+      "private_rank": 4,
+      "ratio_id": "r1_p4",
+      "recovery_fraction": 0.6436781609195402,
+      "seed": 43,
+      "shared_rank": 1,
+      "stream_hash": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687"
+    },
+    {
+      "frozen_fidelity": {
+        "margin_rmse": 0.0,
+        "validation_agreement": 1.0,
+        "validation_kl": -9.255245458916761e-10
+      },
+      "frozen_later_average": 0.5292333260195525,
+      "frozen_later_cost": 0.17482361820963133,
+      "frozen_qnli": 0.935546875,
+      "frozen_target_change": 0.0,
+      "initial_qnli": 0.935546875,
+      "no_maintenance_drop": 0.05517578125,
+      "no_maintenance_fidelity": {
+        "margin_rmse": 2.963068962097168,
+        "validation_agreement": 0.779296875,
+        "validation_kl": 0.36183932423591614
+      },
+      "no_maintenance_later_average": 0.7040569442291839,
+      "no_maintenance_qnli": 0.88037109375,
+      "peft_parameter_count": 35195904,
+      "pfm_fidelity": {
+        "margin_rmse": 1.1372697353363037,
+        "validation_agreement": 0.9375,
+        "validation_kl": 0.0625644102692604
+      },
+      "pfm_gain": 0.04248046875,
+      "pfm_later_average": 0.7400406394204315,
+      "pfm_qnli": 0.9228515625,
+      "pfm_trainable_parameter_count": 4194304,
+      "private_rank": 4,
+      "ratio_id": "r1_p4",
+      "recovery_fraction": 0.7699115044247787,
+      "seed": 44,
+      "shared_rank": 1,
+      "stream_hash": "7f3bed11a3e797d6d627e35d3077f8d405830e74439065d800e42a70ef295687"
+    }
+  ],
+  "experiment_id": "qnli_rank_allocation_sensitivity",
+  "status": "completed"
+}

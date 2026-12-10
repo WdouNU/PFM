@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pfm_llama31_two_scenario_replication",
+  "status": "method_locked",
+  "primary_claim": "On a modern Llama-3.1-8B backbone, target-private functional maintenance preserves an acquired target function during target-absent peer training while limiting peer-function damage relative to shared replay.",
+  "model": {
+    "repo_id": "meta-llama/Llama-3.1-8B",
+    "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+    "expected_model_type": "llama",
+    "expected_hidden_layers": 32,
+    "expected_hidden_size": 4096,
+    "expected_vocab_size": 128256,
+    "topology": "shared-private LoRA shared_r4/task_r1/B2/gamma0.75/qkvo"
+  },
+  "scenarios": {
+    "qnli": {
+      "target": "qnli",
+      "peers": [
+        "cola",
+        "mnli",
+        "mrpc",
+        "qqp",
+        "rte",
+        "sst2",
+        "stsb"
+      ],
+      "initial_training_optimizer_steps": 2048,
+      "overwrite_optimizer_steps": 2048,
+      "metric": "QNLI validation accuracy"
+    },
+    "tweeteval_emotion": {
+      "target": "emotion",
+      "peers": [
+        "hate",
+        "irony",
+        "offensive",
+        "sentiment",
+        "stance"
+      ],
+      "initial_training_optimizer_steps": 2048,
+      "overwrite_optimizer_steps": 2048,
+      "metric": "TweetEval validation macro-F1"
+    }
+  },
+  "arms": [
+    "sequential_no_maintenance",
+    "pfm_kd",
+    "derpp_budget_matched"
+  ],
+  "required_information_flow_nodes": [
+    "target_initial_training",
+    "train_only_functional_memory",
+    "target_absent_peer_stream",
+    "private_only_pfm_update",
+    "online_derpp_reservoir",
+    "paired_target_and_peer_evaluation"
+  ],
+  "required_inference_inputs": [
+    "input_ids",
+    "attention_mask",
+    "task_id"
+  ],
+  "forbidden_inference_inputs": [
+    "teacher_logits",
+    "replay_buffer",
+    "validation_labels",
+    "test_rows"
+  ],
+  "required_controls": [
+    "sequential_no_maintenance",
+    "derpp_budget_matched"
+  ],
+  "success_criterion": {
+    "ecology": "The sequential arm must acquire the target and exhibit target-absent forgetting.",
+    "retention": "PFM-KD must improve endpoint target retention over sequential in both seeds.",
+    "pareto": "PFM-KD is interpreted against DER++ jointly on target retention, peer performance, replay bytes, and extra compute; target accuracy alone is insufficient."
+  },
+  "claim_limit": "Two controlled initial_training-to-overwrite scenarios on Llama-3.1-8B; not a static joint-training or official leaderboard claim."
+}

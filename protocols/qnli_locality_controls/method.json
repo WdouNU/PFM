@@ -1,0 +1,73 @@
+{
+  "status": "method_locked",
+  "experiment": "qnli_locality_controls",
+  "paper_role": "same-parent causal decomposition of the QNLI PFM-DER++ comparison",
+  "shared_protocol": {
+    "model_seeds": [
+      42,
+      43,
+      44
+    ],
+    "data_seed": 42,
+    "initialization": "same-seed post-initial-training QNLI checkpoint",
+    "later_task_stream": "same deterministic QNLI-excluded GLUE stream",
+    "target_memory": "same prespecified 256 QNLI train rows, labels, and initial logits",
+    "replay_events": 32,
+    "example_presentations_per_event": 32,
+    "total_example_presentations": 1024,
+    "student_forward_calls_per_event": 4,
+    "backward_calls_per_event": 4,
+    "main_optimizer_initialization": "fresh identical AdamW initialization per branch",
+    "total_later_task_optimizer_steps": 2048,
+    "evaluation_rows": "same deterministic first 2048 validation rows per GLUE task"
+  },
+  "arms": {
+    "private_kd_ce": {
+      "objective": "0.5 temperature-2 KL plus 0.5 label cross entropy on every replay draw",
+      "timing": "post-main-step PFM maintenance",
+      "replay_optimizer": "independent private AdamW",
+      "replay_updated_parameters": "QNLI private LoRA A/B only",
+      "question": "Does label supervision explain the difference from PFM-KD?"
+    },
+    "private_derpp_objective": {
+      "objective": "0.5 raw-logit MSE on the first two draws plus 0.5 task-weighted label CE on the second two draws",
+      "timing": "replay gradients are injected before the same main optimizer step as later-task gradients",
+      "replay_optimizer": "the main AdamW, with replay backward masked to QNLI private LoRA A/B",
+      "replay_updated_parameters": "QNLI private LoRA A/B only",
+      "question": "What changes when DER++ supervision, draws, timing, and optimizer are used under the private-only mask?"
+    },
+    "same_parent_derpp_full": {
+      "objective": "identical to private_derpp_objective",
+      "timing": "identical to private_derpp_objective",
+      "replay_optimizer": "the same main AdamW without a replay-gradient mask",
+      "replay_updated_parameters": "all trainable parameters reached by the QNLI replay forward path",
+      "question": "How much target utility and peer displacement come from allowing replay gradients into the shared path?"
+    }
+  },
+  "locked_pairwise_inferences": {
+    "pfm_kd_vs_private_kd_ce": "effect of adding label CE to post-step private maintenance",
+    "private_kd_ce_vs_private_derpp_objective": "combined effect of DER++ raw-logit objective, independent half-draw assignment, online timing, and shared main optimizer",
+    "private_derpp_objective_vs_same_parent_derpp_full": "causal effect of replay updated parameter set under matched parent, stream, memory, row sequence, objective, timing, and optimizer"
+  },
+  "required_outputs": [
+    "target validation accuracy",
+    "target initial-output KL and agreement",
+    "peer task scores and worst-peer regression relative to paired no maintenance",
+    "peer row-level KL, disagreement, margin or output drift, and worst-row displacement",
+    "replay row-sequence hash",
+    "writable parameters, rows, calls, tokens, wall/CUDA time, and peak memory",
+    "private maintenance parameter/logit isolation or online incremental-gradient-mask audit"
+  ],
+  "blocked_claims": [
+    "same_parent_derpp_full is not an official DER++ benchmark reproduction",
+    "private_derpp_objective is not standard DER++ because replay gradients are restricted to the target-private block",
+    "private_kd_ce versus private_derpp_objective does not isolate a single factor",
+    "these controlled branches do not establish universal dominance over DER++"
+  ],
+  "hard_stop": [
+    "checkpoint, main-stream, memory, replay-row-sequence, or evaluation-row mismatch",
+    "private replay gradient changes a forbidden gradient",
+    "private post-step maintenance changes a forbidden parameter or peer output",
+    "paired no-maintenance endpoint cannot be reproduced exactly"
+  ]
+}

@@ -1,0 +1,14 @@
+feature_or_tensor,source_artifact,role,stage,shape_or_dim,required_by_contract,generated,consumed_by_final_model,rich_representation
+input_ids,TweetEval train/validation text,new_representation,inference,"[B,L]",true,true,true,true
+attention_mask,tokenizer,mask_support,inference,"[B,L]",true,true,true,false
+task_id,prespecified task order,mask_support,inference,scalar task key,true,true,true,false
+shared_lora_A,shared-private parent,new_representation,inference,per wrapped projection,true,true,true,true
+shared_B_experts,shared-private parent,new_representation,inference,"[E,d_out,r_s]",true,true,true,true
+task_router_row,shared-private parent,mask_support,inference,"[E]",true,true,true,false
+task_mixing,shared-private parent,new_representation,inference,"[r_s,r_s]",true,true,true,true
+task_private_lora_A_B,shared-private parent,new_representation,inference,per wrapped projection,true,true,true,true
+task_head,shared-private parent,new_representation,inference,"[classes,d_hidden]",true,true,true,true
+anchor_teacher_logits,initial-training-boundary target model,teacher,train_only,"[M,classes]",true,true,false,false
+anchor_labels,TweetEval train labels,analysis_only,analysis_only,"[M]",false,true,false,false
+validation_teacher_logits,initial-training-boundary target model,analysis_only,analysis_only,"[N_val,classes]",true,true,false,false
+validation_labels,TweetEval validation labels,label,analysis_only,"[N_val]",true,true,false,false

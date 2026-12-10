@@ -1,0 +1,438 @@
+{
+  "entries": {
+    "seed42_matched_shared_kd": {
+      "arm": "matched_shared_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "ccc9c2280849bbc387a54031ad8cb39e94f67c87637b9be3f02b995b6938a01e",
+      "official_test_metrics": {
+        "accuracy": 0.8367346938775511,
+        "brier": 0.2861525019695847,
+        "ece": 0.13308124584303996,
+        "nll": 1.0242042340147115,
+        "official_metric": 0.8014686125439398
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "067ad7b94764072898dbac9b4f1f2c54d0326a98d8e0cba99f96ab53b884d3dc",
+      "private_b_knockout_metrics": null,
+      "seed": 42
+    },
+    "seed42_no_maintenance": {
+      "arm": "no_maintenance",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "999d1a23dbb06586efc19b4e6d759b980448220962781e1b8a81519633ea942a",
+      "official_test_metrics": {
+        "accuracy": 0.7023223082336383,
+        "brier": 0.558980314676763,
+        "ece": 0.272623287029184,
+        "nll": 2.648249432961694,
+        "official_metric": 0.6297914864917961
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "ef7c50b4cdd3afb36d859fdc1ad9d8000b3c0acbb1e36365008e2cba1d837e0c",
+      "private_b_knockout_metrics": null,
+      "seed": 42
+    },
+    "seed42_post_initial_training": {
+      "arm": "post_initial_training",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "f8b2067d46771c230ea57d97696e7035d8f2374f8d079ba4a403a961478e54f8",
+      "official_test_metrics": {
+        "accuracy": 0.8550316678395496,
+        "brier": 0.26127887403400873,
+        "ece": 0.11988866830673084,
+        "nll": 1.1382106666898903,
+        "official_metric": 0.8227717997215649
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "808087e2ffa23b5d8302ed65009f72d54dc0dbb95ec9e55912d91c5d1a896e52",
+      "private_b_knockout_metrics": null,
+      "seed": 42
+    },
+    "seed42_private_kd": {
+      "arm": "private_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "86d0eb9388d028c4506c93454fc99c7efb1df81821d28bfafa6029d09915dc7d",
+      "official_test_metrics": {
+        "accuracy": 0.8458831808585503,
+        "brier": 0.26876434156155554,
+        "ece": 0.117951667645855,
+        "nll": 0.9182949781331341,
+        "official_metric": 0.822724993729014
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "9e238570370fa84e7b927e67723f4ea78a58f634baa35bcb02a6ac6b47d50562",
+      "private_b_knockout_metrics": {
+        "accuracy": 0.788881069669247,
+        "brier": 0.30420212045572276,
+        "ece": 0.05740116510412304,
+        "nll": 0.5766074286645785,
+        "official_metric": 0.752137544612197
+      },
+      "seed": 42
+    },
+    "seed42_private_label": {
+      "arm": "private_label",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "b00b8baf1f15eaab89d44af5f8e4a31da50941036977edeb5363c766954d6818",
+      "official_test_metrics": {
+        "accuracy": 0.8388458831808585,
+        "brier": 0.26753594282705134,
+        "ece": 0.11248666979905655,
+        "nll": 0.7534491477505698,
+        "official_metric": 0.8149155914912971
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "4c33c0ece0295bac25303d9525e16b3a1f3bd91c135e2c5d8a8d00777ef87bec",
+      "private_b_knockout_metrics": null,
+      "seed": 42
+    },
+    "seed42_shared_kd": {
+      "arm": "shared_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "cb0635ddc35877d37e5393734d6b88c09712b39dfa3d2383286891afa2d32b1f",
+      "official_test_metrics": {
+        "accuracy": 0.8437719915552427,
+        "brier": 0.261095184107993,
+        "ece": 0.11640411267936852,
+        "nll": 0.8862885397440011,
+        "official_metric": 0.8175452270682549
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "7c8991d002bf80bc87ffde483e3a7d6a6d3f799d0be18d2c2596461ab9f35cac",
+      "private_b_knockout_metrics": null,
+      "seed": 42
+    },
+    "seed42_shared_label": {
+      "arm": "shared_label",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "9d23ee1b7d74641bc561a4b498f8d8ad95e13531eeb4f10641d8789bd11a6816",
+      "official_test_metrics": {
+        "accuracy": 0.8219563687543983,
+        "brier": 0.29170238019349487,
+        "ece": 0.11265925269717625,
+        "nll": 0.8453483853532839,
+        "official_metric": 0.7965819430667294
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "85083f0b656b6b886b76849290efd9abc0f04e65b9cb392d28298e791697ff4b",
+      "private_b_knockout_metrics": null,
+      "seed": 42
+    },
+    "seed42_shuffled_private_kd": {
+      "arm": "shuffled_private_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "6477dcf2175830c89a08006da6b32c146ffb70db73c7ba78faf39ef6972303b2",
+      "official_test_metrics": {
+        "accuracy": 0.6481351161154116,
+        "brier": 0.4551685379553808,
+        "ece": 0.03426528848781143,
+        "nll": 0.8429693988532733,
+        "official_metric": 0.5462866255029425
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "dd152daaf9b28c3f38426af8ad36114fbc872238124fddf742e0aadb3d9865c7",
+      "private_b_knockout_metrics": null,
+      "seed": 42
+    },
+    "seed43_matched_shared_kd": {
+      "arm": "matched_shared_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "7216852e84d053a2da8b5887e9dbe33ce95160c09411b63693ae7aa55b4c9260",
+      "official_test_metrics": {
+        "accuracy": 0.8311048557353976,
+        "brier": 0.2983184834755144,
+        "ece": 0.13653835103205783,
+        "nll": 1.0883774382931446,
+        "official_metric": 0.7862707367565913
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "b44d6c402925d6b261f13473f90b6b61981e94bc2d4e7676bcb4bbb20697c26d",
+      "private_b_knockout_metrics": null,
+      "seed": 43
+    },
+    "seed43_no_maintenance": {
+      "arm": "no_maintenance",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "dba0f1f2b60cff90b906056e96fea22419fea3df9ce2a7a480466e84a8f3fda2",
+      "official_test_metrics": {
+        "accuracy": 0.7881773399014779,
+        "brier": 0.38153392136093317,
+        "ece": 0.1740435575536533,
+        "nll": 1.530880010524889,
+        "official_metric": 0.7237802746399491
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "4623f51c6664f178f1da21d25a18aaa4a0e78bae84d3cbe9ce53aac8364b1996",
+      "private_b_knockout_metrics": null,
+      "seed": 43
+    },
+    "seed43_post_initial_training": {
+      "arm": "post_initial_training",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "11a0d2beb7ef2c07645c61bce79a711eea7e7cc1beeb7b9ba6b9bbea2b55e743",
+      "official_test_metrics": {
+        "accuracy": 0.8501055594651654,
+        "brier": 0.26932210327979206,
+        "ece": 0.12809567025091273,
+        "nll": 1.1931262493197048,
+        "official_metric": 0.8173136233101314
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "f9cb44bae90c6b6bd8552b5083ccdcaa8a1144a9938824d69c22ef84e78cc2fe",
+      "private_b_knockout_metrics": null,
+      "seed": 43
+    },
+    "seed43_private_kd": {
+      "arm": "private_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "9bfdd455ff51a878ef02873a7d1921dd7de3fac9f4b64a9297423296a84a49d3",
+      "official_test_metrics": {
+        "accuracy": 0.8409570724841661,
+        "brier": 0.2728638682571393,
+        "ece": 0.11849759156136289,
+        "nll": 0.8472968425698368,
+        "official_metric": 0.809978933123219
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "2ab3ce13d10f7d265fdba216cca28c0bebdc6c597f2c1b543410727494bdd0cb",
+      "private_b_knockout_metrics": {
+        "accuracy": 0.8078817733990148,
+        "brier": 0.27947497890229406,
+        "ece": 0.022099995719290003,
+        "nll": 0.538289952962086,
+        "official_metric": 0.7510888884639919
+      },
+      "seed": 43
+    },
+    "seed43_private_label": {
+      "arm": "private_label",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "8e7c82eb91c593d3bde5419c757ab45006c9847f4f4cd689b9aa5295a9b7f2b3",
+      "official_test_metrics": {
+        "accuracy": 0.8409570724841661,
+        "brier": 0.25878287832687763,
+        "ece": 0.10431424547331627,
+        "nll": 0.6957294731827841,
+        "official_metric": 0.80406891348959
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "2025ce4ec4514a8ff2cc9b66039ffdbb7139f539cd1e7fe213224123267a4605",
+      "private_b_knockout_metrics": null,
+      "seed": 43
+    },
+    "seed43_shared_kd": {
+      "arm": "shared_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "9b761e4c7a2f58ac3b51df2710bd5fe338b14ae2104465890cf4791d61f56980",
+      "official_test_metrics": {
+        "accuracy": 0.8494018296973962,
+        "brier": 0.25544210391654465,
+        "ece": 0.1079529433373954,
+        "nll": 0.8053279419932066,
+        "official_metric": 0.8230435570980252
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "13509b32c38c645378f26615f4b585d68ad8b79802c01f25d92356dd4cb2cfbb",
+      "private_b_knockout_metrics": null,
+      "seed": 43
+    },
+    "seed43_shared_label": {
+      "arm": "shared_label",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "a044871261184a7083aaa7dc07ab77311eec09252ad4ed0bbb35ae560cd934fb",
+      "official_test_metrics": {
+        "accuracy": 0.8536242083040113,
+        "brier": 0.2466973377762634,
+        "ece": 0.09876302882938902,
+        "nll": 0.6971509679786972,
+        "official_metric": 0.823230916170941
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "ee8a46bf1d27100c175702c81ad3924a0f39a56a62e2d12c8a8f235e53092ddb",
+      "private_b_knockout_metrics": null,
+      "seed": 43
+    },
+    "seed43_shuffled_private_kd": {
+      "arm": "shuffled_private_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "9ac44105bf00621deb14b385e8503425a850ed24de6852d3768317afa7fc4c74",
+      "official_test_metrics": {
+        "accuracy": 0.4897959183673469,
+        "brier": 0.625288836122685,
+        "ece": 0.14349170406451786,
+        "nll": 1.1578487258878702,
+        "official_metric": 0.31401543052302905
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "3145ad8db37e99e9c87d62874d170dcb14e748e6aae574b6b84717d9ecb631e8",
+      "private_b_knockout_metrics": null,
+      "seed": 43
+    },
+    "seed44_matched_shared_kd": {
+      "arm": "matched_shared_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "78ea34459a9520dd2d56bdd0d7bda9087238e839a49a3fdb6579f7953fb8703f",
+      "official_test_metrics": {
+        "accuracy": 0.8318085855031668,
+        "brier": 0.29270663710779166,
+        "ece": 0.13400625517970843,
+        "nll": 1.0113262044486977,
+        "official_metric": 0.7800687499936014
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "026259a5a28a5028e95f2d8b9b6cf02e6539660c0e0031046bad6a356ecd3c3e",
+      "private_b_knockout_metrics": null,
+      "seed": 44
+    },
+    "seed44_no_maintenance": {
+      "arm": "no_maintenance",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "9c979a02679d82c48aada4969719477d1b022520bd37fd3adb21df4fd34def59",
+      "official_test_metrics": {
+        "accuracy": 0.7375087966220971,
+        "brier": 0.48510310839029036,
+        "ece": 0.23498191982895775,
+        "nll": 2.126134491391461,
+        "official_metric": 0.6808271840942735
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "0480ecf018506033b39905a33f88d1e1cb2492b137a449e9c9c682240d7cac35",
+      "private_b_knockout_metrics": null,
+      "seed": 44
+    },
+    "seed44_post_initial_training": {
+      "arm": "post_initial_training",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "897e56ec7c11999b7c3ae49edf88bfba73b8075becd71394b6422c2b10d9d465",
+      "official_test_metrics": {
+        "accuracy": 0.856439127375088,
+        "brier": 0.25326167047575027,
+        "ece": 0.11671983573473338,
+        "nll": 1.0611108674008725,
+        "official_metric": 0.8264690677666628
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "e13c2a9615693f9cc801e7a101b8c7abd385ad915ecbdeef003d4b681eef18dd",
+      "private_b_knockout_metrics": null,
+      "seed": 44
+    },
+    "seed44_private_kd": {
+      "arm": "private_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "5f66edfad990de666ff5a87c3848c6db7acc0a550d6eebd989da7c049cd282f6",
+      "official_test_metrics": {
+        "accuracy": 0.8585503166783955,
+        "brier": 0.24914834377219466,
+        "ece": 0.11353584277210642,
+        "nll": 0.8982645109491658,
+        "official_metric": 0.8320336211160695
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "0c7f903c4e84c7d5025d954c62755088179a82c9e5aa98b2a1057440e453c0d1",
+      "private_b_knockout_metrics": {
+        "accuracy": 0.6220971147079521,
+        "brier": 0.6124720925357611,
+        "ece": 0.2879795724202153,
+        "nll": 1.3070329847893891,
+        "official_metric": 0.4828138604427655
+      },
+      "seed": 44
+    },
+    "seed44_private_label": {
+      "arm": "private_label",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "37340d64089245a90870119597abb4ff743a5b86ac6c4b3986b70b05e184daca",
+      "official_test_metrics": {
+        "accuracy": 0.856439127375088,
+        "brier": 0.2483867551485677,
+        "ece": 0.11010508504878957,
+        "nll": 0.7678599297792978,
+        "official_metric": 0.8291874019516904
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "375f69908fc6ec35b0b911b4c5f4b05ac9d5cc06476404c02bc38c80b6ff2adf",
+      "private_b_knockout_metrics": null,
+      "seed": 44
+    },
+    "seed44_shared_kd": {
+      "arm": "shared_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "d8c04b1334ff55161655ea5410b52dca0587018b8102ba4d864355a29c448577",
+      "official_test_metrics": {
+        "accuracy": 0.8627726952850105,
+        "brier": 0.24540965449615076,
+        "ece": 0.1100084686047288,
+        "nll": 0.823408549592461,
+        "official_metric": 0.8360680451223612
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "976326aa587e66863473a1255bd8a81624d213132cb65a518a93e6ef8f2f6ee6",
+      "private_b_knockout_metrics": null,
+      "seed": 44
+    },
+    "seed44_shared_label": {
+      "arm": "shared_label",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "8ee76ceb232bb889be415df0feb26abc926e9e9c6efdc8b35acf790534707342",
+      "official_test_metrics": {
+        "accuracy": 0.8522167487684729,
+        "brier": 0.24806664750686497,
+        "ece": 0.1065466039951316,
+        "nll": 0.7253961789545499,
+        "official_metric": 0.8245305872969146
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "a1dd63d28c1b97d6a97507c562a9b371228c59905c0bf57398da478cd3443c0d",
+      "private_b_knockout_metrics": null,
+      "seed": 44
+    },
+    "seed44_shuffled_private_kd": {
+      "arm": "shuffled_private_kd",
+      "checkpoint": "unbundled_source_artifact",
+      "checkpoint_sha256": "7b4db39f66ce6945e9b7f4f7b0578a39a4951640e43e23c9d89b0f260db557f2",
+      "official_test_metrics": {
+        "accuracy": 0.4897959183673469,
+        "brier": 0.6175543092383572,
+        "ece": 0.07510737585423052,
+        "nll": 1.1801773583312003,
+        "official_metric": 0.3869502728829564
+      },
+      "prediction_artifact": "unbundled_source_artifact",
+      "prediction_sha256": "08883f8905842ab265df4053254e35cf40086865efe7b10e2e429c1a451288bd",
+      "private_b_knockout_metrics": null,
+      "seed": 44
+    }
+  },
+  "experiment": "pfm_tweeteval_emotion_test_evaluation_task",
+  "split": {
+    "label_histogram": {
+      "0": 558,
+      "1": 358,
+      "2": 123,
+      "3": 382
+    },
+    "official_metric": "macro-F1",
+    "row_ids_sha256": "25fe65a99f367a8e8d642b60ed2b23689d32914d280840f082f75bc9290c91b7",
+    "rows": 1421
+  },
+  "status": "complete",
+  "task": "emotion",
+  "test_access_completed_at": "2026-07-20T18:25:28.694825+00:00",
+  "test_access_started_at": "2026-07-20T18:16:48.845038+00:00",
+  "test_consumed": true,
+  "topology": {
+    "active_private_tasks": [
+      "emotion"
+    ],
+    "gamma": 0.75,
+    "shared_b_experts": 2,
+    "shared_r": 4,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "task_r": 1
+  }
+}

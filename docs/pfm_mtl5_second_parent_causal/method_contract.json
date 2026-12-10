@@ -1,0 +1,87 @@
+{
+  "allowed_old_artifacts": {
+    "acquisition_teacher_logits": "train_only_teacher",
+    "seed42_seed43_normal_noop_and_pfm_endpoints": "analysis_only_and_transplant_sources",
+    "seed42_seed43_post_acquisition_parents": "initialization"
+  },
+  "auxiliary_targets": [],
+  "conditions": {
+    "frozen_noop": "Peers update only their own private LoRA and heads; shared LoRA and all AGNews-specific tensors remain fixed.",
+    "frozen_pfm_kd": "The frozen-shared peer trajectory is retained and PFM-KD updates only AGNews private A/B tensors.",
+    "normal_noop": "Peers update shared LoRA, their own private LoRA, and their own heads; the target receives a compute-matched backward without an optimizer step.",
+    "normal_pfm_kd": "The normal peer trajectory is retained and PFM-KD updates only AGNews private A/B tensors."
+  },
+  "experiment": "MTL5 simple-parent second-architecture causal closure",
+  "final_prediction_columns": [
+    "agnews_logits",
+    "task_accuracy"
+  ],
+  "forbidden_artifacts": [
+    "official test labels during training",
+    "dev/test-selected anchors",
+    "post-hoc seed-specific hyperparameters",
+    "DER++ tuning or MTL5 benchmark expansion"
+  ],
+  "forbidden_parent_components": [
+    "shared expert bank",
+    "task-conditioned Lambda mixing",
+    "soft router"
+  ],
+  "hard_stop": "No hyperparameter, rank, task-order, anchor, or DER++ search follows this result.",
+  "parent_topology": "frozen W0 + one shared LoRA + one hard-routed private LoRA per task + task-specific heads",
+  "primary_claim": "On a shared-plus-private LoRA parent without an expert bank or task-conditioned mixing, PFM repair should appear when peer training moves the shared LoRA and disappear when that shared LoRA is frozen.",
+  "primary_target": "AGNews label supervision during acquisition; acquisition-time AGNews logits during PFM",
+  "protected_task": "agnews",
+  "required_controls": [
+    "normal_noop",
+    "normal_pfm_kd",
+    "frozen_noop",
+    "frozen_pfm_kd",
+    "forward_shared_transplant",
+    "reverse_shared_transplant",
+    "private_repair_transplant"
+  ],
+  "required_inference_inputs": [
+    "input_ids",
+    "attention_mask",
+    "task_id"
+  ],
+  "required_information_flow_nodes": [
+    "post_acquisition_parent",
+    "target_absent_peer_stream",
+    "shared_state_transition_or_freeze",
+    "train_only_teacher_logits",
+    "target_private_only_maintenance",
+    "official_test_evaluation"
+  ],
+  "scope": "same-parent balanced MTL5 short P0; architecture replication, not an official full-data MoCL comparison",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "source_competence_gate": {
+    "fit_accuracy_min": 0.85,
+    "train_cal_accuracy_min": 0.8,
+    "train_cal_gain_min": 0.2
+  },
+  "status": "method_locked",
+  "success_criterion": {
+    "component_hashes": "exact",
+    "forward_shared_drop_fraction_min_each_seed": 0.8,
+    "frozen_pfm_absolute_gain_max_each_seed": 0.01,
+    "normal_minus_frozen_gain_min_each_seed": 0.03,
+    "normal_pfm_gain_min_each_seed": 0.01,
+    "reverse_shared_restore_fraction_min_each_seed": 0.8,
+    "seed_policy": "all three seeds must be source-competent and pass; a failed seed44 acquisition blocks three-seed confirmation without tuning",
+    "transplant_logit_max_abs_tolerance": 0.0001
+  },
+  "task_order": [
+    "agnews",
+    "yelp",
+    "amazon",
+    "yahoo",
+    "dbpedia"
+  ],
+  "train_only_teacher": "post-acquisition AGNews logits on the same 256 fit rows used by the locked MTL5 short P0"
+}

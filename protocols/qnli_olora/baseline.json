@@ -1,0 +1,26 @@
+{
+  "status": "baseline_locked",
+  "baseline_name": "olora_algorithmic_port",
+  "display_name": "O-LoRA (official-code-faithful algorithmic port)",
+  "source_artifact": "Per-run summary.json produced by experiments/qnli_olora.py",
+  "prediction_column": "cumulative O-LoRA adapter plus task-specific classification head",
+  "target_column": "official GLUE task labels",
+  "row_universe": "QNLI validation capped at 2048 rows plus each peer validation capped at 2048 rows",
+  "tasks": [
+    "cola",
+    "mnli",
+    "mrpc",
+    "qnli",
+    "qqp",
+    "rte",
+    "sst2",
+    "stsb"
+  ],
+  "split_policy": "Official GLUE train/validation splits; train only for initial_training and overwrite",
+  "aggregation_policy": "QNLI accuracy for retention; official per-task GLUE paper metric mean for peers",
+  "metric_definition": "Same evaluator and exact row stream as the PFM, DER++, and Independent LoRA comparisons",
+  "official_repo": "https://github.com/cmnfriend/O-LoRA",
+  "official_commit": "07117e1fc4a5f5ad9308a815a42cee8f46502dc8",
+  "allowed_claim": "Same-protocol two-seed comparison of O-LoRA's prospective-isolation mechanism against locked PFM/DER++ artifacts",
+  "blocked_claim": "Official O-LoRA reproduction, comparison to the paper's published table, or full GLUE/TRACE benchmark superiority"
+}

@@ -1,0 +1,22 @@
+{
+  "anchor_rows": 256,
+  "batch_size": 8,
+  "data_root": "${BERT_DATA_ROOT}",
+  "fit_rows_per_class": 640,
+  "maintenance_interval": 64,
+  "official_test_rows_per_class": 256,
+  "peer_epochs": 2,
+  "protected_task_absence": "AGNews contributes no rows to the peer phase",
+  "source_contract": "protocols/camera_ready/bert.json",
+  "status": "data_contract_locked",
+  "task_order": [
+    "agnews",
+    "yelp",
+    "amazon",
+    "yahoo",
+    "dbpedia"
+  ],
+  "test_policy": "Official test is used only for locked reporting and is never used for acquisition selection, anchors, or hyperparameter choices.",
+  "train_cal_rows_per_class": 128,
+  "train_rows_per_class": 768
+}

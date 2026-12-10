@@ -1,0 +1,143 @@
+{
+  "status": "method_locked",
+  "experiment_id": "tweeteval_cumulative_pfm",
+  "primary_claim": "In a prespecified six-task TweetEval sequence, cumulative PFM-KD can maintain every acquired task through its hard-routed private LoRA A/B tensors while preserving the exact main-training shared trajectory of a paired no-maintenance branch.",
+  "old_effective_signal": "The existing single-target TweetEval protocol protects one designated target while a target-excluded mixture updates the shared LoRA; it does not maintain a growing set of previously acquired tasks.",
+  "task_order": [
+    "emotion",
+    "hate",
+    "irony",
+    "offensive",
+    "sentiment",
+    "stance"
+  ],
+  "task_order_description": "Prespecified canonical order following the dataset configuration list; it is not an official continual-learning order.",
+  "arms": [
+    "no_maintenance",
+    "cumulative_pfm_kd"
+  ],
+  "required_information_flow_nodes": [
+    "task_specific_training_plan",
+    "shared_and_current_task_main_update",
+    "initial_training_boundary_validation_teacher",
+    "train_only_anchor_selection",
+    "initial_training_boundary_anchor_logits",
+    "per_task_persistent_maintenance_optimizer",
+    "all_prior_tasks_maintenance_loop",
+    "triangular_continual_evaluation_matrix",
+    "paired_shared_trajectory_parity_gate"
+  ],
+  "required_inference_inputs": [
+    "input_ids",
+    "attention_mask",
+    "task_id",
+    "shared_lora_state",
+    "task_private_lora_state",
+    "task_mixing_state",
+    "task_router_row",
+    "task_head"
+  ],
+  "forbidden_artifacts": [
+    {
+      "artifact": "validation_labels_or_logits",
+      "role": "forbidden_for_training_and_maintenance"
+    },
+    {
+      "artifact": "future_task_examples",
+      "role": "forbidden_before_that_task_stage"
+    },
+    {
+      "artifact": "old_task_private_parameters_in_main_optimizer",
+      "role": "forbidden"
+    },
+    {
+      "artifact": "shared_or_head_parameters_in_maintenance_optimizer",
+      "role": "forbidden"
+    },
+    {
+      "artifact": "nonzero_weight_decay",
+      "role": "forbidden"
+    }
+  ],
+  "allowed_old_artifacts": [
+    {
+      "artifact": "initial_training_boundary_anchor_logits",
+      "role": "train_only_teacher"
+    },
+    {
+      "artifact": "initial_training_boundary_validation_logits",
+      "role": "analysis_only"
+    },
+    {
+      "artifact": "anchor_labels",
+      "role": "analysis_only"
+    },
+    {
+      "artifact": "pretrained_backbone",
+      "role": "initialization"
+    }
+  ],
+  "primary_target": "Per-task TweetEval classification labels during initial task training; initial_training-boundary logits during private-only PFM-KD maintenance.",
+  "auxiliary_targets": [],
+  "final_prediction_columns": [
+    "official_metric",
+    "accuracy",
+    "teacher_kl",
+    "prediction_agreement"
+  ],
+  "required_controls": [
+    "same_initial_state_no_maintenance",
+    "same_task_order_and_row_sequence",
+    "same_main_optimizer_initialization_and_schedule",
+    "exact_shared_state_parity_at_each_task_boundary",
+    "exact_current_task_state_parity_at_each_task_boundary",
+    "dormant_router_row_invariance",
+    "old_head_and_mixing_invariance",
+    "maintenance_forbidden_parameter_invariance",
+    "maintenance_rng_restoration"
+  ],
+  "formal_protocol": {
+    "model": "meta-llama/Llama-2-7b-hf",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "shared_rank": 4,
+    "private_rank": 1,
+    "shared_b_experts": 2,
+    "gamma": 0.75,
+    "optimizer_steps_per_task": 2048,
+    "gradient_accumulation_steps": 4,
+    "batch_size": 8,
+    "anchor_rows_per_task": 256,
+    "maintenance_interval_main_steps": 64,
+    "maintenance_rows_per_old_task_event": 8,
+    "temperature": 2.0,
+    "main_learning_rate": 6e-05,
+    "maintenance_learning_rate": 6e-05,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0
+  },
+  "smoke_protocol": {
+    "task_order_prefix": [
+      "emotion",
+      "hate",
+      "irony"
+    ],
+    "optimizer_steps_per_task": 16,
+    "gradient_accumulation_steps": 1,
+    "batch_size": 2,
+    "anchor_rows_per_task": 16,
+    "maintenance_interval_main_steps": 8,
+    "maintenance_rows_per_old_task_event": 8,
+    "validation_row_cap_per_task": 64
+  },
+  "success_criterion": {
+    "implementation": "All pre-fit and runtime audits pass; both arms produce a complete triangular evaluation matrix and final summary.",
+    "paired_trajectory": "At every task boundary, shared LoRA tensors, the complete router tables, current-task private/mixing/head tensors, current-task validation logits, and the main-loss sequence are bitwise identical across arms.",
+    "maintenance_locality": "Every maintenance optimizer contains only one old task's private LoRA A/B tensors; all forbidden tensors and all non-target probe logits remain bitwise unchanged for the audited event.",
+    "scientific_smoke": "Report the paired single-seed trend without promoting it to a multi-seed claim."
+  }
+}

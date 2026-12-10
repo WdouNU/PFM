@@ -1,0 +1,28 @@
+{
+  "baseline_name": "same_seed_no_maintenance_residual_continuation",
+  "display_name": "Same-seed residual parent continued on the locked seven-task interference stream without maintenance",
+  "source_artifact": "same-seed summaries produced by experiments/qnli_source_training.py",
+  "prediction_column": "qnli_active_accuracy",
+  "target_column": "official GLUE QNLI validation labels",
+  "row_universe": "first 2048 deterministic official GLUE dev rows per task",
+  "tasks": [
+    "cola",
+    "mnli",
+    "mrpc",
+    "qnli",
+    "qqp",
+    "rte",
+    "sst2",
+    "stsb"
+  ],
+  "split_policy": "official GLUE train/dev; model seeds 42/43/44; data seed fixed at 42; anchors and teachers train-only",
+  "aggregation_policy": "QNLI accuracy plus mean official paper metric over seven peer tasks; seed-level paired deltas before cross-seed aggregation",
+  "metric_definition": "same evaluator and row cap as the source retention runner",
+  "expected_locked_metric": {
+    "seed42_noop_qnli": 0.7861328125,
+    "seed42_noop_peer_average": 0.742411562766236
+  },
+  "recomputed_metric_on_current_rows": "must be written per seed by no_maintenance",
+  "provenance_status": "paired three-seed protocol",
+  "allowed_claim": "same-seed initial_training-to-interference comparisons under this protocol; not a static GLUE benchmark comparison"
+}

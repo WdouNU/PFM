@@ -1,0 +1,18 @@
+{
+  "schema": "tweeteval_cumulative_pfm_runtime_gates_v1",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "smoke": false,
+  "status": "passed",
+  "runtime_gates": {
+    "complete_cumulative_pfm_matrix": true,
+    "complete_no_maintenance_matrix": true,
+    "maintenance_locality_exact": true,
+    "shared_trajectory_exact": true
+  },
+  "source_audit_sha256": "49c5469f5508b36e85f0a7016467e34cd4b08fe8741ec225f6b3c10681e6a9da",
+  "note": "The three formal seed audits contain the same gate payload; this review artifact removes obsolete pre-launch orchestration fields."
+}

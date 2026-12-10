@@ -1,0 +1,31 @@
+{
+  "status": "baseline_locked",
+  "baseline_name": "qnli_same_checkpoint_existing_controls",
+  "source_artifacts": {
+    "existing_arms": "unbundled_source_artifact",
+    "existing_arms_sha256": "89e9be48250792cb942fb264bc34136270c6953d008bbe9d2ddb06a97452f803",
+    "seed42_parent": "unbundled_source_artifact",
+    "seed43_parent": "unbundled_source_artifact",
+    "seed44_parent": "unbundled_source_artifact"
+  },
+  "existing_arms": [
+    "no_maintenance",
+    "private_kd",
+    "private_label",
+    "matched_shared_kd"
+  ],
+  "prediction_column": "per_seed.<seed>.points.<arm>",
+  "target_column": "official GLUE labels",
+  "row_universe": "deterministic first 2048 official validation rows",
+  "split_policy": "official GLUE train/validation; target memory is train-only",
+  "aggregation_policy": "paired within seed before three-seed mean and standard deviation",
+  "metric_definition": "QNLI accuracy and official paper metric for each of seven non-QNLI tasks",
+  "provenance_status": "locked_reproduced",
+  "allowed_claim": "same-parent controlled comparisons within the QNLI target-absent protocol",
+  "blocked_claim": "not an official continual-learning benchmark or official DER++ reproduction",
+  "excluded_artifact": {
+    "path": "unbundled_source_artifact",
+    "provenance_status": "wrong_baseline",
+    "block_reason": "pre-repair invalid matched-shared controls and integrity=false"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "source_artifact": "drift_census_summary.json",
+  "source_artifact_sha256": "f465ba9a697bbd2a4bd96539944b7c8b291911cc442c10bbbdcc17b09e5cce68",
+  "value_origin": "Archived scalar records. No predictions rescored and no bootstrap resamples regenerated.",
+  "population": {
+    "all_runs": 36,
+    "eligible_runs": 30,
+    "eligible_endpoint_drop_pass": 29,
+    "persistent_harm": 28
+  },
+  "evaluation_steps_optimizer": [
+    512,
+    1024,
+    1536,
+    2048
+  ],
+  "step_origin": "Start of target-excluded later-task training, after acquisition.",
+  "last_two_steps": [
+    1536,
+    2048
+  ],
+  "schedule_evidence": "Formal runner CENSUS_CHECKPOINTS; last-two scalar drops retained in archived summary.",
+  "decision_rule_native_metric_scale": {
+    "eligible": true,
+    "endpoint_drop_min": 0.03,
+    "ci95_lower_strictly_greater_than": 0,
+    "each_last_two_drop_min": 0.02
+  },
+  "csv_numeric_units": "Task-native metric points on the 0--100 reported scale; decisions use unrounded native values.",
+  "row_bootstrap": {
+    "draws": 2000,
+    "unit": "Validation rows within each run",
+    "stratified": false,
+    "sampling": "N row indices with replacement; identical indices applied to both predictors and labels.",
+    "contrast": "official_metric(acquisition) - official_metric(no_maintenance)",
+    "ci": "Percentile interval: np.quantile(estimates, 0.025) and np.quantile(estimates, 0.975).",
+    "rng": "numpy.random.default_rng(seed)",
+    "numpy_version_in_packaged_analysis_environment": "1.26.4",
+    "seed_payload": "UTF-8: model_seed::target::sampling_rule::drift_bootstrap",
+    "seed_digest": "BLAKE2b with digest_size=8; digest interpreted as an unsigned little-endian integer.",
+    "seed_column": "bootstrap_seed_hex; convert with int(value, 16).",
+    "settings_evidence": "Code-derived from archived helper and aggregation call; CSV CIs copied from saved summary.",
+    "independent_of_target_cluster_bootstraps": true
+  },
+  "code_entrypoints": {
+    "row_bootstrap": "pfm/drift_census.py::paired_metric_delta",
+    "seed": "pfm/tweeteval_protocol.py::stable_seed",
+    "aggregation": "tools/aggregate_tweeteval_all_target_drift_census.py::load_cell"
+  },
+  "missing_from_aggregate": [
+    "Full 512/1024 checkpoint scores",
+    "Per-run row-level logits and labels"
+  ],
+  "publication_status": "Local release asset; public repository/extended-version address not yet confirmed."
+}

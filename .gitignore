@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+reproduced/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+.env
+*.log

@@ -1,0 +1,28 @@
+{
+  "provenance_status": "p0_local_same_run_controls",
+  "allowed_claim": "Only causal statements from the QNLI initial_training-to-interference comparison are supported. Do not compare these capped-validation scores with separate full-validation benchmark runs.",
+  "row_universe": "Full official GLUE train splits; identical fixed QNLI initial_training batches; identical non-QNLI interference batches; deterministic QNLI validation subset capped at 2048 rows.",
+  "split_policy": "Official Hugging Face GLUE train/validation source splits, data_seed=42 for both model seeds, no templates.",
+  "aggregation_policy": "Primary outcome is score change from each arm's own post-initial_training checkpoint. Absolute post-interference score is secondary.",
+  "baseline_identities": {
+    "shared_only": "same-run shared_r7/task_r0/B3 control",
+    "direct_residual": "same-run shared_r4/task_r1/B2/gamma0.75 intervention",
+    "private_knockout": "same residual checkpoint evaluated on the standard forward path after temporarily zeroing QNLI private lora_B tensors"
+  },
+  "comparability": {
+    "model": "meta-llama/Llama-2-7b-hf",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "lr": 6e-05,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "task_weight_type": "sqrt_inverse",
+    "label_word_head_init": true,
+    "glue_templates": false,
+    "max_val_samples_per_task": 2048
+  }
+}

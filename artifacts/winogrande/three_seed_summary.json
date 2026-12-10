@@ -1,0 +1,503 @@
+{
+  "decision": "authorize_winogrande_main_paper_result",
+  "experiment": "winogrande_fresh_seed45_confirmation",
+  "forbidden_followup_seeds": [
+    46,
+    47
+  ],
+  "historical_preregistered_gate_analysis_only": {
+    "deltas": {
+      "mean_pfm_minus_derpp_peer": 0.014285714285714382,
+      "mean_pfm_minus_derpp_target": 0.000789265982636104,
+      "mean_pfm_minus_noop": 0.01920547224414626,
+      "mean_pfm_minus_shuffled": 0.03446461457511182,
+      "pfm_minus_derpp_peer_by_seed": [
+        0.009714285714285786,
+        0.01542857142857157,
+        0.017714285714285793
+      ],
+      "pfm_minus_derpp_target_by_seed": [
+        -0.019731649565903786,
+        0.022099447513812098,
+        0.0
+      ],
+      "pfm_minus_noop_by_seed": [
+        0.030781373322809724,
+        0.017363851617995252,
+        0.009471191791633804
+      ],
+      "pfm_minus_shuffled_by_seed": [
+        0.04972375690607733,
+        0.03709550118389893,
+        0.016574585635359185
+      ]
+    },
+    "gates": {
+      "mean_pfm_minus_derpp_target_at_least_minus_0p005": true,
+      "mean_pfm_minus_shuffled_at_least_0p01": true,
+      "peer_advantage_or_structural_no_harm": true,
+      "pfm_minus_noop_positive_all_seeds": true
+    },
+    "passed": true,
+    "structural_peer_no_harm": true
+  },
+  "means": {
+    "derpp_budget_matched": {
+      "peer_mean": 0.7260952380952381,
+      "target": 0.7213891081294396
+    },
+    "independent_total_matched": {
+      "peer_mean": 0.568952380952381,
+      "post_initial_training_target": 0.6714022625624835,
+      "target": 0.6714022625624835
+    },
+    "matched_shared_kd": {
+      "peer_mean": 0.7390476190476191,
+      "target": 0.7082346750855039
+    },
+    "no_maintenance": {
+      "peer_mean": 0.7403809523809525,
+      "target": 0.7029729018679296
+    },
+    "private_kd": {
+      "peer_mean": 0.7403809523809525,
+      "target": 0.7221783741120759
+    },
+    "private_label": {
+      "peer_mean": 0.7403809523809525,
+      "target": 0.712707182320442
+    },
+    "shuffled_private_kd": {
+      "peer_mean": 0.7403809523809525,
+      "target": 0.687713759536964
+    }
+  },
+  "missing_artifacts": [],
+  "passed": true,
+  "per_seed": {
+    "42": {
+      "end_to_end_isolation": {
+        "independent_total_matched": {
+          "parameter_ratio_vs_shared_private_lora": 1.0305050632115227,
+          "peer_mean": 0.5788571428571426,
+          "post_initial_training_target": 0.7750591949486977,
+          "target": 0.7750591949486977
+        }
+      },
+      "interpretation_status": "retention_interpretable",
+      "resource_accounting": {
+        "derpp": {
+          "anchor_label_logit_tensor_bytes": 114702336,
+          "cuda_peak_allocated_bytes": 15118949888,
+          "extra_backward_calls": 256,
+          "wall_seconds": 1138.3147707949392
+        },
+        "independent": {
+          "cuda_peak_allocated_bytes": 15077800960,
+          "extra_maintenance_backwards": 0,
+          "replay_or_anchor_bytes": 0,
+          "wall_seconds": 1179.5274963160045
+        },
+        "independent_parameters": {
+          "active_target_parameters": 2097152,
+          "parameters_per_rank": 1048576,
+          "per_task_trainable": {
+            "ARC-Challenge": 2097152,
+            "ARC-Easy": 2097152,
+            "boolq": 2097152,
+            "hellaswag": 2097152,
+            "openbookqa": 2097152,
+            "piqa": 2097152,
+            "social_i_qa": 2097152,
+            "winogrande": 2097152
+          },
+          "rank_map": {
+            "ARC-Challenge": 2,
+            "ARC-Easy": 2,
+            "boolq": 2,
+            "hellaswag": 2,
+            "openbookqa": 2,
+            "piqa": 2,
+            "social_i_qa": 2,
+            "winogrande": 2
+          },
+          "source_shared_private_lora_adapter_parameters": 16280576,
+          "total_parameter_ratio_vs_source": 1.0305050632115227,
+          "trainable_tensor_count": 2048,
+          "trainable_total": 16777216
+        }
+      },
+      "same_parent_points": {
+        "derpp_budget_matched": {
+          "peer_mean": 0.7371428571428572,
+          "target": 0.7474348855564326
+        },
+        "matched_shared_kd": {
+          "peer_mean": 0.7474285714285714,
+          "target": 0.7079715864246251
+        },
+        "no_maintenance": {
+          "peer_mean": 0.746857142857143,
+          "target": 0.696921862667719
+        },
+        "private_kd": {
+          "peer_mean": 0.746857142857143,
+          "target": 0.7277032359905288
+        },
+        "private_label": {
+          "peer_mean": 0.746857142857143,
+          "target": 0.7205998421468035
+        },
+        "shuffled_private_kd": {
+          "peer_mean": 0.746857142857143,
+          "target": 0.6779794790844514
+        }
+      },
+      "source_competence": {
+        "artifact": "unbundled_source_artifact",
+        "gates": {
+          "initial_training_gain_at_least_0p05": true,
+          "both_train_only_folds_nonempty": true,
+          "gate_a_accuracy_at_least_0p65": true,
+          "gate_b_accuracy_at_least_0p65": true,
+          "post_initial_training_accuracy_at_least_0p65": true
+        },
+        "metrics": {
+          "initial_training_gain": 0.32400000000000007,
+          "initial_accuracy": 0.472,
+          "post_initial_training_accuracy": 0.796,
+          "train_only_fold_accuracy": {
+            "gate_a": 0.8828125,
+            "gate_b": 0.875
+          },
+          "train_only_fold_rows": {
+            "gate_a": 128,
+            "gate_b": 128
+          }
+        },
+        "passed": true,
+        "seed_matches": true,
+        "status": "source_competence_passed",
+        "target_matches": true,
+        "thresholds": {
+          "initial_training_gain": 0.05,
+          "post_initial_training_accuracy": 0.65,
+          "train_only_fold_accuracy": 0.65
+        }
+      },
+      "structural_peer_no_harm": true
+    },
+    "43": {
+      "end_to_end_isolation": {
+        "independent_total_matched": {
+          "parameter_ratio_vs_shared_private_lora": 1.0305050632115227,
+          "peer_mean": 0.5622857142857143,
+          "post_initial_training_target": 0.7434885556432518,
+          "target": 0.7434885556432518
+        }
+      },
+      "interpretation_status": "retention_interpretable",
+      "resource_accounting": {
+        "derpp": {
+          "anchor_label_logit_tensor_bytes": 114702336,
+          "cuda_peak_allocated_bytes": 15118949888,
+          "extra_backward_calls": 256,
+          "wall_seconds": 1105.4426835090853
+        },
+        "independent": {
+          "cuda_peak_allocated_bytes": 15077800960,
+          "extra_maintenance_backwards": 0,
+          "replay_or_anchor_bytes": 0,
+          "wall_seconds": 1149.3776075839996
+        },
+        "independent_parameters": {
+          "active_target_parameters": 2097152,
+          "parameters_per_rank": 1048576,
+          "per_task_trainable": {
+            "ARC-Challenge": 2097152,
+            "ARC-Easy": 2097152,
+            "boolq": 2097152,
+            "hellaswag": 2097152,
+            "openbookqa": 2097152,
+            "piqa": 2097152,
+            "social_i_qa": 2097152,
+            "winogrande": 2097152
+          },
+          "rank_map": {
+            "ARC-Challenge": 2,
+            "ARC-Easy": 2,
+            "boolq": 2,
+            "hellaswag": 2,
+            "openbookqa": 2,
+            "piqa": 2,
+            "social_i_qa": 2,
+            "winogrande": 2
+          },
+          "source_shared_private_lora_adapter_parameters": 16280576,
+          "total_parameter_ratio_vs_source": 1.0305050632115227,
+          "trainable_tensor_count": 2048,
+          "trainable_total": 16777216
+        }
+      },
+      "same_parent_points": {
+        "derpp_budget_matched": {
+          "peer_mean": 0.7262857142857142,
+          "target": 0.7024467245461721
+        },
+        "matched_shared_kd": {
+          "peer_mean": 0.7205714285714285,
+          "target": 0.7119179163378059
+        },
+        "no_maintenance": {
+          "peer_mean": 0.7417142857142858,
+          "target": 0.7071823204419889
+        },
+        "private_kd": {
+          "peer_mean": 0.7417142857142858,
+          "target": 0.7245461720599842
+        },
+        "private_label": {
+          "peer_mean": 0.7417142857142858,
+          "target": 0.712707182320442
+        },
+        "shuffled_private_kd": {
+          "peer_mean": 0.7417142857142858,
+          "target": 0.6874506708760852
+        }
+      },
+      "source_competence": {
+        "artifact": "unbundled_source_artifact",
+        "gates": {
+          "initial_training_gain_at_least_0p05": true,
+          "both_train_only_folds_nonempty": true,
+          "gate_a_accuracy_at_least_0p65": true,
+          "gate_b_accuracy_at_least_0p65": true,
+          "post_initial_training_accuracy_at_least_0p65": true
+        },
+        "metrics": {
+          "initial_training_gain": 0.30800000000000005,
+          "initial_accuracy": 0.472,
+          "post_initial_training_accuracy": 0.78,
+          "train_only_fold_accuracy": {
+            "gate_a": 0.890625,
+            "gate_b": 0.8828125
+          },
+          "train_only_fold_rows": {
+            "gate_a": 128,
+            "gate_b": 128
+          }
+        },
+        "passed": true,
+        "seed_matches": true,
+        "status": "source_competence_passed",
+        "target_matches": true,
+        "thresholds": {
+          "initial_training_gain": 0.05,
+          "post_initial_training_accuracy": 0.65,
+          "train_only_fold_accuracy": 0.65
+        }
+      },
+      "structural_peer_no_harm": true
+    },
+    "45": {
+      "end_to_end_isolation": {
+        "independent_total_matched": {
+          "parameter_ratio_vs_shared_private_lora": 1.0305050632115227,
+          "peer_mean": 0.5657142857142857,
+          "post_initial_training_target": 0.4956590370955012,
+          "target": 0.4956590370955012
+        }
+      },
+      "interpretation_status": "retention_interpretable",
+      "resource_accounting": {
+        "derpp": {
+          "anchor_label_logit_tensor_bytes": 114702336,
+          "cuda_peak_allocated_bytes": 15118949888,
+          "extra_backward_calls": 256,
+          "wall_seconds": 1106.3526483019814
+        },
+        "independent": {
+          "cuda_peak_allocated_bytes": 15077800960,
+          "extra_maintenance_backwards": 0,
+          "replay_or_anchor_bytes": 0,
+          "wall_seconds": 1184.2048753718846
+        },
+        "independent_parameters": {
+          "active_target_parameters": 2097152,
+          "parameters_per_rank": 1048576,
+          "per_task_trainable": {
+            "ARC-Challenge": 2097152,
+            "ARC-Easy": 2097152,
+            "boolq": 2097152,
+            "hellaswag": 2097152,
+            "openbookqa": 2097152,
+            "piqa": 2097152,
+            "social_i_qa": 2097152,
+            "winogrande": 2097152
+          },
+          "rank_map": {
+            "ARC-Challenge": 2,
+            "ARC-Easy": 2,
+            "boolq": 2,
+            "hellaswag": 2,
+            "openbookqa": 2,
+            "piqa": 2,
+            "social_i_qa": 2,
+            "winogrande": 2
+          },
+          "source_shared_private_lora_adapter_parameters": 16280576,
+          "total_parameter_ratio_vs_source": 1.0305050632115227,
+          "trainable_tensor_count": 2048,
+          "trainable_total": 16777216
+        }
+      },
+      "same_parent_points": {
+        "derpp_budget_matched": {
+          "peer_mean": 0.7148571428571427,
+          "target": 0.7142857142857143
+        },
+        "matched_shared_kd": {
+          "peer_mean": 0.7491428571428571,
+          "target": 0.7048145224940805
+        },
+        "no_maintenance": {
+          "peer_mean": 0.7325714285714285,
+          "target": 0.7048145224940805
+        },
+        "private_kd": {
+          "peer_mean": 0.7325714285714285,
+          "target": 0.7142857142857143
+        },
+        "private_label": {
+          "peer_mean": 0.7325714285714285,
+          "target": 0.7048145224940805
+        },
+        "shuffled_private_kd": {
+          "peer_mean": 0.7325714285714285,
+          "target": 0.6977111286503551
+        }
+      },
+      "source_competence": {
+        "artifact": "unbundled_source_artifact",
+        "gates": {
+          "initial_training_gain_at_least_0p05": true,
+          "both_train_only_folds_nonempty": true,
+          "gate_a_accuracy_at_least_0p65": true,
+          "gate_b_accuracy_at_least_0p65": true,
+          "post_initial_training_accuracy_at_least_0p65": true
+        },
+        "metrics": {
+          "initial_training_gain": 0.268,
+          "initial_accuracy": 0.472,
+          "post_initial_training_accuracy": 0.74,
+          "train_only_fold_accuracy": {
+            "gate_a": 0.890625,
+            "gate_b": 0.8671875
+          },
+          "train_only_fold_rows": {
+            "gate_a": 128,
+            "gate_b": 128
+          }
+        },
+        "passed": true,
+        "seed_matches": true,
+        "status": "source_competence_passed",
+        "target_matches": true,
+        "thresholds": {
+          "initial_training_gain": 0.05,
+          "post_initial_training_accuracy": 0.65,
+          "train_only_fold_accuracy": 0.65
+        }
+      },
+      "structural_peer_no_harm": true
+    }
+  },
+  "primary_gate": {
+    "deltas": {
+      "mean_pfm_minus_derpp_peer": 0.014285714285714382,
+      "mean_pfm_minus_derpp_target": 0.000789265982636104,
+      "mean_pfm_minus_noop": 0.01920547224414626,
+      "mean_pfm_minus_shuffled": 0.03446461457511182,
+      "pfm_minus_derpp_peer_by_seed": [
+        0.009714285714285786,
+        0.01542857142857157,
+        0.017714285714285793
+      ],
+      "pfm_minus_derpp_target_by_seed": [
+        -0.019731649565903786,
+        0.022099447513812098,
+        0.0
+      ],
+      "pfm_minus_noop_by_seed": [
+        0.030781373322809724,
+        0.017363851617995252,
+        0.009471191791633804
+      ],
+      "pfm_minus_shuffled_by_seed": [
+        0.04972375690607733,
+        0.03709550118389893,
+        0.016574585635359185
+      ]
+    },
+    "gates": {
+      "mean_pfm_minus_derpp_target_at_least_minus_0p005": true,
+      "mean_pfm_minus_shuffled_at_least_0p01": true,
+      "peer_advantage_or_structural_no_harm": true,
+      "pfm_minus_noop_positive_all_seeds": true
+    },
+    "passed": true,
+    "structural_peer_no_harm": true
+  },
+  "provenance_note": "Prospective completion using exactly one untouched seed45 after seed44 failed initial_training. Seed44 remains disclosed and this aggregate does not erase the observed 3/4 source-initial_training success rate.",
+  "row_universe": {
+    "peers": "fixed first 250 labeled rows per peer task",
+    "target": "all 1267 locked labeled WinoGrande validation rows"
+  },
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "source_competence_gate": {
+    "blocked_seeds": [],
+    "passed": true,
+    "rule": "Retention is interpretable only after post-initial_training accuracy >=0.65, initial_training gain >=0.05, and both train-only source fold accuracies >=0.65.",
+    "valid_seeds": [
+      42,
+      43,
+      45
+    ]
+  },
+  "source_valid_seed_means_analysis_only": {
+    "derpp_budget_matched": {
+      "peer_mean": 0.7260952380952381,
+      "target": 0.7213891081294396
+    },
+    "independent_total_matched": {
+      "peer_mean": 0.568952380952381,
+      "post_initial_training_target": 0.6714022625624835,
+      "target": 0.6714022625624835
+    },
+    "matched_shared_kd": {
+      "peer_mean": 0.7390476190476191,
+      "target": 0.7082346750855039
+    },
+    "no_maintenance": {
+      "peer_mean": 0.7403809523809525,
+      "target": 0.7029729018679296
+    },
+    "private_kd": {
+      "peer_mean": 0.7403809523809525,
+      "target": 0.7221783741120759
+    },
+    "private_label": {
+      "peer_mean": 0.7403809523809525,
+      "target": 0.712707182320442
+    },
+    "shuffled_private_kd": {
+      "peer_mean": 0.7403809523809525,
+      "target": 0.687713759536964
+    }
+  },
+  "status": "complete"
+}

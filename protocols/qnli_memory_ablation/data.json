@@ -1,0 +1,39 @@
+{
+  "status": "data_locked",
+  "dataset": "GLUE QNLI",
+  "data_seed": 42,
+  "train_use": "initial target training, train-only memory, and unseen-train fidelity audit",
+  "validation_use": "evaluation only",
+  "test_use": "none",
+  "memory_selection": {
+    "legacy_256_namespace": "pfm_anchor",
+    "nested_order_namespace": "pfm_anchor_nested_order_v1",
+    "extension_namespace": "pfm_anchor_extension_v1",
+    "sizes": [
+      16,
+      64,
+      256,
+      1024
+    ],
+    "without_replacement": true,
+    "nested": true,
+    "legacy_256_preserved": true
+  },
+  "unseen_train_audit": {
+    "rows": 512,
+    "namespace": "pfm_anchor_unseen_v1",
+    "excluded_rows": "the full 1024-row maximum memory",
+    "same_rows_across_all_arms_and_model_seeds": true
+  },
+  "validation_audit": {
+    "split": "official QNLI validation",
+    "rows": 2048,
+    "order": "same deterministic order as the locked retention runner"
+  },
+  "leakage_guards": [
+    "memory rows are selected without validation or test outcomes",
+    "unseen-train rows are disjoint from every memory size",
+    "validation rows are never consumed by a maintenance loss",
+    "all row indices and logits are hashed and serialized"
+  ]
+}

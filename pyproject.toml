@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "private-functional-maintenance"
+version = "0.2.0"
+description = "Reference implementation of Private Functional Maintenance"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+
+[tool.setuptools.packages.find]
+include = ["pfm*"]

@@ -1,0 +1,109 @@
+{
+  "status": "method_locked",
+  "experiment_name": "olora_qnli_to_seven_peer_end_to_end",
+  "primary_claim": "Test whether prospective orthogonal LoRA subspace isolation can match PFM target retention and peer performance without replay, teacher logits, or anchor storage.",
+  "implementation_identity": "Faithful algorithmic port of official O-LoRA commit 07117e1 under the locked Llama-2 GLUE classification protocol; not an execution of the official UIE benchmark runner.",
+  "official_method_state": {
+    "stage1": "Train a fresh QNLI LoRA subspace from the pretrained backbone.",
+    "transition": "Freeze stage1 A/B, concatenate them into the cumulative old adapter, and initialize a zero-function stage2 adapter.",
+    "stage2": "Train one peer-stage adapter on the exact mixed seven-peer overwrite stream with abs(A_old @ A_new.T).sum() regularization.",
+    "inference": "Use the cumulative old plus new LoRA update; task identity selects only the classification head."
+  },
+  "required_arms": {
+    "active_param_matched": {
+      "stage_rank": 7,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "budget_role": "Final per-example active adapter plus selected head within 0.3% of PFM's active QNLI path."
+    },
+    "total_param_matched": {
+      "stage_rank": 14,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "budget_role": "Final cumulative adapter plus all heads within 0.2% of PFM's total trainable/deployment PEFT tensors."
+    }
+  },
+  "required_seeds": [
+    42,
+    43
+  ],
+  "data_seed": 42,
+  "locked_stream": {
+    "target": "qnli",
+    "initial_training_optimizer_steps": 2048,
+    "overwrite_optimizer_steps": 2048,
+    "overwrite_tasks": [
+      "cola",
+      "mnli",
+      "mrpc",
+      "qqp",
+      "rte",
+      "sst2",
+      "stsb"
+    ],
+    "main_microbatch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "row_order": "same-seed exact stream hash from the QNLI retention protocol"
+  },
+  "official_code_hyperparameters": {
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lora_alpha": 32.0,
+    "lora_dropout": 0.1,
+    "orthogonality_loss": "abs(A_old @ A_new.T).sum()",
+    "orthogonality_lambda": 0.5,
+    "l2_lambda": 0.0,
+    "initial_training_lr": 0.001,
+    "overwrite_lr": 0.0001,
+    "scheduler": "constant",
+    "weight_decay": 0.0
+  },
+  "protocol_adaptations": {
+    "backbone": "meta-llama/Llama-2-7b-hf sequence classification instead of official UIE generation",
+    "heads": "same per-task label-word initialized heads as PFM and DER++",
+    "stage2_distribution": "the seven-peer mixed overwrite stream is treated as one O-LoRA stage so row order and steps remain identical",
+    "peer_loss_weights": "same sqrt-inverse weights as the locked PFM stream"
+  },
+  "required_integrity": [
+    "official repository URL, commit, license, and core-file hashes exact",
+    "initial QNLI score exact parity with same-seed reference",
+    "stage commit has zero logit delta",
+    "initial_training and overwrite stream hashes exact",
+    "no QNLI rows during overwrite",
+    "stage1 A/B bitwise frozen during overwrite",
+    "QNLI head bitwise frozen during overwrite",
+    "optimizer contains exactly all and only trainable stage parameters",
+    "active or total parameter budget within locked tolerance",
+    "zero replay and anchor bytes"
+  ],
+  "forbidden_artifacts": [
+    "PFM mature checkpoint initialization",
+    "old rows or labels",
+    "teacher logits",
+    "PFM anchors",
+    "validation-selected rank or lambda",
+    "task-routed O-LoRA adapter selection"
+  ],
+  "primary_metrics": [
+    "post-initial_training QNLI accuracy",
+    "final QNLI accuracy and forgetting",
+    "retention trajectory at 256/512/1024/2048 overwrite steps",
+    "seven-peer paper-metric mean",
+    "worst peer score/delta",
+    "stored and active parameters",
+    "replay/anchor bytes",
+    "wall/CUDA time and peak memory"
+  ],
+  "decision_rule": {
+    "olora_pareto_success": "For both seeds, an arm is within 0.005 of PFM-KD final QNLI and within 0.005 of PFM-KD peer mean while using zero replay/anchors.",
+    "pfm_retains_value": "O-LoRA misses either target retention or peer mean by more than 0.005 on either seed, or requires materially greater active/storage parameters.",
+    "indeterminate": "Acquisition accuracy is below 0.90, any integrity audit fails, or the orthogonality term makes optimization non-finite."
+  },
+  "claim_scope": "Two-seed QNLI initial_training-to-seven-peer comparison. This is not an official O-LoRA benchmark reproduction and does not support a general continual-learning superiority claim."
+}

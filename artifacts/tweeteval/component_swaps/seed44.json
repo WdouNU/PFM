@@ -1,0 +1,193 @@
+{
+  "changed_tensor_counts": {
+    "initial_training_to_noop": {
+      "peer_head": 5,
+      "peer_private": 0,
+      "shared_substrate": 925,
+      "target_head": 0,
+      "target_private": 0
+    },
+    "noop_to_pfm": {
+      "peer_head": 0,
+      "peer_private": 0,
+      "shared_substrate": 0,
+      "target_head": 0,
+      "target_private": 256
+    }
+  },
+  "diagnostics": {
+    "forward_shared_explained_fraction": 1.0,
+    "gates": {
+      "forward_shared_fraction_at_least_0p80": true,
+      "pfm_non_target_state_matches_noop": true,
+      "pfm_private_reconstruction_logit_parity": true,
+      "pfm_private_reconstruction_metric_parity": true,
+      "reverse_shared_fraction_at_least_0p80": true,
+      "shared_changed_initial_training_to_noop": true,
+      "source_drop_at_least_0p03": true,
+      "target_head_unchanged_initial_training_to_noop": true,
+      "target_private_unchanged_initial_training_to_noop": true
+    },
+    "passed": true,
+    "pfm_private_reconstruction_logit_max_abs_difference": 0.0,
+    "pfm_private_reconstruction_metric_abs_difference": 0.0,
+    "pfm_recovery_over_noop": 0.18793861840212667,
+    "reverse_shared_recovery_fraction": 1.0,
+    "total_target_drop": 0.16133707620603277
+  },
+  "experiment": "tweetemotion_shared_component_transplant",
+  "fingerprints": {
+    "initial_training": {
+      "peer_head": "1ec4e4611fb30bb0208cabfff63d7ae06d5d808d025bdcced7a1cec748c8c5cf",
+      "peer_private": "0f5c4a55bc67f24109175bf510234796b2dab5e6f474bf80f48bcd114a5eb519",
+      "shared_substrate": "05675ceece0a0d2c64b8730375f78e93663b8758074b361b15445ca78f7a1a0f",
+      "target_head": "02dced7f18a54615993ed9874cf3474e78b221be60aefd41690f737e03f3bb9f",
+      "target_private": "ddee76790be7bde53257f611e2f9e512bc64f1f7ad0e5c657adfd57286c9178e"
+    },
+    "overwrite_noop": {
+      "peer_head": "94620d3626e644118225b8dede60e4ad96f5fb45730e1e5fb0f007dc94595e6d",
+      "peer_private": "0f5c4a55bc67f24109175bf510234796b2dab5e6f474bf80f48bcd114a5eb519",
+      "shared_substrate": "f346a2d6746be224c1a51edffd34f94568bed6a1646694ce9d89fce48787f0e5",
+      "target_head": "02dced7f18a54615993ed9874cf3474e78b221be60aefd41690f737e03f3bb9f",
+      "target_private": "ddee76790be7bde53257f611e2f9e512bc64f1f7ad0e5c657adfd57286c9178e"
+    },
+    "pfm_full": {
+      "peer_head": "94620d3626e644118225b8dede60e4ad96f5fb45730e1e5fb0f007dc94595e6d",
+      "peer_private": "0f5c4a55bc67f24109175bf510234796b2dab5e6f474bf80f48bcd114a5eb519",
+      "shared_substrate": "f346a2d6746be224c1a51edffd34f94568bed6a1646694ce9d89fce48787f0e5",
+      "target_head": "02dced7f18a54615993ed9874cf3474e78b221be60aefd41690f737e03f3bb9f",
+      "target_private": "b1c19c695772d285c625534fdb05a42decfee70a84dfb2745f443f83b57990f2"
+    }
+  },
+  "formal": true,
+  "fresh_metric_parity": {
+    "initial_training": {
+      "absolute_difference": 0.0,
+      "expected": 0.7904076222230467,
+      "observed": 0.7904076222230467,
+      "passed": true
+    },
+    "overwrite_noop": {
+      "absolute_difference": 0.0,
+      "expected": 0.629070546017014,
+      "observed": 0.629070546017014,
+      "passed": true
+    },
+    "pfm_full": {
+      "absolute_difference": 0.0,
+      "expected": 0.8170091644191406,
+      "observed": 0.8170091644191406,
+      "passed": true
+    }
+  },
+  "integrity": {
+    "pfm_non_target_state_matches_noop": true,
+    "pfm_target_private_changed_from_noop": true,
+    "shared_changed_initial_training_to_noop": true,
+    "target_head_unchanged_initial_training_to_noop": true,
+    "target_private_unchanged_initial_training_to_noop": true
+  },
+  "metrics": {
+    "initial_training": {
+      "accuracy": 0.8449197860962567,
+      "brier": 0.29031936786980583,
+      "ece": 0.14249530977371314,
+      "nll": 1.1078848097728466,
+      "official_metric": 0.7904076222230467
+    },
+    "initial_training_with_overwrite_shared": {
+      "accuracy": 0.7433155080213903,
+      "brier": 0.4687992883771692,
+      "ece": 0.22948105989697268,
+      "nll": 2.0800421287865665,
+      "official_metric": 0.629070546017014
+    },
+    "overwrite_noop": {
+      "accuracy": 0.7433155080213903,
+      "brier": 0.4687992883771692,
+      "ece": 0.22948105989697268,
+      "nll": 2.0800421287865665,
+      "official_metric": 0.629070546017014
+    },
+    "overwrite_with_initial_training_shared": {
+      "accuracy": 0.8449197860962567,
+      "brier": 0.29031936786980583,
+      "ece": 0.14249530977371314,
+      "nll": 1.1078848097728466,
+      "official_metric": 0.7904076222230467
+    },
+    "overwrite_with_pfm_private": {
+      "accuracy": 0.8582887700534759,
+      "brier": 0.24688217397046666,
+      "ece": 0.10854175487307442,
+      "nll": 0.8752888956698954,
+      "official_metric": 0.8170091644191406
+    },
+    "pfm_full": {
+      "accuracy": 0.8582887700534759,
+      "brier": 0.24688217397046666,
+      "ece": 0.10854175487307442,
+      "nll": 0.8752888956698954,
+      "official_metric": 0.8170091644191406
+    }
+  },
+  "partition": {
+    "peer_head": {
+      "parameter_count": 49152,
+      "tensor_count": 5
+    },
+    "peer_private": {
+      "parameter_count": 5242880,
+      "tensor_count": 1280
+    },
+    "shared_substrate": {
+      "parameter_count": 6305280,
+      "tensor_count": 1152
+    },
+    "target_head": {
+      "parameter_count": 16384,
+      "tensor_count": 1
+    },
+    "target_private": {
+      "parameter_count": 1048576,
+      "tensor_count": 256
+    }
+  },
+  "prediction_artifact": "unbundled_source_artifact",
+  "seed": 44,
+  "source_checkpoints": {
+    "initial_training": {
+      "path": "unbundled_source_artifact",
+      "sha256": "897e56ec7c11999b7c3ae49edf88bfba73b8075becd71394b6422c2b10d9d465"
+    },
+    "overwrite_noop": {
+      "path": "unbundled_source_artifact",
+      "sha256": "9c979a02679d82c48aada4969719477d1b022520bd37fd3adb21df4fd34def59"
+    },
+    "pfm_full": {
+      "path": "unbundled_source_artifact",
+      "sha256": "5f66edfad990de666ff5a87c3848c6db7acc0a550d6eebd989da7c049cd282f6"
+    }
+  },
+  "split": {
+    "full_row_ids_sha256": "8f2a06a3977330b7acb8954640fd587c6136e5c72c94867c84d185021aa7b20c",
+    "name": "validation",
+    "rows": 374
+  },
+  "status": "complete",
+  "topology": {
+    "active_private_tasks": [
+      "emotion"
+    ],
+    "gamma": 0.75,
+    "shared_b_experts": 2,
+    "shared_r": 4,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "task_r": 1
+  }
+}

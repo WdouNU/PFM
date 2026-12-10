@@ -1,0 +1,73 @@
+{
+  "status": "method_locked",
+  "run_id": "qnli_initial_training_to_interference",
+  "primary_claim": "After QNLI behavior is acquired from an identical fixed row stream, a task-private residual preserves that behavior against subsequent non-QNLI shared updates better than a parameter-matched shared-only topology.",
+  "prior_protocol_issue": "A controlled-frequency pilot undertrained the zero-initialized QNLI private-B branch before retention was tested. This protocol first trains QNLI and then applies a target-excluded stream.",
+  "required_information_flow_nodes": [
+    "fixed_qnli_initial_training_stream",
+    "initial_training_checkpoint",
+    "fixed_non_qnli_interference_stream",
+    "periodic_qnli_retention_eval",
+    "parameter_zero_private_knockout"
+  ],
+  "required_inference_inputs": [
+    "input_ids",
+    "attention_mask",
+    "task_id"
+  ],
+  "forbidden_artifacts": [
+    "qnli_updates_during_interference",
+    "different_initial_training_rows_between_topologies",
+    "different_interference_stream_between_topologies",
+    "runtime_gamma_mask_knockout",
+    "validation_driven_checkpoint_or_hyperparameter_selection",
+    "glue_templates"
+  ],
+  "allowed_old_artifacts": {
+    "earlier_static_multitask_runs": "analysis_only",
+    "controlled_frequency_pilot": "analysis_only"
+  },
+  "primary_target": "QNLI accuracy retention relative to each arm's own post-initial_training score",
+  "auxiliary_targets": [
+    "active-versus-private-knockout QNLI retention",
+    "non-QNLI final paper-metric average",
+    "initial_training and interference stream hashes",
+    "post-initial_training QNLI score parity"
+  ],
+  "final_prediction_columns": [
+    "qnli_active_accuracy",
+    "qnli_private_knockout_accuracy",
+    "qnli_retention_delta",
+    "non_qnli_paper_average"
+  ],
+  "topologies": {
+    "shared": "shared_r=7, task_r=0, shared_b_experts=3, gamma=0",
+    "residual": "shared_r=4, task_r=1, shared_b_experts=2, gamma=0.75 fixed from initial_training step 1"
+  },
+  "fixed_compute": {
+    "initial_training_microbatches": 8192,
+    "interference_microbatches": 8192,
+    "gradient_accumulation_steps": 4,
+    "interference_optimizer_checkpoints": [
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "required_controls": [
+    "parameter_matched_shared_only",
+    "no_interference_repeat_eval",
+    "private_B_parameter_zero_knockout",
+    "two_model_seeds"
+  ],
+  "success_criterion": {
+    "initial_training_gate": "both topologies reach QNLI accuracy >=0.80 and differ by <=0.03 within each seed",
+    "functional_private_gate": "residual active-minus-knockout QNLI accuracy after initial_training >=0.005",
+    "retention_gate": "mean residual retention advantage >=0.005 at two consecutive interference checkpoints in both seeds",
+    "knockout_gate": "private knockout removes >=70% of the active retention advantage at the qualifying checkpoints",
+    "no_harm_gate": "final residual-minus-shared non-QNLI paper average >=-0.005",
+    "stream_gate": "paired initial_training and interference hashes match exactly"
+  },
+  "stop_rule": "Do not tune initial_training steps, interference steps, gamma, rank, learning rate, or task set after observing the formal results."
+}

@@ -1,0 +1,107 @@
+{
+  "anchors_per_task": 256,
+  "data_seed": 42,
+  "default_main_learning_rate": 6e-05,
+  "independent": {
+    "exposure": "same main-training steps; not equal total computation or memory",
+    "time": "historical measured algorithm-time budget, affected by shared-GPU competition",
+    "twelve_task_arm": "not run"
+  },
+  "initialization": "task-indexed private A and task heads; not the model-construction canonical reference",
+  "maintenance_batch_size": 8,
+  "maintenance_interval": 64,
+  "maintenance_learning_rate": 6e-05,
+  "model": "meta-llama/Llama-2-7b-hf",
+  "model_seeds": [
+    42,
+    43,
+    44
+  ],
+  "native_metrics": "equal task-native metric means multiplied by 100; not uniform accuracy",
+  "orders": {
+    "canonical": [
+      "emotion",
+      "hate",
+      "irony",
+      "offensive",
+      "sentiment",
+      "stance"
+    ],
+    "random_20261024": [
+      "irony",
+      "offensive",
+      "stance",
+      "emotion",
+      "hate",
+      "sentiment"
+    ],
+    "reverse": [
+      "stance",
+      "sentiment",
+      "offensive",
+      "irony",
+      "hate",
+      "emotion"
+    ]
+  },
+  "private_rank": 1,
+  "router_state": "Do not infer grid router immobility from absent target data gradients; see router coverage CSVs.",
+  "scope": "Locked protocol and saved-result verification, distinct from the canonical reference runner",
+  "shared_B_experts": 2,
+  "shared_rank": 4,
+  "studies": {
+    "glue": {
+      "orders": 1,
+      "paired_groups": 3,
+      "steps_per_task": 2048,
+      "tasks": [
+        "cola",
+        "sst2",
+        "mrpc",
+        "qqp",
+        "mnli",
+        "rte"
+      ]
+    },
+    "tweeteval_orders": {
+      "orders": 3,
+      "paired_groups": 9,
+      "steps_per_task": 2048,
+      "tasks": [
+        "emotion",
+        "hate",
+        "irony",
+        "offensive",
+        "sentiment",
+        "stance"
+      ]
+    },
+    "twelve_tasks": {
+      "orders": 1,
+      "paired_groups": 3,
+      "steps_per_task": 512,
+      "tasks": [
+        "emotion",
+        "hate",
+        "irony",
+        "offensive",
+        "sentiment",
+        "stance",
+        "cola",
+        "sst2",
+        "mrpc",
+        "qqp",
+        "mnli",
+        "rte"
+      ]
+    }
+  },
+  "temperature": 2,
+  "twelve_task_budget": {
+    "capped_examples": 1536,
+    "capped_updates": 120,
+    "default_examples": 3072,
+    "default_updates": 528
+  },
+  "weight_decay": 0.0
+}

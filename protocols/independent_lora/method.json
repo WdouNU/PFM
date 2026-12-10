@@ -1,0 +1,114 @@
+{
+  "status": "method_locked",
+  "experiment_name": "frozen_independent_task_lora_qnli",
+  "primary_claim": "Test whether hard task isolation provides a better target-retention, peer-no-harm, and resource Pareto point than PFM under the locked QNLI initial_training to seven-peer overwrite protocol.",
+  "method_identity": "A frozen pretrained backbone with one complete routed LoRA A/B pair and one classification head per task; no trainable adapter tensor is shared across tasks.",
+  "required_arms": [
+    "total_param_matched",
+    "active_rank_matched"
+  ],
+  "required_seeds": [
+    42,
+    43
+  ],
+  "data_seed": 42,
+  "locked_stream": {
+    "target": "qnli",
+    "initial_training_optimizer_steps": 2048,
+    "overwrite_optimizer_steps": 2048,
+    "overwrite_tasks": [
+      "cola",
+      "mnli",
+      "mrpc",
+      "qqp",
+      "rte",
+      "sst2",
+      "stsb"
+    ],
+    "main_microbatch_size": 8,
+    "gradient_accumulation_steps": 4
+  },
+  "total_parameter_matched_contract": {
+    "pfm_reference_trainable_parameters": 14764032,
+    "rank_map": {
+      "cola": 2,
+      "mnli": 1,
+      "mrpc": 2,
+      "qnli": 2,
+      "qqp": 1,
+      "rte": 2,
+      "sst2": 2,
+      "stsb": 2
+    },
+    "rank_map_rule": "The two largest train tasks, MNLI and QQP, receive rank1; the six remaining tasks receive rank2. The rule uses train-set size only and no validation result.",
+    "parameter_tolerance_fraction": 0.002
+  },
+  "active_rank_matched_contract": {
+    "pfm_nominal_active_rank": 5,
+    "rank_map": "rank5 for every task",
+    "role": "higher-storage hard-isolation upper bound"
+  },
+  "locked_optimization": {
+    "learning_rate": 6e-05,
+    "task_weights": "sqrt_inverse",
+    "effective_lora_scaling": 12.0,
+    "scaling_source": "PFM gamma0.75 times task-private rank1 scaling16",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "lora_dropout": 0.05
+  },
+  "required_inference_inputs": [
+    "input_ids",
+    "attention_mask",
+    "task_id"
+  ],
+  "forbidden_artifacts": [
+    "replay_rows",
+    "teacher_logits",
+    "PFM_anchors",
+    "shared_trainable_adapter",
+    "validation_selected_rank_map"
+  ],
+  "allowed_old_artifacts": {
+    "same_seed_retention_results": "analysis_only_and_stream_parity",
+    "same_seed_post_initial_training_peer_heads": "initialization_parity_for_peer_heads_only",
+    "PFM_parameter_count": "budget_reference"
+  },
+  "required_controls": [
+    "PFM-label",
+    "PFM-KD",
+    "budget-matched DER++",
+    "sequential shared-private LoRA"
+  ],
+  "required_integrity": [
+    "initial_QNLI_metric_parity",
+    "exact_initial_training_stream_hash",
+    "exact_overwrite_stream_hash",
+    "no_QNLI_rows_during_overwrite",
+    "no_shared_trainable_adapter",
+    "QNLI_adapter_and_head_bitwise_unchanged_during_overwrite",
+    "QNLI_endpoint_function_exactly_unchanged",
+    "optimizer_contains_exactly_all_trainable_parameters"
+  ],
+  "primary_metrics": [
+    "post_initial_training_target_score",
+    "target_retention_AUC",
+    "final_target_retention",
+    "peer_mean",
+    "worst_peer_delta",
+    "stored_adapter_parameters",
+    "active_task_parameters",
+    "replay_storage_bytes",
+    "wall_time"
+  ],
+  "decision_rule": {
+    "independent_dominates": "The total-parameter arm matches or exceeds PFM target retention within 0.005 and peer mean within 0.005 while using no replay; PFM complexity is not justified on this protocol.",
+    "pfm_transfer_advantage": "PFM target retention is within 0.005 of independent while PFM peer mean exceeds total-parameter independent by at least 0.01 at comparable storage.",
+    "hard_isolation_storage_tradeoff": "Only active-rank-matched independent matches PFM and requires substantially greater total storage; PFM occupies a useful compression-transfer Pareto point."
+  },
+  "claim_scope": "Two-seed QNLI initial_training-to-interference comparison only; this is not an official continual-learning benchmark comparison."
+}

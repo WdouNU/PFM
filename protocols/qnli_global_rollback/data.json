@@ -1,0 +1,23 @@
+{
+  "status": "data_locked",
+  "experiment": "qnli_s1_to_s0_rollback",
+  "dataset": "GLUE QNLI-to-seven-peer protocol",
+  "tasks": [
+    "cola",
+    "mnli",
+    "mrpc",
+    "qnli",
+    "qqp",
+    "rte",
+    "sst2",
+    "stsb"
+  ],
+  "evaluation_rows": "The deterministic first at most 2048 official validation rows per task used by the locked QNLI protocol.",
+  "data_seed": 42,
+  "training_rows_consumed": 0,
+  "split_guards": [
+    "no train, validation, or test row enters optimization",
+    "the same ordered validation loaders are used before and after rollback",
+    "labels are used only to compute endpoint task metrics"
+  ]
+}

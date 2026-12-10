@@ -1,0 +1,181 @@
+{
+  "aggregate": {
+    "cuda_peak_allocated_bytes_training": {
+      "mean": 22656904704.0,
+      "per_seed": {
+        "42": 22656626176,
+        "43": 22656626176,
+        "44": 22657461760
+      },
+      "sample_std": 482424.64733054425
+    },
+    "endpoint_qnli": {
+      "mean": 0.9099934895833334,
+      "per_seed": {
+        "42": 0.91455078125,
+        "43": 0.90673828125,
+        "44": 0.90869140625
+      },
+      "sample_std": 0.00406575390520729
+    },
+    "forgetting": {
+      "mean": 0.021809895833333332,
+      "per_seed": {
+        "42": 0.0166015625,
+        "43": 0.02587890625,
+        "44": 0.02294921875
+      },
+      "sample_std": 0.0047424486602648
+    },
+    "peer_average_absolute": {
+      "mean": 0.6320812425479795,
+      "per_seed": {
+        "42": 0.6193268551623782,
+        "43": 0.6264597557265119,
+        "44": 0.6504571167550485
+      },
+      "sample_std": 0.01630871338487409
+    },
+    "post_initial_training_qnli": {
+      "mean": 0.9318033854166666,
+      "per_seed": {
+        "42": 0.93115234375,
+        "43": 0.9326171875,
+        "44": 0.931640625
+      },
+      "sample_std": 0.0007458619295175521
+    },
+    "validation_kl_t2": {
+      "mean": 0.04609696781744512,
+      "per_seed": {
+        "42": 0.039528133686008646,
+        "43": 0.05016026545301326,
+        "44": 0.04860250431331345
+      },
+      "sample_std": 0.005741849991669348
+    },
+    "validation_prediction_agreement": {
+      "mean": 0.9293619791666666,
+      "per_seed": {
+        "42": 0.943359375,
+        "43": 0.92041015625,
+        "44": 0.92431640625
+      },
+      "sample_std": 0.012278436987332225
+    },
+    "wall_seconds_training": {
+      "mean": 6153.450128119905,
+      "per_seed": {
+        "42": 6130.051661413861,
+        "43": 6130.79130686284,
+        "44": 6199.507416083012
+      },
+      "sample_std": 39.888495831943644
+    },
+    "worst_peer_absolute": {
+      "mean": 0.07866095816344433,
+      "per_seed": {
+        "42": 0.04932202547327112,
+        "43": 0.11934983218338904,
+        "44": 0.06731101683367284
+      },
+      "sample_std": 0.03636742091899494
+    }
+  },
+  "allowed_claim": "Under the same QNLI-to-seven-peer stream and evaluator, the protocol-calibrated O-LoRA port obtains the reported three-seed target retention and fidelity.",
+  "arm": "total_param_matched",
+  "claim_limit": "O-LoRA is trained end to end from the same pretrained initialization; it is not a same-post-initial_training-checkpoint updated-parameter-set arm.",
+  "integrity": {
+    "all_audits_passed": true,
+    "all_fidelity_audits_passed": true,
+    "all_three_seeds_present": true,
+    "all_training_audits_passed": true,
+    "prospective_arm_selection": true,
+    "zero_replay_or_anchor_bytes": true
+  },
+  "method": "O-LoRA",
+  "per_seed": {
+    "42": {
+      "cuda_peak_allocated_bytes_training": 22656626176,
+      "endpoint_qnli": 0.91455078125,
+      "fidelity_dir": "<RESULT_ROOT>",
+      "forgetting": 0.0166015625,
+      "peer_average_absolute": 0.6193268551623782,
+      "peer_scores": {
+        "cola": 0.04932202547327112,
+        "mnli": 0.767578125,
+        "mrpc": 0.75,
+        "qqp": 0.8447265625,
+        "rte": 0.36823104693140796,
+        "sst2": 0.9162844036697247,
+        "stsb": 0.6391458225622432
+      },
+      "post_initial_training_qnli": 0.93115234375,
+      "replay_or_anchor_bytes": 0,
+      "seed": 42,
+      "source_run_dir": "<RESULT_ROOT>",
+      "total_deployment_parameters": 14745600,
+      "validation_kl_t2": 0.039528133686008646,
+      "validation_prediction_agreement": 0.943359375,
+      "wall_seconds_training": 6130.051661413861,
+      "worst_peer_absolute": 0.04932202547327112
+    },
+    "43": {
+      "cuda_peak_allocated_bytes_training": 22656626176,
+      "endpoint_qnli": 0.90673828125,
+      "fidelity_dir": "<RESULT_ROOT>",
+      "forgetting": 0.02587890625,
+      "peer_average_absolute": 0.6264597557265119,
+      "peer_scores": {
+        "cola": 0.11934983218338904,
+        "mnli": 0.744140625,
+        "mrpc": 0.7426470588235294,
+        "qqp": 0.849609375,
+        "rte": 0.45126353790613716,
+        "sst2": 0.8807339449541285,
+        "stsb": 0.5974739162183991
+      },
+      "post_initial_training_qnli": 0.9326171875,
+      "replay_or_anchor_bytes": 0,
+      "seed": 43,
+      "source_run_dir": "<RESULT_ROOT>",
+      "total_deployment_parameters": 14745600,
+      "validation_kl_t2": 0.05016026545301326,
+      "validation_prediction_agreement": 0.92041015625,
+      "wall_seconds_training": 6130.79130686284,
+      "worst_peer_absolute": 0.11934983218338904
+    },
+    "44": {
+      "cuda_peak_allocated_bytes_training": 22657461760,
+      "endpoint_qnli": 0.90869140625,
+      "fidelity_dir": "<RESULT_ROOT>",
+      "forgetting": 0.02294921875,
+      "peer_average_absolute": 0.6504571167550485,
+      "peer_scores": {
+        "cola": 0.06731101683367284,
+        "mnli": 0.76708984375,
+        "mrpc": 0.7647058823529411,
+        "qqp": 0.84814453125,
+        "rte": 0.51985559566787,
+        "sst2": 0.8681192660550459,
+        "stsb": 0.71797368137581
+      },
+      "post_initial_training_qnli": 0.931640625,
+      "replay_or_anchor_bytes": 0,
+      "seed": 44,
+      "source_run_dir": "<RESULT_ROOT>",
+      "total_deployment_parameters": 14745600,
+      "validation_kl_t2": 0.04860250431331345,
+      "validation_prediction_agreement": 0.92431640625,
+      "wall_seconds_training": 6199.507416083012,
+      "worst_peer_absolute": 0.06731101683367284
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "status": "completed",
+  "total_deployment_parameters": 14745600
+}

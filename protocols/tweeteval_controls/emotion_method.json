@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "experiment_id": "tweeteval_emotion_pfm",
+  "status": "method_locked",
+  "prerequisite_policy": "Optional upstream summaries verify that the main PFM and frozen-shared comparisons passed; they do not affect training.",
+  "primary_claim": "Private functional maintenance preserves a four-class emotion function during target-absent TweetEval peer training by compensating shared-substrate drift.",
+  "target": "emotion",
+  "peers": [
+    "hate",
+    "irony",
+    "offensive",
+    "sentiment",
+    "stance"
+  ],
+  "excluded": {
+    "emoji": "locked surface-heavy 20-class outlier"
+  },
+  "model": {
+    "base": "meta-llama/Llama-2-7b-hf",
+    "topology": "shared-private LoRA residual shared4/task1/B2/gamma0.75/qkvo",
+    "task_heads": {
+      "emotion": 4,
+      "hate": 2,
+      "irony": 2,
+      "offensive": 2,
+      "sentiment": 3,
+      "stance": 3
+    },
+    "inference_inputs": [
+      "input_ids",
+      "attention_mask",
+      "task_id"
+    ],
+    "forbidden_inference_inputs": [
+      "teacher_logits",
+      "anchor_labels",
+      "validation_labels",
+      "test_rows"
+    ]
+  },
+  "stages": {
+    "initial_training": "2048 optimizer steps on emotion train only",
+    "teacher_cache": "256 deterministic emotion-train anchors; teacher logits are train-only",
+    "overwrite": "2048 optimizer steps on a locked proportional stream over the five peers; emotion is absent",
+    "maintenance": "every 64 overwrite optimizer steps on 8 train anchors",
+    "evaluation": "official validation split only; raw and decontaminated metrics",
+    "test": "untouched"
+  },
+  "arms": [
+    "no_maintenance",
+    "shared_kd",
+    "matched_shared_kd",
+    "shared_label",
+    "private_label",
+    "private_kd",
+    "shuffled_private_kd"
+  ],
+  "required_artifacts": [
+    "method.json",
+    "baseline.json",
+    "implementation_audit.csv",
+    "consumed_feature_manifest.csv",
+    "baseline_provenance_audit.csv",
+    "data_manifest.json",
+    "stream_manifest.json",
+    "summary.json"
+  ],
+  "falsification": {
+    "ecology_target_drop": 0.03,
+    "private_kd_vs_noop": 0.01,
+    "private_kd_vs_shuffled": 0.01,
+    "private_attribution_fraction": 0.7,
+    "peer_mean_drop_max": 0.005,
+    "worst_peer_drop_max": 0.01,
+    "required_model_seeds": [
+      42,
+      43
+    ]
+  }
+}

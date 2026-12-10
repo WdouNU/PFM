@@ -1,0 +1,27 @@
+{
+  "status": "baseline_locked",
+  "baseline_name": "frozen_independent_task_lora",
+  "display_name": "Frozen Independent Task LoRA",
+  "source_artifact": "Per-run summary.json produced by experiments/qnli_independent_lora.py",
+  "prediction_column": "task-routed independent LoRA plus task-specific head",
+  "target_column": "official GLUE task labels",
+  "row_universe": "QNLI validation capped at 2048 rows plus each peer validation capped at 2048 rows",
+  "tasks": [
+    "cola",
+    "mnli",
+    "mrpc",
+    "qnli",
+    "qqp",
+    "rte",
+    "sst2",
+    "stsb"
+  ],
+  "split_policy": "Official GLUE train/validation splits; train only for initial_training and overwrite",
+  "aggregation_policy": "QNLI accuracy for retention; official per-task GLUE paper metric mean for peers",
+  "metric_definition": "Same evaluator as the QNLI retention and DER++ comparisons",
+  "expected_locked_metric": null,
+  "recomputed_metric_on_current_rows": null,
+  "provenance_status": "locked_subset_recomputed",
+  "allowed_claim": "Same-protocol two-seed QNLI initial_training-to-overwrite comparison against locked PFM/DER++ artifacts only",
+  "blocked_claim": "No comparison to published official continual-learning tables or full GLUE leaderboard numbers"
+}

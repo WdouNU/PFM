@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "experiment_id": "tweeteval_emotion_pfm",
+  "target": "emotion",
+  "comparison_tier": "same-parent validation-only comparison",
+  "locked_baseline": "no_maintenance",
+  "row_universe": {
+    "train": "official TweetEval train files at manifest hash a076673ecd625eec802a1a8527ecf69cf7ba1d038614c959b7f422b6af68c46b",
+    "evaluation": "official validation rows; raw plus train-overlap-decontaminated sensitivity",
+    "test": "not loaded"
+  },
+  "matched_dimensions": [
+    "base model",
+    "post-initial_training checkpoint",
+    "task heads",
+    "initial_training row sequence",
+    "overwrite row sequence",
+    "optimizer steps",
+    "main optimizer and scheduler",
+    "maintenance calls and anchor rows",
+    "evaluation rows"
+  ],
+  "allowed_claim": "TweetEval Emotion paired comparison against no-maintenance, shared, label, matched-shared, and shuffled-teacher controls",
+  "forbidden_claims": [
+    "comparison with the TweetEval paper leaderboard",
+    "test-set performance",
+    "task-ID-free inference",
+    "full multi-task benchmark superiority"
+  ]
+}

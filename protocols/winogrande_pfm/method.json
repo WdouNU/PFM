@@ -1,0 +1,97 @@
+{
+  "status": "method_locked",
+  "method_name": "PFM on the WinoGrande-to-commonsense transfer stream",
+  "primary_claim": "Train-only teacher transport restricted to a dormant Commonsense task's private shared-private LoRA A/B tensors preserves its forced-choice function under peer-task overwrite without changing peer-task functions.",
+  "old_effective_signal": "Permanent task-private residuals are used by Commonsense models but do not improve static macro performance; QNLI PFM suggests private tensors may instead be useful as maintained task memory under shared-substrate drift.",
+  "required_information_flow_nodes": [
+    "same_seed_post_initial_training_shared_private_lora_parent",
+    "fixed_target_train_anchor_rows",
+    "answer_token_post_initial_training_teacher_logits",
+    "target_excluded_peer_overwrite_stream",
+    "isolated_target_private_A_B_maintenance",
+    "ordinary_forced_choice_shared_private_lora_inference"
+  ],
+  "required_inference_inputs": [
+    "input_ids",
+    "attention_mask",
+    "task_id"
+  ],
+  "forbidden_artifacts": [
+    "validation_or_test_rows_in_initial_training_or_anchors",
+    "target_rows_in_overwrite_stream",
+    "teacher_logits_at_inference",
+    "post_hoc_target_selection",
+    "different_parent_or_stream_across_arms",
+    "zero_supervised_token_training_rows",
+    "shared_or_peer_private_updates_in_private_maintenance_arms"
+  ],
+  "allowed_old_artifacts": {
+    "upstream_qnli_pfm": "source_check",
+    "post_initial_training_adapter": "initialization",
+    "post_initial_training_teacher_logits": "train_only_teacher",
+    "commonsense_training_rows": "train_only",
+    "official_style_test_rows": "evaluation_only"
+  },
+  "primary_target": "KL divergence to full-vocabulary post-initial_training teacher distributions at supervised response-token positions",
+  "auxiliary_targets": [
+    "supervised response-token private replay",
+    "exact-coordinate-matched shared KD",
+    "full shared KD",
+    "full shared supervised replay"
+  ],
+  "final_prediction_columns": [
+    "target_phrase_accuracy",
+    "target_private_knockout_phrase_accuracy",
+    "peer_phrase_macro"
+  ],
+  "required_controls": [
+    "no_maintenance",
+    "shared_kd",
+    "matched_shared_kd",
+    "shared_label",
+    "private_label",
+    "private_kd",
+    "shuffled_private_kd"
+  ],
+  "locked_schedule": {
+    "targets": [
+      "ARC-Challenge",
+      "openbookqa"
+    ],
+    "target_order": [
+      "ARC-Challenge",
+      "openbookqa"
+    ],
+    "model_seeds": [
+      42,
+      43
+    ],
+    "data_seed": 42,
+    "cutoff_len": 512,
+    "training_row_eligibility": "exact formatter/tokenizer leaves >=1 supervised response token before stream construction",
+    "batch_size": 4,
+    "initial_training_optimizer_steps": 2048,
+    "interference_optimizer_steps": 2048,
+    "interference_checkpoints": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "anchor_rows": 256,
+    "maintenance_interval": 64,
+    "maintenance_anchor_presentations_per_call": 8,
+    "temperature": 2.0,
+    "maintenance_lr": 6e-05
+  },
+  "success_criterion": {
+    "ecology_headroom": 0.03,
+    "private_kd_gain_over_noop": 0.01,
+    "private_kd_gain_over_shuffled": 0.01,
+    "private_attribution": 0.7,
+    "peer_mean_drop_max": 0.005,
+    "worst_peer_drop_max": 0.01,
+    "seed_direction_consistency": "2/2"
+  },
+  "hard_stop": "Training is blocked unless the upstream QNLI PFM aggregate is complete and passed. ARC-Challenge must pass both seeds before OpenBookQA starts."
+}

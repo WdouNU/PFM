@@ -1,0 +1,2 @@
+-r requirements-training.txt
+appdirs==1.4.4

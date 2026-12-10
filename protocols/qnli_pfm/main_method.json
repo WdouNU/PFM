@@ -1,0 +1,83 @@
+{
+  "status": "method_locked",
+  "method_name": "Three-seed QNLI private functional maintenance",
+  "primary_claim": "Periodic train-only functional maintenance of an inactive task's hard-routed private LoRA preserves that task under shared-substrate drift while leaving peer-task functions unchanged.",
+  "prior_evidence": "An initial seed-42 run showed QNLI recovery; this protocol evaluates the same comparison across three seeds.",
+  "required_information_flow_nodes": [
+    "same_seed_post_initial_training_residual_parent",
+    "fixed_qnli_train_anchor_rows",
+    "same_seed_post_initial_training_teacher_logits",
+    "same_data_seed_interference_stream",
+    "isolated_qnli_private_A_B_maintenance",
+    "ordinary_shared_private_lora_inference"
+  ],
+  "required_inference_inputs": [
+    "input_ids",
+    "attention_mask",
+    "task_id"
+  ],
+  "forbidden_artifacts": [
+    "validation_or_test_labels_for_anchor_selection",
+    "seed42_parent_reused_for_seed43_or_seed44",
+    "post_hoc_anchor_or_checkpoint_selection",
+    "changed_inference_architecture",
+    "peer_private_or_shared_updates_in_private_maintenance_arms"
+  ],
+  "allowed_old_artifacts": {
+    "seed42_reference_result": "analysis_only",
+    "same_seed_post_initial_training_checkpoint": "initialization",
+    "same_seed_post_initial_training_teacher_logits": "train_only_teacher",
+    "qnli_training_rows": "train_only"
+  },
+  "primary_target": "KL divergence to same-seed frozen post-initial_training QNLI teacher logits on deterministic train-only anchors",
+  "auxiliary_targets": [
+    "QNLI supervised label replay",
+    "matched-parameter shared KD",
+    "full shared KD",
+    "full shared label replay"
+  ],
+  "final_prediction_columns": [
+    "qnli_active_accuracy",
+    "qnli_private_knockout_accuracy",
+    "non_qnli_paper_average"
+  ],
+  "required_controls": [
+    "no_maintenance",
+    "shared_kd",
+    "matched_shared_kd",
+    "shared_label",
+    "private_label",
+    "private_kd",
+    "shuffled_private_kd"
+  ],
+  "locked_schedule": {
+    "model_seeds": [
+      42,
+      43,
+      44
+    ],
+    "seed_roles": {
+      "42": "prespecified_reference",
+      "43": "confirmation",
+      "44": "confirmation"
+    },
+    "data_seed": 42,
+    "anchor_rows": 256,
+    "maintenance_interval_optimizer_steps": 64,
+    "maintenance_updates": 32,
+    "maintenance_effective_batch_size": 32,
+    "temperature": 2.0,
+    "maintenance_lr": 6e-05,
+    "interference_optimizer_steps": 2048
+  },
+  "success_criterion": {
+    "private_kd_target_gain_over_noop": 0.05,
+    "private_kd_gain_over_shuffled": 0.02,
+    "private_attribution": 0.7,
+    "peer_mean_drop_max": 0.005,
+    "worst_peer_drop_max": 0.005,
+    "seed_direction_consistency": "3/3 overall, including 2/2 prospective confirmatory seeds",
+    "best_feasible_arm": "private_kd_or_private_label"
+  },
+  "hard_stop": "Any same-seed parent mismatch, isolation failure, reversed seed direction, shuffled-teacher match, or peer no-harm failure blocks downstream mechanism and robustness analyses. Private-label matching PFM-KD changes the method identity to private supervised replay."
+}

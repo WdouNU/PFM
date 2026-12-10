@@ -1,0 +1,87 @@
+{
+  "claim_scope": "two-seed QNLI initial-training comparison only",
+  "decision": "mixed_pareto_inconclusive",
+  "deltas": {
+    "total_minus_pfm_auc": 0.029327392578125,
+    "total_minus_pfm_peer": -0.10692768030684441,
+    "total_minus_pfm_target": 0.013671875,
+    "upper_minus_pfm_peer": -0.09094214944013501,
+    "upper_minus_pfm_target": 0.013427734375,
+    "upper_vs_total_parameter_ratio": 2.848888888888889
+  },
+  "locked_derpp_context": {
+    "decision": "pfm_collapses_toward_budget_matched_replay",
+    "source": "<RESULT_ROOT>"
+  },
+  "scientific_interpretation_authorized": true,
+  "status": "completed",
+  "table": {
+    "active_rank_matched": {
+      "by_seed": {
+        "42": {
+          "peer_mean": 0.6438286793833461,
+          "replay_or_anchor_bytes": 0,
+          "target_auc": 0.9365234375,
+          "target_endpoint": 0.9365234375,
+          "trainable_parameters": 42008576
+        },
+        "43": {
+          "peer_mean": 0.6542391875513642,
+          "replay_or_anchor_bytes": 0,
+          "target_auc": 0.9375,
+          "target_endpoint": 0.9375,
+          "trainable_parameters": 42008576
+        }
+      },
+      "mean": {
+        "peer_mean": 0.6490339334673552,
+        "target_auc": 0.93701171875,
+        "target_endpoint": 0.93701171875,
+        "trainable_parameters": 42008576
+      }
+    },
+    "pfm_kd": {
+      "by_seed": {
+        "42": {
+          "peer_mean": 0.742411562766236,
+          "target_auc": 0.901336669921875,
+          "target_endpoint": 0.9228515625
+        },
+        "43": {
+          "peer_mean": 0.7375406030487445,
+          "target_auc": 0.914520263671875,
+          "target_endpoint": 0.92431640625
+        }
+      },
+      "mean": {
+        "peer_mean": 0.7399760829074902,
+        "target_auc": 0.907928466796875,
+        "target_endpoint": 0.923583984375
+      }
+    },
+    "total_param_matched": {
+      "by_seed": {
+        "42": {
+          "peer_mean": 0.6213727080880337,
+          "replay_or_anchor_bytes": 0,
+          "target_auc": 0.935546875,
+          "target_endpoint": 0.935546875,
+          "trainable_parameters": 14745600
+        },
+        "43": {
+          "peer_mean": 0.644724097113258,
+          "replay_or_anchor_bytes": 0,
+          "target_auc": 0.93896484375,
+          "target_endpoint": 0.93896484375,
+          "trainable_parameters": 14745600
+        }
+      },
+      "mean": {
+        "peer_mean": 0.6330484026006458,
+        "target_auc": 0.937255859375,
+        "target_endpoint": 0.937255859375,
+        "trainable_parameters": 14745600
+      }
+    }
+  }
+}

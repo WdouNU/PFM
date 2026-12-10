@@ -1,0 +1,207 @@
+{
+  "allowed_inferences": [
+    "post-step KD versus CE versus KD+CE isolates supervision",
+    "pre-step versus post-step KD+CE isolates placement relative to the main optimizer step",
+    "private-only arms leave endpoint peer outputs identical across independent executions"
+  ],
+  "arms": {
+    "post_private_ce": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_accuracy": {
+        "mean": 0.9217122395833334,
+        "n": 3,
+        "std": 0.004403564211741108
+      },
+      "validation_kl_t2": {
+        "mean": 0.032394794318460665,
+        "n": 3,
+        "std": 0.0005116939361477464
+      },
+      "validation_prediction_agreement": {
+        "mean": 0.9475911458333334,
+        "n": 3,
+        "std": 0.0036648210446607104
+      },
+      "wall_seconds": {
+        "mean": 3816.613658897734,
+        "n": 3,
+        "std": 30.615032807398112
+      }
+    },
+    "post_private_kd": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_accuracy": {
+        "mean": 0.9251302083333334,
+        "n": 3,
+        "std": 0.002776484718299476
+      },
+      "validation_kl_t2": {
+        "mean": 0.02439008362624394,
+        "n": 3,
+        "std": 0.0029904413030163238
+      },
+      "validation_prediction_agreement": {
+        "mean": 0.95361328125,
+        "n": 3,
+        "std": 0.0029296875
+      },
+      "wall_seconds": {
+        "mean": 3833.9186140722595,
+        "n": 3,
+        "std": 8.671186508894207
+      }
+    },
+    "pre_private_kd_ce": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_accuracy": {
+        "mean": 0.9254557291666666,
+        "n": 3,
+        "std": 0.003176956591136578
+      },
+      "validation_kl_t2": {
+        "mean": 0.02488696630544268,
+        "n": 3,
+        "std": 0.0016351327860723121
+      },
+      "validation_prediction_agreement": {
+        "mean": 0.9532877604166666,
+        "n": 3,
+        "std": 0.0047424486602648
+      },
+      "wall_seconds": {
+        "mean": 3810.896636100486,
+        "n": 3,
+        "std": 37.66673230844883
+      }
+    },
+    "private_kd_ce": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_accuracy": {
+        "mean": 0.9261067708333334,
+        "n": 3,
+        "std": 0.0026892434312920416
+      },
+      "validation_kl_t2": {
+        "mean": 0.025363795038343805,
+        "n": 3,
+        "std": 0.0016112283676690802
+      },
+      "validation_prediction_agreement": {
+        "mean": 0.9529622395833334,
+        "n": 3,
+        "std": 0.003976820222288612
+      },
+      "wall_seconds": {
+        "mean": 3941.409206135819,
+        "n": 3,
+        "std": 157.77579232144822
+      }
+    }
+  },
+  "blocked_inferences": [
+    "This is not an official DER++ reproduction.",
+    "The result does not isolate endpoint-only post-hoc repair.",
+    "The result does not establish a universal loss ranking.",
+    "The legacy source-run checkpoint is not a valid row-level paired no-op comparator.",
+    "Peer score deltas against the legacy source no-op are not authorized."
+  ],
+  "completed_cells": 9,
+  "experiment": "qnli_private_variants",
+  "integrity": {
+    "legacy_source_noop_peer_comparator_rejected": true,
+    "maintenance_local_peer_outputs_exact": true,
+    "peer_lineage_audit_sha256": "88d5c871d374b1a0e12bd012b26b65604af1d561401ed63efce1ffc406e368b3",
+    "pre_step_main_gradients_and_rng_restored_exactly": true,
+    "private_arm_endpoint_peer_outputs_bitwise_exact": true,
+    "reference_per_seed_sha256": "e348726f90d8095880a935c856f2c89c8ce1952e0501ce62f08575c7029e117b",
+    "row_sequence_exact_across_all_arms_within_seed": true
+  },
+  "paired_comparisons": {
+    "post_private_ce_minus_private_kd_ce": {
+      "target_accuracy": {
+        "mean": -0.00439453125,
+        "n": 3,
+        "std": 0.001760523083722651
+      },
+      "validation_kl_t2": {
+        "mean": 0.007030999280116863,
+        "n": 3,
+        "std": 0.0018804619873001142
+      },
+      "validation_prediction_agreement": {
+        "mean": -0.00537109375,
+        "n": 3,
+        "std": 0.00341796875
+      }
+    },
+    "post_private_kd_minus_post_private_ce": {
+      "target_accuracy": {
+        "mean": 0.00341796875,
+        "n": 3,
+        "std": 0.001760523083722651
+      },
+      "validation_kl_t2": {
+        "mean": -0.008004710692216728,
+        "n": 3,
+        "std": 0.0033038643828076563
+      },
+      "validation_prediction_agreement": {
+        "mean": 0.006022135416666667,
+        "n": 3,
+        "std": 0.0018486029771485266
+      }
+    },
+    "post_private_kd_minus_private_kd_ce": {
+      "target_accuracy": {
+        "mean": -0.0009765625,
+        "n": 3,
+        "std": 0.0008457279333832408
+      },
+      "validation_kl_t2": {
+        "mean": -0.0009737114120998656,
+        "n": 3,
+        "std": 0.001428310613757038
+      },
+      "validation_prediction_agreement": {
+        "mean": 0.0006510416666666666,
+        "n": 3,
+        "std": 0.001714787394670042
+      }
+    },
+    "pre_private_kd_ce_minus_private_kd_ce": {
+      "target_accuracy": {
+        "mean": -0.0006510416666666666,
+        "n": 3,
+        "std": 0.000563818622255494
+      },
+      "validation_kl_t2": {
+        "mean": -0.0004768287329011238,
+        "n": 3,
+        "std": 0.0002422893872429837
+      },
+      "validation_prediction_agreement": {
+        "mean": 0.0003255208333333333,
+        "n": 3,
+        "std": 0.001127637244510988
+      }
+    }
+  },
+  "reference_cells": 3,
+  "status": "completed"
+}

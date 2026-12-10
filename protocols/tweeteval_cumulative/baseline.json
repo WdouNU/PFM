@@ -1,0 +1,37 @@
+{
+  "status": "baseline_locked_for_paired_runtime_generation",
+  "experiment_id": "tweeteval_cumulative_pfm",
+  "baseline_name": "no_maintenance_same_shared_trajectory",
+  "display_name": "No maintenance",
+  "source_artifact": "Generated in the same runner from the same initial trainable state, task plans, task order, optimizer configuration, and RNG seed as cumulative_pfm_kd.",
+  "prediction_column": "Per-task validation logits at every task boundary",
+  "target_column": "TweetEval validation labels",
+  "row_universe": "TweetEval train and validation rows passing the locked local data-manifest audit; test data are not loaded.",
+  "tasks": [
+    "emotion",
+    "hate",
+    "irony",
+    "offensive",
+    "sentiment",
+    "stance"
+  ],
+  "split_policy": "Train-only optimization and anchor selection; validation-only evaluation and initial_training-output fidelity.",
+  "aggregation_policy": "Task-specific official metrics form the triangular continual matrix; final average is the unweighted mean across tasks; forgetting is max previous score minus final score averaged over all but the final task.",
+  "metric_definition": [
+    "official_metric",
+    "final_average_task_performance",
+    "average_forgetting",
+    "average_normalized_retention",
+    "teacher_kl_T2",
+    "prediction_agreement"
+  ],
+  "expected_locked_metric": null,
+  "recomputed_metric_on_current_rows": null,
+  "provenance_status": "locked_paired_runtime_baseline",
+  "allowed_claim": "Within-run paired comparison only. A smoke result is smoke-local; a formal multi-seed claim requires all prespecified seeds and exact parity audits.",
+  "blocked_claims": [
+    "official continual-learning benchmark result",
+    "comparison with external published baselines",
+    "multi-seed stability from a single smoke run"
+  ]
+}

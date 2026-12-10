@@ -1,0 +1,24 @@
+{
+  "status": "data_locked",
+  "dataset": "GLUE QNLI target with seven non-QNLI GLUE tasks",
+  "data_seed": 42,
+  "target_memory_rows": 256,
+  "target_memory_namespace": "pfm_anchor",
+  "target_memory_split": "QNLI train only",
+  "teacher": "same-seed initial-training checkpoint logits",
+  "later_task_stream": "prespecified deterministic QNLI-excluded stream",
+  "validation_rows": "same deterministic first 2048 official validation rows per task",
+  "replay_draw_policy": {
+    "row_sequence_namespace": "pfm_anchor_order",
+    "draws_per_event": 4,
+    "rows_per_draw": 8,
+    "events": 32,
+    "same_rows_on_every_objective": true,
+    "same_row_sequence_across_new_and_reference_arms": true
+  },
+  "leakage_guards": [
+    "no validation or test row enters memory, selection, or training",
+    "no result-dependent row, seed, arm, loss weight, or timing selection",
+    "memory, teacher, main stream, replay row sequence, and evaluation universe are hashed"
+  ]
+}

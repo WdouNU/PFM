@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or evidence, please cite the accompanying paper."
+type: software
+title: "Private Adapters Can Forget Without Changing: Shared Drift and Private Repair in Multi-Task PEFT"
+authors:
+  - family-names: Dou
+    given-names: Wanying
+  - family-names: Peng
+    given-names: Linkai
+  - family-names: Wang
+    given-names: Zhixiang
+  - family-names: Hong
+    given-names: Ziliang
+  - family-names: Misharin
+    given-names: Alexander
+  - family-names: Bagci
+    given-names: Ulas
+repository-code: "https://github.com/WdouNU/PFM"
+version: 0.2.0
+date-released: 2026-12-09
+license: MIT

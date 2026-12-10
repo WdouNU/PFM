@@ -1,0 +1,20 @@
+{
+  "status": "locked_reproduced",
+  "baseline_name": "Main three-seed QNLI PFM comparison",
+  "source_artifact": "artifacts/qnli/pfm_main_three_seed.json",
+  "prerequisite_decision": "the main PFM aggregate must pass before this mechanism test is interpreted",
+  "source_parents": {
+    "42": "same-seed post-initial_training checkpoint supplied to the formal run",
+    "43": "same-seed post-initial_training checkpoint supplied to the formal run"
+  },
+  "prediction_artifact": "per-arm summary.json",
+  "target": "QNLI",
+  "row_universe": "first 2048 deterministic official GLUE validation rows per task; first 512 QNLI rows additionally used for analysis-only function-drift metrics",
+  "split_policy": "same-seed post-initial_training parent; QNLI absent from all interference updates; train-only anchors; validation labels never used for optimization",
+  "aggregation_policy": "paired within seed, then require both seeds to pass",
+  "metric_definition": "QNLI accuracy, heldout function KL/margin RMSE, seven-peer paper-metric average",
+  "expected_locked_metric": "private-KD target gain >=0.05 with exact peer no-harm in seeds 42 and 43",
+  "recomputed_metric_on_current_rows": "must reproduce the main PFM direction under the frozen-shared runner",
+  "provenance_status": "locked_reproduced",
+  "allowed_claim": "frozen-shared causal mechanism statement only; not a full GLUE benchmark claim"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pfm_llama31_two_scenario_replication",
+  "comparison_tier": "within-backbone, paired controlled-stream replication",
+  "locked_baselines": {
+    "sequential_no_maintenance": {
+      "source_artifact": "same-seed Llama-3.1-8B initial_training parent followed by the locked target-absent peer stream",
+      "provenance_status": "locked_reproduced",
+      "allowed_claim": "scenario-local forgetting baseline"
+    },
+    "derpp_budget_matched": {
+      "source_artifact": "clean-room DER++ formula port from Mammoth commit e75a491c69fd729edeb01431afb753d9157d9a81",
+      "provenance_status": "formula_and_code_audited_port",
+      "allowed_claim": "budget-matched replay comparator, not an official Mammoth benchmark score"
+    }
+  },
+  "matched_dimensions": [
+    "backbone revision",
+    "model seed",
+    "data seed",
+    "task topology",
+    "target initial_training rows",
+    "target-absent peer row sequence",
+    "main optimizer steps",
+    "evaluation rows"
+  ],
+  "separately_reported_budgets": [
+    "deployment parameters",
+    "active parameters",
+    "train-only stored tensor bytes",
+    "extra replay row-forwards",
+    "extra backward calls",
+    "wall time",
+    "peak CUDA memory"
+  ],
+  "forbidden_comparisons": [
+    "absolute comparison to Llama-2 results without a within-backbone delta",
+    "comparison to official GLUE or TweetEval test leaderboards",
+    "calling DER++ official benchmark reproduction",
+    "claiming static joint-training improvement"
+  ]
+}

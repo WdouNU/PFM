@@ -1,0 +1,169 @@
+{
+  "decision": "authorize_p2b_teacher_interference_jacobian_tests",
+  "experiment": "frozen_shared_moving_coordinate_falsification",
+  "missing_artifacts": [],
+  "passed": true,
+  "per_seed": {
+    "42": {
+      "diagnostics": {
+        "checkpoint_steps": [
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "collapse_ratio": 0.02857142857142857,
+        "drift_dose": [
+          1.9374998807907104,
+          2.4176204204559326,
+          2.9190070629119873,
+          2.8679497241973877
+        ],
+        "drift_to_kl_recovery_spearman": 0.7999999999999999,
+        "frozen_gain": -0.00390625,
+        "frozen_shared_trajectory_match": true,
+        "frozen_to_ordinary_drift_ratio": 0.0,
+        "frozen_uncompensated_margin_rmse": 0.0,
+        "integrity_by_arm": {
+          "frozen_noop": true,
+          "frozen_private_kd": true,
+          "ordinary_noop": true,
+          "ordinary_private_kd": true
+        },
+        "kl_recovery": [
+          0.013665065169334412,
+          0.09313356131315231,
+          0.17397014796733856,
+          0.21338237822055817
+        ],
+        "ordinary_gain": 0.13671875,
+        "ordinary_shared_trajectory_match": true,
+        "ordinary_uncompensated_margin_rmse": 2.8679497241973877,
+        "reference_hash_match": true,
+        "source_parent_match": true,
+        "stream_hash_match": true
+      },
+      "endpoints": {
+        "frozen_noop": {
+          "active_kl": 6.260734153329395e-10,
+          "peer_average": 0.46409493727778134,
+          "qnli": 0.93798828125,
+          "qnli_knockout": 0.7158203125,
+          "uncompensated_kl": 6.260734153329395e-10
+        },
+        "frozen_private_kd": {
+          "active_kl": 0.0008848155848681927,
+          "peer_average": 0.46409493727778134,
+          "qnli": 0.93408203125,
+          "qnli_knockout": 0.7158203125,
+          "uncompensated_kl": 6.260734153329395e-10
+        },
+        "ordinary_noop": {
+          "active_kl": 0.2810007333755493,
+          "peer_average": 0.742411562766236,
+          "qnli": 0.7861328125,
+          "qnli_knockout": 0.51708984375,
+          "uncompensated_kl": 0.2810007333755493
+        },
+        "ordinary_private_kd": {
+          "active_kl": 0.06761835515499115,
+          "peer_average": 0.742411562766236,
+          "qnli": 0.9228515625,
+          "qnli_knockout": 0.51708984375,
+          "uncompensated_kl": 0.2810007333755493
+        }
+      },
+      "gates": {
+        "drift_to_kl_recovery_spearman_at_least_0p60": true,
+        "endpoint_kl_recovery_positive": true,
+        "frozen_absolute_gain_at_most_0p01": true,
+        "frozen_to_ordinary_drift_ratio_at_most_0p10": true,
+        "frozen_to_ordinary_gain_ratio_at_most_0p25": true,
+        "integrity": true,
+        "ordinary_gain_at_least_0p05": true
+      },
+      "passed": true
+    },
+    "43": {
+      "diagnostics": {
+        "checkpoint_steps": [
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "collapse_ratio": 0.0,
+        "drift_dose": [
+          1.3385697603225708,
+          2.733388662338257,
+          2.8752753734588623,
+          2.823776960372925
+        ],
+        "drift_to_kl_recovery_spearman": 0.7999999999999999,
+        "frozen_gain": 0.0,
+        "frozen_shared_trajectory_match": true,
+        "frozen_to_ordinary_drift_ratio": 0.0,
+        "frozen_uncompensated_margin_rmse": 0.0,
+        "integrity_by_arm": {
+          "frozen_noop": true,
+          "frozen_private_kd": true,
+          "ordinary_noop": true,
+          "ordinary_private_kd": true
+        },
+        "kl_recovery": [
+          0.005489494651556015,
+          0.1892891824245453,
+          0.23139511793851852,
+          0.23499061167240143
+        ],
+        "ordinary_gain": 0.14013671875,
+        "ordinary_shared_trajectory_match": true,
+        "ordinary_uncompensated_margin_rmse": 2.823776960372925,
+        "reference_hash_match": true,
+        "source_parent_match": true,
+        "stream_hash_match": true
+      },
+      "endpoints": {
+        "frozen_noop": {
+          "active_kl": -4.717435331258457e-10,
+          "peer_average": 0.49212948275648766,
+          "qnli": 0.9365234375,
+          "qnli_knockout": 0.8173828125,
+          "uncompensated_kl": -4.717435331258457e-10
+        },
+        "frozen_private_kd": {
+          "active_kl": 0.0008079884573817253,
+          "peer_average": 0.49212948275648766,
+          "qnli": 0.9365234375,
+          "qnli_knockout": 0.8173828125,
+          "uncompensated_kl": -4.717435331258457e-10
+        },
+        "ordinary_noop": {
+          "active_kl": 0.3000599145889282,
+          "peer_average": 0.7375406030487445,
+          "qnli": 0.7841796875,
+          "qnli_knockout": 0.55859375,
+          "uncompensated_kl": 0.3000599145889282
+        },
+        "ordinary_private_kd": {
+          "active_kl": 0.0650693029165268,
+          "peer_average": 0.7375406030487445,
+          "qnli": 0.92431640625,
+          "qnli_knockout": 0.55859375,
+          "uncompensated_kl": 0.3000599145889282
+        }
+      },
+      "gates": {
+        "drift_to_kl_recovery_spearman_at_least_0p60": true,
+        "endpoint_kl_recovery_positive": true,
+        "frozen_absolute_gain_at_most_0p01": true,
+        "frozen_to_ordinary_drift_ratio_at_most_0p10": true,
+        "frozen_to_ordinary_gain_ratio_at_most_0p25": true,
+        "integrity": true,
+        "ordinary_gain_at_least_0p05": true
+      },
+      "passed": true
+    }
+  },
+  "status": "complete"
+}

@@ -1,0 +1,22 @@
+{
+  "baseline_name": "tweeteval6_same_parent_no_maintenance",
+  "display_name": "Same-parent compute-matched target-excluded continuation",
+  "source_artifact": "Per-target, per-seed post-initial_training checkpoint generated inside the same census run",
+  "prediction_column": "no_maintenance target validation logits",
+  "target_column": "Official TweetEval validation labels",
+  "row_universe": "All official TweetEval-6 validation rows after the locked train/validation overlap audit; test is never loaded",
+  "tasks": [
+    "emotion",
+    "hate",
+    "irony",
+    "offensive",
+    "sentiment",
+    "stance"
+  ],
+  "split_policy": "Target train rows are deterministically class-stratified 70/10/10/10 into initial_training-fit, gate-A, gate-B, and maintenance; validation is analysis only",
+  "aggregation_policy": "All 6 targets x 3 seeds x 2 peer mixtures remain in the unconditional denominator; source competence is a reported stratum, never a deletion rule",
+  "metric_definition": "Official TweetEval task metric for each target; paired row bootstrap within cell; macro prevalence across planned cells",
+  "expected_locked_metric": "not_applicable_new_prospective_census",
+  "provenance_status": "prospective_locked",
+  "allowed_claim": "TweetEval-6 census-local prevalence, drift, and same-parent PFM recovery; no static TweetEval or official leaderboard claim"
+}

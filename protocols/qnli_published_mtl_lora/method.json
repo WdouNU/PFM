@@ -1,0 +1,73 @@
+{
+  "status": "method_locked",
+  "run_id": "qnli_mtlora_published_topology",
+  "primary_claim": "A target learned with the published MTL-LoRA topology can change after target-excluded training updates the shared A and B factors, even when the target routing row, Lambda matrix, and head remain exactly fixed.",
+  "architecture": {
+    "equation": "W x + (sum_e softmax(w_t/tau)_e B_e) Lambda_t A x",
+    "private_lora_residual": false,
+    "shared_rank": 8,
+    "shared_alpha": 16,
+    "shared_dropout": 0.05,
+    "B_experts": 3,
+    "temperature": 0.1,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "source": "Yang et al. 2025 paper Eq. 4 and official src/adapter/mlora.py"
+  },
+  "protocol": {
+    "backbone": "meta-llama/Llama-2-7b-hf",
+    "target": "qnli",
+    "initial_training_optimizer_steps": 2048,
+    "subsequent_optimizer_steps": 2048,
+    "subsequent_tasks": [
+      "cola",
+      "mnli",
+      "mrpc",
+      "qqp",
+      "rte",
+      "sst2",
+      "stsb"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "data_seed": 42,
+    "weight_decay": 0.0
+  },
+  "required_controls": [
+    "shared factors train during the target-excluded stream",
+    "shared factors frozen during the same target-excluded stream",
+    "post-initial_training repeat evaluation",
+    "three seeds with identical row streams across controls"
+  ],
+  "validity_gates": [
+    "no task-private LoRA residual exists",
+    "all 128 q/k/v/o layers use FaithfulMTLLoRALinear",
+    "QNLI is absent from the subsequent stream",
+    "QNLI routing row, Lambda matrices, and head remain bitwise unchanged",
+    "shared A/B factors move in the shared-updating arm",
+    "shared A/B factors remain bitwise unchanged in the frozen-shared arm",
+    "paired stream hashes match exactly"
+  ],
+  "outcomes": [
+    "QNLI post-initial_training and post-stream accuracy",
+    "QNLI KL at T=2 to the post-initial_training predictor",
+    "QNLI top-1 agreement with the post-initial_training predictor",
+    "shared-factor displacement",
+    "target-specific state displacement",
+    "later-task paper-metric average"
+  ],
+  "blocked_claims": [
+    "official MTL-LoRA benchmark reproduction",
+    "shared drift in CL-LoRA as published",
+    "universal prevalence across all shared-private architectures",
+    "PFM effectiveness on MTL-LoRA without a separate repair experiment"
+  ],
+  "stop_rule": "Report every valid seed and both controls without changing rank, temperature, learning rate, stream length, or task set after observing outcomes."
+}

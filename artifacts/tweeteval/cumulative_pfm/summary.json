@@ -1,0 +1,318 @@
+{
+  "arms": {
+    "cumulative_pfm_kd": {
+      "anchor_rows_total": {
+        "mean": 1536.0,
+        "sample_std": 0.0,
+        "values": [
+          1536.0,
+          1536.0,
+          1536.0
+        ]
+      },
+      "average_forgetting": {
+        "mean": 0.021612567399939008,
+        "sample_std": 0.0032004048357573266,
+        "values": [
+          0.019028610133963442,
+          0.025192550567111095,
+          0.02061654149874248
+        ]
+      },
+      "average_normalized_retention": {
+        "mean": 0.9795570059486395,
+        "sample_std": 0.003147166203655325,
+        "values": [
+          0.9807115693299812,
+          0.9759956175805392,
+          0.9819638309353981
+        ]
+      },
+      "backward_transfer": {
+        "mean": -0.01960573419493593,
+        "sample_std": 0.003216728175810048,
+        "values": [
+          -0.018355915224372698,
+          -0.023259802732275636,
+          -0.01720148462815947
+        ]
+      },
+      "final_average_task_performance": {
+        "mean": 0.7888082432915614,
+        "sample_std": 0.0038127799200333937,
+        "values": [
+          0.7868639092227974,
+          0.7863595969006902,
+          0.7932012237511966
+        ]
+      },
+      "maintenance_backward_calls": {
+        "mean": 480.0,
+        "sample_std": 0.0,
+        "values": [
+          480.0,
+          480.0,
+          480.0
+        ]
+      },
+      "maintenance_example_presentations_total": {
+        "mean": 3840.0,
+        "sample_std": 0.0,
+        "values": [
+          3840.0,
+          3840.0,
+          3840.0
+        ]
+      },
+      "maintenance_wall_seconds": {
+        "mean": 209.0909756819407,
+        "sample_std": 2.219205253011859,
+        "values": [
+          206.53050065040588,
+          210.28262615203857,
+          210.45980024337769
+        ]
+      },
+      "mean_prediction_agreement": {
+        "mean": 0.9233220574953146,
+        "sample_std": 0.002072906226281385,
+        "values": [
+          0.9253936675622941,
+          0.9233246473870572,
+          0.9212478575365927
+        ]
+      },
+      "mean_teacher_kl": {
+        "mean": 0.39117921134805805,
+        "sample_std": 0.03021885880772431,
+        "values": [
+          0.40315100008256155,
+          0.3568086973160391,
+          0.41357793664557346
+        ]
+      },
+      "wall_seconds": {
+        "mean": 16462.340235948563,
+        "sample_std": 214.53573887809134,
+        "values": [
+          16264.088262319565,
+          16432.828361034393,
+          16690.10408449173
+        ]
+      }
+    },
+    "no_maintenance": {
+      "anchor_rows_total": {
+        "mean": 1536.0,
+        "sample_std": 0.0,
+        "values": [
+          1536.0,
+          1536.0,
+          1536.0
+        ]
+      },
+      "average_forgetting": {
+        "mean": 0.09816085247395218,
+        "sample_std": 0.008701036923069491,
+        "values": [
+          0.08998115428987083,
+          0.10730317093746071,
+          0.09719823219452497
+        ]
+      },
+      "average_normalized_retention": {
+        "mean": 0.904606314764468,
+        "sample_std": 0.009629131037066292,
+        "values": [
+          0.9150415709299602,
+          0.896064647557492,
+          0.9027127258059515
+        ]
+      },
+      "backward_transfer": {
+        "mean": -0.09708145341342501,
+        "sample_std": 0.010112202881440012,
+        "values": [
+          -0.0870824441566372,
+          -0.10730317093746071,
+          -0.09685874514617716
+        ]
+      },
+      "final_average_task_performance": {
+        "mean": 0.7242451439428205,
+        "sample_std": 0.006998951871998428,
+        "values": [
+          0.7295918017792437,
+          0.7163234567297027,
+          0.7268201733195152
+        ]
+      },
+      "maintenance_backward_calls": {
+        "mean": 0.0,
+        "sample_std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "maintenance_example_presentations_total": {
+        "mean": 0.0,
+        "sample_std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "maintenance_wall_seconds": {
+        "mean": 0.0,
+        "sample_std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mean_prediction_agreement": {
+        "mean": 0.8408673533784082,
+        "sample_std": 0.003681396032486639,
+        "values": [
+          0.8424286269733169,
+          0.8435108216201415,
+          0.8366626115417665
+        ]
+      },
+      "mean_teacher_kl": {
+        "mean": 0.9556229388612577,
+        "sample_std": 0.05599028749536937,
+        "values": [
+          0.9190852907605104,
+          0.9277001782098314,
+          1.0200833476134317
+        ]
+      },
+      "wall_seconds": {
+        "mean": 15955.909169912338,
+        "sample_std": 129.3703347774646,
+        "values": [
+          15807.27718925476,
+          16043.189891815186,
+          16017.260428667068
+        ]
+      }
+    }
+  },
+  "claim_scope": "Three-seed paired cumulative TweetEval result under the prespecified task order; not an official continual-learning benchmark protocol.",
+  "experiment": "tweeteval_cumulative_pfm",
+  "paired_deltas": {
+    "average_forgetting": {
+      "mean": -0.07654828507401316,
+      "sample_std": 0.005579113115316774,
+      "values": [
+        -0.07095254415590739,
+        -0.08211062037034961,
+        -0.0765816906957825
+      ]
+    },
+    "average_normalized_retention": {
+      "mean": 0.07495069118417157,
+      "sample_std": 0.008044501102226683,
+      "values": [
+        0.06566999840002097,
+        0.07993097002304717,
+        0.07925110512944655
+      ]
+    },
+    "backward_transfer": {
+      "mean": 0.07747571921848909,
+      "sample_std": 0.0078880119903105,
+      "values": [
+        0.0687265289322645,
+        0.08404336820518507,
+        0.07965726051801769
+      ]
+    },
+    "final_average_task_performance": {
+      "mean": 0.0645630993487409,
+      "sample_std": 0.006573343325258781,
+      "values": [
+        0.05727210744355371,
+        0.07003614017098758,
+        0.06638105043168141
+      ]
+    }
+  },
+  "per_seed_final_by_task": {
+    "42": {
+      "cumulative_pfm_kd": {
+        "emotion": 0.7735955737907679,
+        "hate": 0.7737554112554113,
+        "irony": 0.8936651583710408,
+        "offensive": 0.7547787433927764,
+        "sentiment": 0.7304048506580152,
+        "stance": 0.7949837178687729
+      },
+      "no_maintenance": {
+        "emotion": 0.7591718966692523,
+        "hate": 0.7691231683682158,
+        "irony": 0.6362297496318114,
+        "offensive": 0.6945863505675578,
+        "sentiment": 0.7234559275698517,
+        "stance": 0.7949837178687729
+      }
+    },
+    "43": {
+      "cumulative_pfm_kd": {
+        "emotion": 0.7594506041192022,
+        "hate": 0.7940518965688892,
+        "irony": 0.8694638694638694,
+        "offensive": 0.7570512378900659,
+        "sentiment": 0.7244573288877086,
+        "stance": 0.8136826444744061
+      },
+      "no_maintenance": {
+        "emotion": 0.7211791985273294,
+        "hate": 0.7487447206120332,
+        "irony": 0.5425867507886435,
+        "offensive": 0.7482302024585803,
+        "sentiment": 0.7235172235172236,
+        "stance": 0.8136826444744061
+      }
+    },
+    "44": {
+      "cumulative_pfm_kd": {
+        "emotion": 0.7633475384172816,
+        "hate": 0.7981183084884234,
+        "irony": 0.8865740740740741,
+        "offensive": 0.7531369413617407,
+        "sentiment": 0.734679994173665,
+        "stance": 0.8233504859919955
+      },
+      "no_maintenance": {
+        "emotion": 0.6564961066226889,
+        "hate": 0.6575947249447115,
+        "irony": 0.7340425531914894,
+        "offensive": 0.7376115217709389,
+        "sentiment": 0.7518256473952677,
+        "stance": 0.8233504859919955
+      }
+    }
+  },
+  "runner_sha256": "035fc3803c219f678bd10f435962c0e36566555298504d8f804fcdeb6255274a",
+  "runtime_gates_passed_all_seeds": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "status": "complete",
+  "task_order": [
+    "emotion",
+    "hate",
+    "irony",
+    "offensive",
+    "sentiment",
+    "stance"
+  ]
+}

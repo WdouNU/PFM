@@ -1,0 +1,355 @@
+{
+  "batch_root": "unbundled_source_artifact",
+  "claim_limits": {
+    "loss": "same-checkpoint private-mask supervision ablation; private_derpp_objective is not standard end-to-end DER++",
+    "memory": "post-hoc sensitivity under the controlled QNLI protocol; no best memory size replaces the fixed paper default"
+  },
+  "completed_cells": 15,
+  "expected_cells": 27,
+  "loss_decomposition": [],
+  "memory_curve": [
+    {
+      "anchor_rows": 16,
+      "arm": "private_kd",
+      "metrics": {
+        "accuracy_recovery_fraction": {
+          "mean": 0.8310578649420278,
+          "n": 3,
+          "std": 0.04746207052042824
+        },
+        "anchor_agreement": {
+          "mean": 1.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "anchor_kl": {
+          "mean": 0.00013586151524761953,
+          "n": 3,
+          "std": 5.140824380925271e-05
+        },
+        "anchor_kl_recovery_fraction": {
+          "mean": 0.9982163914311513,
+          "n": 3,
+          "std": 0.000895908542535073
+        },
+        "unseen_train_agreement": {
+          "mean": 0.912109375,
+          "n": 3,
+          "std": 0.01790068630842125
+        },
+        "unseen_train_kl": {
+          "mean": 0.04658866428146979,
+          "n": 3,
+          "std": 0.0068756728203167895
+        },
+        "unseen_train_kl_recovery_fraction": {
+          "mean": 0.6459621391382557,
+          "n": 3,
+          "std": 0.05042387765852133
+        },
+        "validation_accuracy": {
+          "mean": 0.9138997395833334,
+          "n": 3,
+          "std": 0.006372647119287726
+        },
+        "validation_agreement": {
+          "mean": 0.9300130208333334,
+          "n": 3,
+          "std": 0.012210286024421257
+        },
+        "validation_kl": {
+          "mean": 0.05000367819459716,
+          "n": 3,
+          "std": 0.00791226431027998
+        },
+        "validation_kl_recovery_fraction": {
+          "mean": 0.6590135275776614,
+          "n": 3,
+          "std": 0.05621890368881692
+        }
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "study": "memory_curve"
+    },
+    {
+      "anchor_rows": 64,
+      "arm": "private_kd",
+      "metrics": {
+        "accuracy_recovery_fraction": {
+          "mean": 0.9111875920354083,
+          "n": 3,
+          "std": 0.023827760286430872
+        },
+        "anchor_agreement": {
+          "mean": 0.9947916666666666,
+          "n": 3,
+          "std": 0.009021097956087904
+        },
+        "anchor_kl": {
+          "mean": 0.00022482037095234524,
+          "n": 3,
+          "std": 6.675610969477595e-05
+        },
+        "anchor_kl_recovery_fraction": {
+          "mean": 0.9984449571974453,
+          "n": 3,
+          "std": 0.00038774254189889365
+        },
+        "unseen_train_agreement": {
+          "mean": 0.951171875,
+          "n": 3,
+          "std": 0.010334966058846057
+        },
+        "unseen_train_kl": {
+          "mean": 0.025167302110541065,
+          "n": 3,
+          "std": 0.0012074494850469193
+        },
+        "unseen_train_kl_recovery_fraction": {
+          "mean": 0.8085584253279188,
+          "n": 3,
+          "std": 0.01378522060237488
+        },
+        "validation_accuracy": {
+          "mean": 0.9248046875,
+          "n": 3,
+          "std": 0.003996754283140845
+        },
+        "validation_agreement": {
+          "mean": 0.95166015625,
+          "n": 3,
+          "std": 0.0056311340794291
+        },
+        "validation_kl": {
+          "mean": 0.024624062921291833,
+          "n": 3,
+          "std": 0.0020883447130513122
+        },
+        "validation_kl_recovery_fraction": {
+          "mean": 0.8322671474011268,
+          "n": 3,
+          "std": 0.01492927695031994
+        }
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "study": "memory_curve"
+    },
+    {
+      "anchor_rows": 256,
+      "arm": "private_kd",
+      "metrics": {
+        "accuracy_recovery_fraction": {
+          "mean": 0.9520844922011026,
+          "n": 3,
+          "std": 0.00542693969359211
+        },
+        "anchor_agreement": {
+          "mean": 0.9921875,
+          "n": 3,
+          "std": 0.00390625
+        },
+        "anchor_kl": {
+          "mean": 0.002295397797778917,
+          "n": 3,
+          "std": 0.00011829368878492748
+        },
+        "anchor_kl_recovery_fraction": {
+          "mean": 0.9828100396065137,
+          "n": 3,
+          "std": 0.0017698006722723521
+        },
+        "unseen_train_agreement": {
+          "mean": 0.9622395833333334,
+          "n": 3,
+          "std": 0.002983447718070208
+        },
+        "unseen_train_kl": {
+          "mean": 0.01591665135210935,
+          "n": 3,
+          "std": 0.0007686008079934363
+        },
+        "unseen_train_kl_recovery_fraction": {
+          "mean": 0.8790938205442154,
+          "n": 3,
+          "std": 0.003970379544062212
+        },
+        "validation_accuracy": {
+          "mean": 0.9306640625,
+          "n": 3,
+          "std": 0.0008457279333832408
+        },
+        "validation_agreement": {
+          "mean": 0.96240234375,
+          "n": 3,
+          "std": 0.001760523083722651
+        },
+        "validation_kl": {
+          "mean": 0.015986784290765405,
+          "n": 3,
+          "std": 0.0010854611720404095
+        },
+        "validation_kl_recovery_fraction": {
+          "mean": 0.8912044566574729,
+          "n": 3,
+          "std": 0.005892312877435781
+        }
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "study": "memory_curve"
+    },
+    {
+      "anchor_rows": 1024,
+      "arm": "private_kd",
+      "metrics": {
+        "accuracy_recovery_fraction": {
+          "mean": 0.9466850815755942,
+          "n": 3,
+          "std": 0.01471285455415474
+        },
+        "anchor_agreement": {
+          "mean": 0.98046875,
+          "n": 3,
+          "std": 0.0033829117335329633
+        },
+        "anchor_kl": {
+          "mean": 0.006715103191474747,
+          "n": 3,
+          "std": 0.0010680844657096303
+        },
+        "anchor_kl_recovery_fraction": {
+          "mean": 0.9524644887331739,
+          "n": 3,
+          "std": 0.005088938267719881
+        },
+        "unseen_train_agreement": {
+          "mean": 0.9635416666666666,
+          "n": 3,
+          "std": 0.004915256793796061
+        },
+        "unseen_train_kl": {
+          "mean": 0.012574864167190121,
+          "n": 3,
+          "std": 0.0016207020035713172
+        },
+        "unseen_train_kl_recovery_fraction": {
+          "mean": 0.9045243704981485,
+          "n": 3,
+          "std": 0.01097297458367664
+        },
+        "validation_accuracy": {
+          "mean": 0.9296875,
+          "n": 3,
+          "std": 0.00341796875
+        },
+        "validation_agreement": {
+          "mean": 0.96923828125,
+          "n": 3,
+          "std": 0.0009765625
+        },
+        "validation_kl": {
+          "mean": 0.011918536438985966,
+          "n": 3,
+          "std": 0.0009658011424951632
+        },
+        "validation_kl_recovery_fraction": {
+          "mean": 0.9190291611218453,
+          "n": 3,
+          "std": 0.0006932200357406994
+        }
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "study": "memory_curve"
+    }
+  ],
+  "missing_cells": [
+    [
+      "loss_decomposition",
+      42,
+      256,
+      "private_kd"
+    ],
+    [
+      "loss_decomposition",
+      42,
+      256,
+      "private_kd_ce"
+    ],
+    [
+      "loss_decomposition",
+      42,
+      256,
+      "private_label"
+    ],
+    [
+      "loss_decomposition",
+      42,
+      256,
+      "private_mse"
+    ],
+    [
+      "loss_decomposition",
+      43,
+      256,
+      "private_kd"
+    ],
+    [
+      "loss_decomposition",
+      43,
+      256,
+      "private_kd_ce"
+    ],
+    [
+      "loss_decomposition",
+      43,
+      256,
+      "private_label"
+    ],
+    [
+      "loss_decomposition",
+      43,
+      256,
+      "private_mse"
+    ],
+    [
+      "loss_decomposition",
+      44,
+      256,
+      "private_kd"
+    ],
+    [
+      "loss_decomposition",
+      44,
+      256,
+      "private_kd_ce"
+    ],
+    [
+      "loss_decomposition",
+      44,
+      256,
+      "private_label"
+    ],
+    [
+      "loss_decomposition",
+      44,
+      256,
+      "private_mse"
+    ]
+  ],
+  "status": "partial"
+}

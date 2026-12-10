@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "paper_final_semantic_correction_locked",
+  "correction_id": "qnli_fairness_routing_and_peer_reference_v1",
+  "trigger": "The first complete aggregate exposed that PFM used target-only task-private routing while DER++ and the historical source endpoint used normal all-task task-private routing. Stream and seed parity therefore did not make the first PFM sweep or its historical peer endpoint comparable.",
+  "original_method_contract_preserved": true,
+  "original_baseline_contract_preserved": true,
+  "formal_routing_scope": {
+    "name": "all_task_private",
+    "enabled_task_private_branches": [
+      "cola",
+      "mnli",
+      "mrpc",
+      "qnli",
+      "qqp",
+      "rte",
+      "sst2",
+      "stsb"
+    ],
+    "disabled_task_private_branches": [],
+    "applies_to": [
+      "pfm",
+      "derpp"
+    ],
+    "paper_scope": "the common shared-private parent used by both end-to-end algorithms"
+  },
+  "machine_contract": {
+    "routing_record_schema": "qnli_fairness_routing/v1",
+    "pfm_summary_field": "integrity.task_residual_routing_audit",
+    "required_routing_record": {
+      "scope": "all_tasks",
+      "expected_enabled_tasks": [
+        "cola",
+        "mnli",
+        "mrpc",
+        "qnli",
+        "qqp",
+        "rte",
+        "sst2",
+        "stsb"
+      ]
+    },
+    "derpp_reuse_manifest_schema": "qnli_fairness_derpp_reuse/v1",
+    "derpp_reuse_manifest_status": "verified_normal_routing_reuse",
+    "derpp_runner_snapshot_relative_path": "scripts/qnli_derpp.py",
+    "derpp_runner_forbidden_tokens": [
+      "apply_task_residual_forward_mask",
+      "set_task_residual_enabled_tasks"
+    ],
+    "derpp_runner_required_tokens": [
+      "retention.build_model(",
+      "retention.make_interference_stream(",
+      "train_stage("
+    ],
+    "correction_evidence_schema": "qnli_fairness_routing_correction_evidence/v1",
+    "required_pfm_points": [
+      "pfm_i128_s1",
+      "pfm_i64_s1",
+      "pfm_i32_s1",
+      "pfm_i64_s2"
+    ],
+    "required_derpp_points": [
+      "derpp_i512_c05",
+      "derpp_i256_c05",
+      "derpp_i128_c05",
+      "derpp_i256_c10"
+    ],
+    "required_seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "peer_reference": {
+    "name": "seed_specific_measured_no_maintenance_peer_endpoint",
+    "source_artifact": "the locked same-seed retention_results.json after all-task-routing, initial_training, and main-stream parity",
+    "required_identity": "Within each seed, all four corrected PFM-KD operating points must have exactly identical seven-task peer score maps and must match the historical no-maintenance peer score map task by task.",
+    "justification": "The corrected PFM run differs from no maintenance only at target-private maintenance writes. Under hard routing those writes are absent from every peer forward path, while initial_training, peer routing, and the main stream now match the measured source trajectory.",
+    "historical_source_role": "measured no-maintenance endpoint after exact routing, initial_training, stream, task-universe, and evaluation parity",
+    "metric": "candidate peer loss relative to the seed-specific measured no-maintenance endpoint",
+    "exact_match_policy": {
+      "task_universe": [
+        "cola",
+        "mnli",
+        "mrpc",
+        "qqp",
+        "rte",
+        "sst2",
+        "stsb"
+      ],
+      "pfm_to_source": "exact IEEE-754 value equality for every task score",
+      "pfm_across_points": "exact full task-map equality within seed",
+      "mean_recomputation": "paper_average must exactly equal the arithmetic mean of the saved task scores within floating-point evaluation"
+    }
+  },
+  "required_disclosure": [
+    "Both algorithms use normal all-task task-private routing.",
+    "The historical source artifact is used only after exact taskwise endpoint and trajectory parity is re-established.",
+    "PFM peer invariance is structural; DER++ writes replay through parameters shared with peers.",
+    "All four prespecified points per family are reported."
+  ],
+  "blocked_use": [
+    "mixing unmatched-routing cells in one aggregate",
+    "using the historical source endpoint before all-task-routing and exact trajectory parity are established",
+    "interpreting routing-protocol differences as maintenance effects",
+    "universal Pareto dominance"
+  ]
+}

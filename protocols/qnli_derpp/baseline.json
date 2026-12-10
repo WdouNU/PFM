@@ -1,0 +1,26 @@
+{
+  "status": "baseline_locked",
+  "baseline_name": "qnli_initial_training_seven_peer_overwrite_shared_private_lora",
+  "row_universe": "official GLUE train streams and deterministic first 2048 official validation rows per task",
+  "target_column": "official GLUE labels",
+  "prediction_columns": [
+    "qnli_active_accuracy",
+    "qnli_private_knockout_accuracy",
+    "seven_peer_paper_average"
+  ],
+  "seed_reference_artifacts": {
+    "42": "same-seed post-initial_training checkpoint produced by experiments/qnli_source_training.py",
+    "43": "same-seed post-initial_training checkpoint produced by experiments/qnli_source_training.py"
+  },
+  "pfm_reference_artifact": "artifacts/qnli/pfm_main_three_seed.json",
+  "reused_arm_mapping": {
+    "sequential_shared_private_lora": "seed*/no_maintenance/summary.json",
+    "pfm_label": "seed*/private_label/summary.json",
+    "pfm_kd": "seed*/private_kd/summary.json"
+  },
+  "aggregation": "same-seed paired endpoints first; two-seed mean only after each arm passes integrity",
+  "deployment_parameter_policy": "all five arms use the same residual shared-private LoRA deployment topology; replay buffers and teacher logits are training-time storage and are reported separately",
+  "provenance_status": "locked_reproduced for reused PFM arms; faithful clean-room algorithmic port from official Mammoth commit for DER++ arms",
+  "allowed_claim": "two-seed QNLI initial_training-to-interference comparison under the fixed language/PEFT protocol",
+  "blocked_claim": "official Mammoth benchmark reproduction or general DER++ superiority/inferiority"
+}

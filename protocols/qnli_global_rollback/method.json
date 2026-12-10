@@ -1,0 +1,45 @@
+{
+  "status": "method_locked",
+  "experiment": "qnli_s1_to_s0_rollback",
+  "primary_claim": "Measure the target benefit and later-task cost of replacing the post-interference shared LoRA factors S1 with their post-initial_training values S0 after all later-task training has completed.",
+  "old_effective_signal": "The deployed post-interference model uses evolved shared LoRA factors S1 together with the later-task parameters trained around S1.",
+  "required_information_flow_nodes": [
+    "seed_matched_post_initial_training_checkpoint",
+    "seed_matched_post_interference_checkpoint",
+    "exact_method_S_selector",
+    "post_interference_model",
+    "S0_shared_factor_restore",
+    "target_and_peer_endpoint_evaluation"
+  ],
+  "required_inference_inputs": [
+    "input_ids",
+    "attention_mask",
+    "task_id"
+  ],
+  "forbidden_artifacts": [
+    "target_train_rows",
+    "teacher_logits_in_optimization",
+    "optimizer_steps",
+    "validation_selected_parameters",
+    "restored_target_private_adapter",
+    "restored_task_head",
+    "restored_task_mixing",
+    "restored_router_logits"
+  ],
+  "allowed_old_artifacts": {
+    "post_initial_training_checkpoint": "source_of_S0_and_target_reference",
+    "post_interference_checkpoint": "deployment_parent_S1",
+    "locked_retention_results": "baseline_provenance_and_stream_identity"
+  },
+  "primary_target": "No training target; this is a deterministic checkpoint intervention.",
+  "auxiliary_targets": [],
+  "final_prediction_columns": [
+    "post_interference_task_outputs",
+    "S0_rollback_task_outputs"
+  ],
+  "required_controls": [
+    "unmodified_post_interference_checkpoint",
+    "post_initial_training_QNLI_reference"
+  ],
+  "success_criterion": "All three seeds reproduce the locked post-interference metrics, restore exactly the A^s and shared B-expert tensors from S0, preserve every other checkpoint tensor bitwise, and evaluate QNLI plus all seven later tasks on the locked validation rows."
+}

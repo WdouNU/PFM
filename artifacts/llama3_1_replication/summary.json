@@ -1,0 +1,345 @@
+{
+  "claim_limit": "Two controlled initial_training-to-overwrite scenarios on Llama-3.1-8B; target/peer/cost Pareto comparison, not static benchmark superiority.",
+  "decision": "llama31_backbone_replication_not_established",
+  "integrity_pass": true,
+  "model_revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+  "scenarios": {
+    "qnli": {
+      "aggregate": {
+        "mean_pfm_minus_derpp_target": -0.000732421875,
+        "mean_pfm_minus_sequential_target": 0.03369140625,
+        "pfm_improves_retention_both_seeds": true,
+        "pfm_minus_derpp_same_sign": false
+      },
+      "seeds": {
+        "42": {
+          "deltas": {
+            "pfm_minus_derpp_peer_average": 0.019733686640266868,
+            "pfm_minus_derpp_target": -0.0029296875,
+            "pfm_minus_sequential_peer_average": 0.013915767281049374,
+            "pfm_minus_sequential_target": 0.005859375
+          },
+          "integrity": {
+            "der_audits": true,
+            "der_status": true,
+            "der_stream_match": true,
+            "pfm_status": true,
+            "pfm_stream_match": true,
+            "source_seed": true
+          },
+          "points": {
+            "derpp_budget_matched": {
+              "arm": "derpp_budget_matched",
+              "endpoint_target": 0.92724609375,
+              "forgetting": 0.01171875,
+              "peer_average": 0.724766912306538,
+              "peer_scores": {
+                "cola": 0.11198943089800718,
+                "mnli": 0.880859375,
+                "mrpc": 0.7696078431372549,
+                "qqp": 0.8701171875,
+                "rte": 0.7075812274368231,
+                "sst2": 0.9415137614678899,
+                "stsb": 0.7916995607057913
+              },
+              "post_initial_training_target": 0.93896484375,
+              "resources": {
+                "extra_replay_events": 16,
+                "extra_replay_rows": 1024,
+                "peak_cuda_allocated_bytes": 55818877440,
+                "stored_tensor_bytes": 1011844,
+                "wall_seconds": 7726.099095678888
+              },
+              "target_private_knockout": 0.91015625
+            },
+            "pfm_kd": {
+              "arm": "pfm_kd",
+              "endpoint_target": 0.92431640625,
+              "forgetting": 0.01513671875,
+              "peer_average": 0.7445005989468049,
+              "peer_scores": {
+                "cola": 0.0833337385611757,
+                "mnli": 0.8779296875,
+                "mrpc": 0.7892156862745098,
+                "qqp": 0.86669921875,
+                "rte": 0.8411552346570397,
+                "sst2": 0.9438073394495413,
+                "stsb": 0.8093632874353685
+              },
+              "post_initial_training_target": 0.939453125,
+              "resources": {
+                "extra_replay_events": 32,
+                "extra_replay_rows": 1024,
+                "peak_cuda_allocated_bytes": null,
+                "stored_tensor_bytes": 0,
+                "wall_seconds": null
+              },
+              "target_private_knockout": 0.84375
+            },
+            "sequential_no_maintenance": {
+              "arm": "sequential_no_maintenance",
+              "endpoint_target": 0.91845703125,
+              "forgetting": 0.02099609375,
+              "peer_average": 0.7305848316657555,
+              "peer_scores": {
+                "cola": 0.10240027657242429,
+                "mnli": 0.8779296875,
+                "mrpc": 0.7696078431372549,
+                "qqp": 0.8720703125,
+                "rte": 0.7436823104693141,
+                "sst2": 0.9472477064220184,
+                "stsb": 0.8011556850592778
+              },
+              "post_initial_training_target": 0.939453125,
+              "resources": {
+                "extra_replay_events": 0,
+                "extra_replay_rows": 0,
+                "peak_cuda_allocated_bytes": null,
+                "stored_tensor_bytes": 0,
+                "wall_seconds": null
+              },
+              "target_private_knockout": 0.8671875
+            }
+          }
+        },
+        "43": {
+          "deltas": {
+            "pfm_minus_derpp_peer_average": 0.019188859091967325,
+            "pfm_minus_derpp_target": 0.00146484375,
+            "pfm_minus_sequential_peer_average": 0.02163888872305575,
+            "pfm_minus_sequential_target": 0.0615234375
+          },
+          "integrity": {
+            "der_audits": true,
+            "der_status": true,
+            "der_stream_match": true,
+            "pfm_status": true,
+            "pfm_stream_match": true,
+            "source_seed": true
+          },
+          "points": {
+            "derpp_budget_matched": {
+              "arm": "derpp_budget_matched",
+              "endpoint_target": 0.927734375,
+              "forgetting": 0.01171875,
+              "peer_average": 0.7161857094506586,
+              "peer_scores": {
+                "cola": 0.1077683109552469,
+                "mnli": 0.88427734375,
+                "mrpc": 0.7867647058823529,
+                "qqp": 0.8740234375,
+                "rte": 0.628158844765343,
+                "sst2": 0.9495412844036697,
+                "stsb": 0.782766038897998
+              },
+              "post_initial_training_target": 0.939453125,
+              "resources": {
+                "extra_replay_events": 16,
+                "extra_replay_rows": 1024,
+                "peak_cuda_allocated_bytes": 55820663296,
+                "stored_tensor_bytes": 1017024,
+                "wall_seconds": 7688.883659870364
+              },
+              "target_private_knockout": 0.9111328125
+            },
+            "pfm_kd": {
+              "arm": "pfm_kd",
+              "endpoint_target": 0.92919921875,
+              "forgetting": 0.0107421875,
+              "peer_average": 0.735374568542626,
+              "peer_scores": {
+                "cola": 0.09472652226346587,
+                "mnli": 0.876953125,
+                "mrpc": 0.7916666666666666,
+                "qqp": 0.8701171875,
+                "rte": 0.7978339350180506,
+                "sst2": 0.9403669724770642,
+                "stsb": 0.7759575708731346
+              },
+              "post_initial_training_target": 0.93994140625,
+              "resources": {
+                "extra_replay_events": 32,
+                "extra_replay_rows": 1024,
+                "peak_cuda_allocated_bytes": null,
+                "stored_tensor_bytes": 0,
+                "wall_seconds": null
+              },
+              "target_private_knockout": 0.68505859375
+            },
+            "sequential_no_maintenance": {
+              "arm": "sequential_no_maintenance",
+              "endpoint_target": 0.86767578125,
+              "forgetting": 0.072265625,
+              "peer_average": 0.7137356798195702,
+              "peer_scores": {
+                "cola": 0.1077683109552469,
+                "mnli": 0.87841796875,
+                "mrpc": 0.7867647058823529,
+                "qqp": 0.87109375,
+                "rte": 0.6173285198555957,
+                "sst2": 0.9529816513761468,
+                "stsb": 0.7817948519176486
+              },
+              "post_initial_training_target": 0.93994140625,
+              "resources": {
+                "extra_replay_events": 0,
+                "extra_replay_rows": 0,
+                "peak_cuda_allocated_bytes": null,
+                "stored_tensor_bytes": 0,
+                "wall_seconds": null
+              },
+              "target_private_knockout": 0.79638671875
+            }
+          }
+        }
+      }
+    },
+    "tweeteval_emotion": {
+      "aggregate": {
+        "mean_pfm_minus_derpp_target": -0.014479830960771434,
+        "mean_pfm_minus_sequential_target": 0.07186617007110663,
+        "pfm_improves_retention_both_seeds": false,
+        "pfm_minus_derpp_same_sign": false
+      },
+      "seeds": {
+        "42": {
+          "deltas": {
+            "pfm_minus_derpp_peer_delta": 0.004147185566516165,
+            "pfm_minus_derpp_target": 0.011166211602144371,
+            "pfm_minus_sequential_peer_delta": 0.0,
+            "pfm_minus_sequential_target": 0.145654866186125
+          },
+          "integrity": {
+            "der_two_draws": true,
+            "derpp_budget_matched": true,
+            "pfm_kd": true,
+            "pfm_private_isolation": true,
+            "sequential_no_maintenance": true
+          },
+          "points": {
+            "derpp_budget_matched": {
+              "endpoint_knockout": 0.6062109493348882,
+              "endpoint_target": 0.7701463603424245,
+              "peer_delta_mean": 0.32109870341665564,
+              "peer_delta_worst": 0.1454308278098999,
+              "resources": {
+                "derpp_events": 16,
+                "extra_backward_calls": 89,
+                "extra_replay_rows": 256,
+                "main_rows": 65536,
+                "main_tokens": 2064232,
+                "maintenance_events": 0,
+                "peak_cuda_allocated_bytes": 40539338240,
+                "train_only_memory_tensor_bytes": 325728,
+                "wall_seconds": 2014.7098335800692
+              }
+            },
+            "pfm_kd": {
+              "endpoint_knockout": 0.5188920395744504,
+              "endpoint_target": 0.7813125719445688,
+              "peer_delta_mean": 0.3252458889831718,
+              "peer_delta_worst": 0.14492443684060452,
+              "resources": {
+                "derpp_events": 0,
+                "extra_backward_calls": 32,
+                "extra_replay_rows": 256,
+                "main_rows": 65536,
+                "main_tokens": 2064232,
+                "maintenance_events": 32,
+                "peak_cuda_allocated_bytes": 40539141632,
+                "train_only_memory_tensor_bytes": 10240,
+                "wall_seconds": 1976.6121450550854
+              }
+            },
+            "sequential_no_maintenance": {
+              "endpoint_knockout": 0.5188920395744504,
+              "endpoint_target": 0.6356577057584438,
+              "peer_delta_mean": 0.3252458889831718,
+              "peer_delta_worst": 0.14492443684060452,
+              "resources": {
+                "derpp_events": 0,
+                "extra_backward_calls": 0,
+                "extra_replay_rows": 0,
+                "main_rows": 65536,
+                "main_tokens": 2064232,
+                "maintenance_events": 0,
+                "peak_cuda_allocated_bytes": 40535733760,
+                "train_only_memory_tensor_bytes": 0,
+                "wall_seconds": 1977.6951209821273
+              }
+            }
+          }
+        },
+        "43": {
+          "deltas": {
+            "pfm_minus_derpp_peer_delta": -0.004694206977932602,
+            "pfm_minus_derpp_target": -0.04012587352368724,
+            "pfm_minus_sequential_peer_delta": 0.0,
+            "pfm_minus_sequential_target": -0.001922526043911743
+          },
+          "integrity": {
+            "der_two_draws": true,
+            "derpp_budget_matched": true,
+            "pfm_kd": true,
+            "pfm_private_isolation": true,
+            "sequential_no_maintenance": true
+          },
+          "points": {
+            "derpp_budget_matched": {
+              "endpoint_knockout": 0.6120916797324816,
+              "endpoint_target": 0.7311430354322511,
+              "peer_delta_mean": 0.25138140468807535,
+              "peer_delta_worst": 0.13560999890939285,
+              "resources": {
+                "derpp_events": 16,
+                "extra_backward_calls": 86,
+                "extra_replay_rows": 256,
+                "main_rows": 65536,
+                "main_tokens": 2064232,
+                "maintenance_events": 0,
+                "peak_cuda_allocated_bytes": 40539338240,
+                "train_only_memory_tensor_bytes": 305992,
+                "wall_seconds": 1899.9732576380484
+              }
+            },
+            "pfm_kd": {
+              "endpoint_knockout": 0.6012603028560475,
+              "endpoint_target": 0.6910171619085639,
+              "peer_delta_mean": 0.24668719771014275,
+              "peer_delta_worst": 0.13283083081582314,
+              "resources": {
+                "derpp_events": 0,
+                "extra_backward_calls": 32,
+                "extra_replay_rows": 256,
+                "main_rows": 65536,
+                "main_tokens": 2064232,
+                "maintenance_events": 32,
+                "peak_cuda_allocated_bytes": 40539141632,
+                "train_only_memory_tensor_bytes": 10240,
+                "wall_seconds": 1867.6106588291004
+              }
+            },
+            "sequential_no_maintenance": {
+              "endpoint_knockout": 0.6012603028560475,
+              "endpoint_target": 0.6929396879524756,
+              "peer_delta_mean": 0.24668719771014275,
+              "peer_delta_worst": 0.13283083081582314,
+              "resources": {
+                "derpp_events": 0,
+                "extra_backward_calls": 0,
+                "extra_replay_rows": 0,
+                "main_rows": 65536,
+                "main_tokens": 2064232,
+                "maintenance_events": 0,
+                "peak_cuda_allocated_bytes": 40535733760,
+                "train_only_memory_tensor_bytes": 0,
+                "wall_seconds": 1865.4538046070375
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "completed"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "method_locked",
+  "experiment": "qnli_private_variants",
+  "paper_role": "same-parent causal decomposition of PFM supervision and maintenance timing",
+  "parent_runner": {
+    "path": "experiments/qnli_locality_controls.py",
+    "sha256_before_factorial_fork": "6651f72fd00f5aeb3d2d495676ad2332524f1f7ecb7ba83225a220b37805455d"
+  },
+  "primary_claim": "Under a fixed private-only write rule, isolate the effects of supervision and placement relative to the main optimizer step.",
+  "shared_protocol": {
+    "model_seeds": [
+      42,
+      43,
+      44
+    ],
+    "data_seed": 42,
+    "initialization": "same-seed post-initial-training QNLI checkpoint",
+    "later_task_stream": "same deterministic QNLI-excluded GLUE stream",
+    "target_memory": "same prespecified 256 QNLI train rows, labels, and initial logits",
+    "maintenance_events": 32,
+    "example_presentations_per_event": 32,
+    "total_example_presentations": 1024,
+    "student_forward_calls_per_event": 4,
+    "backward_calls_per_event": 4,
+    "maintenance_optimizer": "fresh independent AdamW over QNLI-private A/B only",
+    "maintenance_learning_rate": 6e-05,
+    "total_later_task_optimizer_steps": 2048,
+    "evaluation_rows": "same deterministic first 2048 validation rows per GLUE task"
+  },
+  "reference_arm": {
+    "name": "private_kd_ce",
+    "identity": "post-step private 0.5 KL(T=2) plus 0.5 label CE",
+    "source": "unbundled_source_artifact",
+    "retrain": false
+  },
+  "arms": {
+    "post_private_kd": {
+      "objective": "temperature-2 KL only on every replay draw",
+      "timing": "after the corresponding main optimizer step",
+      "optimizer": "independent private AdamW",
+      "updated_parameter_set": "QNLI private LoRA A/B only",
+      "changed_factor_against_reference": "objective"
+    },
+    "post_private_ce": {
+      "objective": "label cross entropy only on every replay draw",
+      "timing": "after the corresponding main optimizer step",
+      "optimizer": "independent private AdamW",
+      "updated_parameter_set": "QNLI private LoRA A/B only",
+      "changed_factor_against_reference": "objective"
+    },
+    "pre_private_kd_ce": {
+      "objective": "0.5 temperature-2 KL plus 0.5 label cross entropy on every replay draw",
+      "timing": "after main gradients are formed but before the corresponding main optimizer step",
+      "optimizer": "independent private AdamW",
+      "updated_parameter_set": "QNLI private LoRA A/B only",
+      "main_gradient_isolation": "snapshot and exact restore before main clipping and optimizer step",
+      "rng_isolation": "exact CPU and CUDA RNG restoration",
+      "changed_factor_against_reference": "timing only"
+    }
+  },
+  "locked_pairwise_inferences": {
+    "post_private_kd_vs_post_private_ce_vs_private_kd_ce": "effect of the private maintenance supervision objective",
+    "pre_private_kd_ce_vs_private_kd_ce": "effect of placement before versus after the main optimizer step under the same objective, rows, private optimizer, and write mask"
+  },
+  "required_outputs": [
+    "target validation accuracy",
+    "target initial-output KL and prediction agreement",
+    "peer task scores and worst-peer regression relative to paired no maintenance",
+    "peer row-level output displacement",
+    "replay row-sequence hash",
+    "main-stream hash",
+    "private maintenance parameter and peer-logit isolation",
+    "pre-step main-gradient and RNG restoration audit",
+    "rows, calls, tokens, wall time, CUDA time, and peak memory"
+  ],
+  "blocked_claims": [
+    "The factorial is not an official DER++ reproduction.",
+    "A difference between the older private DER objective and PFM may not be attributed to one factor.",
+    "The timing comparison does not test endpoint-only post-hoc repair.",
+    "No arm or seed may be selected after observing results."
+  ],
+  "hard_stop": [
+    "checkpoint, main-stream, memory, replay-row-sequence, or evaluation-row mismatch",
+    "maintenance gradient or parameter change outside QNLI-private A/B",
+    "maintenance changes a peer output",
+    "pre-step maintenance fails exact main-gradient or RNG restoration",
+    "paired no-maintenance endpoint cannot be reproduced exactly"
+  ]
+}
