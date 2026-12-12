@@ -12,6 +12,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import shutil
 import sys
 import time
@@ -288,6 +289,14 @@ def named_matched_shared(model):
             f"selected={selected_count} private={private_count}"
         )
     return selected
+
+
+def check_peer_delta(arm, delta):
+    """All arms report finite deltas. Only private or no-op arms require zero."""
+    if arm not in ARMS or not math.isfinite(delta) or delta < 0:
+        raise ValueError(f"Invalid peer probe: {arm}, {delta}")
+    if arm not in {"shared_kd", "shared_label", "matched_shared_kd"} and delta != 0.0:
+        raise RuntimeError(f"Private maintenance changed a peer probe: {delta}")
 
 
 def named_for_arm(model, arm):
@@ -590,18 +599,8 @@ def run_maintenance(
                 "maintenance changed a forbidden parameter: "
                 f"max_abs_delta={max_forbidden}"
             )
-        peer_exact_required = arm not in {
-            "shared_kd", "shared_label", "matched_shared_kd"
-        }
-        if (
-            audit_peer_logits
-            and peer_exact_required
-            and max(peer_probe_deltas.values(), default=0.0) != 0.0
-        ):
-            raise RuntimeError(
-                "private maintenance changed a peer probe: "
-                f"max_abs_delta={max(peer_probe_deltas.values())}"
-            )
+        for delta in peer_probe_deltas.values():
+            check_peer_delta(arm, delta)
     audit = {
         "audit_level": audit_level,
         "parameter_delta_audited": audit_parameters,
@@ -1227,8 +1226,7 @@ def main():
             f"observed={maintenance_peer_probe_tasks} "
             f"expected={sorted(retention.INTERFERENCE_TASKS)}"
         )
-    if maintenance_peer_probe_max_abs_logit_delta != 0.0:
-        raise RuntimeError("maintenance-local peer-probe audit failed")
+    check_peer_delta(args.arm, maintenance_peer_probe_max_abs_logit_delta)
     parity_artifacts = None
     if args.emit_parity_artifacts:
         output_fingerprints = {

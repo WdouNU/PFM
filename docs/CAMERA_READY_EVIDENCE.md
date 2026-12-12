@@ -1,6 +1,6 @@
 # Camera-Ready Evidence Map
 
-The bundled 28-page technical appendix corresponds to the camera-ready working version. Different initializations, budgets, native task metrics, or timing conditions are not pooled.
+The bundled technical appendix accompanies the camera-ready paper. Different initializations, budgets, native task metrics, or timing conditions are not pooled.
 
 | Paper entry | Evidence and implementation |
 | --- | --- |

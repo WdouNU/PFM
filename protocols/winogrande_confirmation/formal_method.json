@@ -1,0 +1,69 @@
+{
+  "status": "method_locked",
+  "method_name": "WinoGrande three-seed private functional maintenance confirmation",
+  "primary_claim": "On a learned WinoGrande target followed by a target-excluded Commonsense stream, train-only functional maintenance of the existing target-private coordinates preserves the complete held-out target function while leaving peer coordinates unchanged.",
+  "backbone": "meta-llama/Llama-2-7b-hf",
+  "target": "winogrande",
+  "model_seeds": [42, 43, 44],
+  "data_seed": 42,
+  "simlora_topology": {
+    "shared_rank": 5,
+    "task_private_rank": 1,
+    "shared_B_experts": 2,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
+    "gamma": 0.75
+  },
+  "stream": {
+    "acquisition_optimizer_steps": 2048,
+    "interference_optimizer_steps": 2048,
+    "target_absent_from_interference": true
+  },
+  "maintenance": {
+    "anchor_rows": 256,
+    "rows_per_event": 8,
+    "interval": 64,
+    "events": 32,
+    "learning_rate": 0.00006,
+    "temperature": 2.0
+  },
+  "target_row_universe": {
+    "name": "locked labeled WinoGrande validation artifact",
+    "rows": 1267,
+    "limit": 0
+  },
+  "peer_row_universe": "fixed first 250 labeled rows per peer task",
+  "same_parent_arms": [
+    "noop_kd",
+    "private_label",
+    "private_kd",
+    "shuffled_private_kd",
+    "matched_shared_kd",
+    "derpp_budget_matched"
+  ],
+  "separate_architecture_tier": ["independent_total_matched"],
+  "post_run_source_competence_correction": {
+    "status": "provenance_correction_not_retroactive_success_rule",
+    "reason": "The original formal aggregate verified source identity but omitted the causal precondition that the target function was learned before retention analysis.",
+    "threshold_provenance": "Imported unchanged from the locked WinoGrande candidate-retention P0 contract.",
+    "post_acquisition_accuracy_min": 0.65,
+    "acquisition_gain_min": 0.05,
+    "train_only_gate_a_accuracy_min": 0.65,
+    "train_only_gate_b_accuracy_min": 0.65,
+    "failed_seed_status": "acquisition_gate_blocked",
+    "remaining_seed_claim": "descriptive_only_not_retroactive_formal_pass"
+  },
+  "success_gate": {
+    "private_kd_minus_noop_positive_all_seeds": true,
+    "mean_private_kd_minus_shuffled": 0.01,
+    "mean_private_kd_minus_derpp_target_floor": -0.005,
+    "peer_condition": "mean private-KD peer score exceeds DER++ or private-KD has exact structural no-harm"
+  },
+  "forbidden_claims": [
+    "static Commonsense improvement",
+    "automatic harmful-drift detection",
+    "retention interpretation for an acquisition-gate-blocked seed",
+    "retroactive three-seed success after excluding a blocked seed",
+    "full-validation confirmation from the old 250-row P0 alone",
+    "same-parent equivalence for Independent LoRA"
+  ]
+}

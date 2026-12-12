@@ -1,0 +1,50 @@
+{
+  "status": "method_locked",
+  "experiment": "winogrande_fresh_seed45_confirmation",
+  "locked_at": "2026-07-23_before_seed45_acquisition",
+  "primary_claim": "Prospectively test whether the WinoGrande repair and PFM-versus-DER++ comparison observed in source-competent seeds 42 and 43 extends to exactly one untouched model seed.",
+  "backbone": "meta-llama/Llama-2-7b-hf",
+  "target": "winogrande",
+  "confirmation_seeds": [42, 43, 45],
+  "fresh_seed": 45,
+  "failed_source_seed_retained_in_report": 44,
+  "data_seed": 42,
+  "protocol_identity": {
+    "parent_topology": "shared rank 5, task-private rank 1, two shared B experts, q/k/v/o, gamma 0.75",
+    "acquisition_optimizer_steps": 2048,
+    "interference_optimizer_steps": 2048,
+    "target_absent_from_interference": true,
+    "anchors": "256 train-only rows, 8 rows every 64 interference steps",
+    "target_evaluation": "all 1267 locked WinoGrande validation rows",
+    "peer_evaluation": "fixed first 250 labeled rows per peer task"
+  },
+  "source_competence_gate": {
+    "post_acquisition_accuracy_min": 0.65,
+    "acquisition_gain_min": 0.05,
+    "train_only_gate_a_accuracy_min": 0.65,
+    "train_only_gate_b_accuracy_min": 0.65,
+    "failure_action": "stop before all maintenance and baseline arms"
+  },
+  "same_parent_arms": [
+    "noop_kd",
+    "private_label",
+    "private_kd",
+    "shuffled_private_kd",
+    "matched_shared_kd",
+    "derpp_budget_matched"
+  ],
+  "separate_architecture_tier": ["independent_total_matched"],
+  "success_gate": {
+    "private_kd_minus_noop_positive_all_confirmation_seeds": true,
+    "mean_private_kd_minus_shuffled_min": 0.01,
+    "mean_private_kd_minus_derpp_target_floor": -0.005,
+    "peer_condition": "mean private-KD peer score exceeds DER++ or private-KD has exact structural no-harm"
+  },
+  "hard_stops": [
+    "No seed-specific hyperparameter change.",
+    "If seed45 fails source competence, stop and report the block.",
+    "Do not launch seed46, seed47, or any later replacement seed.",
+    "Do not omit the seed44 acquisition failure from paper-level provenance.",
+    "Do not call the 42/43/45 aggregate the original preregistered 42/43/44 confirmation."
+  ]
+}

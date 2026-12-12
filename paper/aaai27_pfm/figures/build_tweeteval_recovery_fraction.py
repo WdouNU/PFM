@@ -293,22 +293,27 @@ def draw_figure(harmful: pd.DataFrame, output_prefix: Path) -> None:
         }
     )
 
-    fig, ax = plt.subplots(figsize=(3.35, 2.15))
+    # Keep text at 9 pt while using a compact column-width canvas.
+    fig, ax = plt.subplots(figsize=(3.35, 2.48))
     y_positions = np.arange(len(TASKS))[::-1]
-    offsets = np.linspace(-0.16, 0.16, 6)
 
     for y_position, task in zip(y_positions, TASKS, strict=True):
         rows = harmful[harmful["target"] == task].sort_values(
             ["seed", "mixture"]
         )
-        local_offsets = offsets[: len(rows)]
-        if len(rows) < len(offsets):
-            local_offsets = np.linspace(-0.13, 0.13, len(rows))
         values = 100.0 * rows["recovery_fraction"].to_numpy()
+        # Alternate vertical lanes for neighboring x values; keep scores exact.
+        lanes = np.array([-0.28, 0.0, 0.28, -0.28, 0.0, 0.28])
+        if len(values) == 2:
+            lanes = np.array([-0.15, 0.15])
+        elif len(values) == 4:
+            lanes = np.array([-0.29, 0.19, -0.05, 0.34])
+        local_offsets = np.empty_like(values)
+        local_offsets[np.argsort(values, kind="stable")] = lanes[:len(values)]
         ax.scatter(
             values,
             y_position + local_offsets,
-            s=24,
+            s=13.5,
             marker="o",
             facecolor=REPAIR,
             edgecolor=WHITE,
@@ -318,15 +323,15 @@ def draw_figure(harmful: pd.DataFrame, output_prefix: Path) -> None:
         median = float(np.median(values))
         ax.plot(
             [median, median],
-            [y_position - 0.22, y_position + 0.22],
+            [y_position - 0.36, y_position + 0.36],
             color=INK,
             linewidth=1.35,
             solid_capstyle="round",
-            zorder=5,
+            zorder=3,
         )
 
     overall_median = 100.0 * float(harmful["recovery_fraction"].median())
-    ax.axvline(50.0, color=GRID, linewidth=0.9, linestyle=(0, (3, 2)), zorder=1)
+    ax.axvline(50.0, color="#828C98", linewidth=0.9, linestyle=(0, (3, 2)), zorder=1)
     ax.axvline(100.0, color=MUTED, linewidth=0.9, linestyle=(0, (3, 2)), zorder=1)
     ax.axvline(overall_median, color=REPAIR, linewidth=1.05, zorder=2)
     ax.text(
@@ -341,7 +346,11 @@ def draw_figure(harmful: pd.DataFrame, output_prefix: Path) -> None:
         bbox={"facecolor": WHITE, "edgecolor": "none", "pad": 1.0},
     )
 
-    ax.set_yticks(y_positions, [task.title() for task in TASKS])
+    counts = harmful.groupby("target").size().reindex(TASKS)
+    task_labels = [
+        f"{task.title()} ({int(counts.loc[task])}/6)" for task in TASKS
+    ]
+    ax.set_yticks(y_positions, task_labels)
     ax.set_xlim(0.0, 170.0)
     ax.set_ylim(-0.42, 5.68)
     ax.set_xticks([0, 50, 100, 150], ["0", "50", "100", "150"])
@@ -351,7 +360,7 @@ def draw_figure(harmful: pd.DataFrame, output_prefix: Path) -> None:
     for spine in ax.spines.values():
         spine.set_visible(False)
 
-    fig.subplots_adjust(left=0.265, right=0.985, top=0.91, bottom=0.24)
+    fig.subplots_adjust(left=0.34, right=0.985, top=0.90, bottom=0.26)
     for suffix in ("pdf", "png", "svg"):
         path = output_prefix.with_suffix(f".{suffix}")
         fig.savefig(

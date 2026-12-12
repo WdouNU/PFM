@@ -109,4 +109,9 @@ python tools/build_commonsense_streams.py \
 The eligibility manifest records the source-file hash, tokenizer, cutoff,
 included and excluded row indices, and taskwise counts. The stream plans
 record their source and eligibility hashes and are checked by the WinoGrande
-runner before training.
+runner before training. For WinoGrande, only recognized output labels enter
+the plans. The four label-stratified folds (70/10/10/10) separate fitting,
+two training probes (128 rows each), and the 256-row maintenance sample.
+Rebuild legacy plans that drew anchors from the fitting pool. Under
+COMMONSENSE_EVAL_ROOT each task has a test.json file; the WinoGrande file
+must contain the 1,267 labeled validation rows in the evaluation order.

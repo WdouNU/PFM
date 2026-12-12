@@ -46,9 +46,7 @@ export PYTHONPATH="$ROOT"
   --seed "$SEED" \
   --model "$MODEL" \
   --attn_implementation "$ATTN_IMPLEMENTATION" \
-  --task_residual_routing_scope all_tasks \
-  --routing_correction_contract \
-    protocols/qnli_replay_comparison/protocol.json \
+  --task_residual_routing_scope target_only \
   --smoke
 
 "$PYTHON_BIN" scripts/check_gpu_smoke.py "$PFM_RUN/summary.json"

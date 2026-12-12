@@ -88,8 +88,8 @@ EXPECTED_SHA256 = {
 SEEDS = (42, 43, 44)
 UNIVERSES = (
     ("anchor", "Stored memory"),
-    ("train_cal", "Unseen train*"),
-    ("validation", "Validation*"),
+    ("train_cal", "Unstored train"),
+    ("validation", "Validation"),
 )
 
 MIN_FONT = 9.25
@@ -427,7 +427,8 @@ def add_horizontal_range_marker(
         markeredgewidth=0.65,
         ecolor=color,
         elinewidth=0.9,
-        capsize=1.8,
+        barsabove=True,
+        capsize=2.2,
         capthick=0.9,
         zorder=5,
     )
@@ -462,10 +463,8 @@ def main() -> None:
     ink = "#202734"
     muted = "#68717D"
     grid = "#DCE1E6"
-    initial_training_color = "#5B6673"
     no_color = "#B64F3F"
     pfm_color = "#2F66A5"
-    never_seen = "#F5F6F7"
     white = "#FFFFFF"
 
     plt.rcParams.update(
@@ -485,131 +484,28 @@ def main() -> None:
         }
     )
 
-    # Seven inches maps to the AAAI full text width without LaTeX downscaling.
-    # The compact canvas reduces vertical footprint without shrinking labels.
-    fig = plt.figure(figsize=(7.0, 2.50), facecolor=white)
+    # Generate at final single-column width so LaTeX does not shrink the labels.
+    fig = plt.figure(figsize=(3.25, 1.90), facecolor=white)
     outer = fig.add_gridspec(
         1,
-        2,
-        width_ratios=(0.82, 1.28),
-        wspace=0.26,
-        left=0.075,
-        right=0.985,
-        top=0.69,
-        bottom=0.12,
-    )
-    ax_a = fig.add_subplot(outer[0, 0])
-    b_grid = outer[0, 1].subgridspec(
-        1,
         3,
-        width_ratios=(0.86, 1.0, 1.0),
-        wspace=0.12,
+        width_ratios=(0.68, 1.05, 1.15),
+        wspace=0.13,
+        left=0.015,
+        right=0.965,
+        top=0.66,
+        bottom=0.16,
     )
-    ax_b_labels = fig.add_subplot(b_grid[0, 0])
-    ax_b_kl = fig.add_subplot(b_grid[0, 1])
-    ax_b_agreement = fig.add_subplot(b_grid[0, 2])
-    panel_b_left = ax_b_labels.get_position().x0
-    fig.text(
-        0.075,
-        0.96,
-        "(a) Target performance",
-        ha="left",
-        va="top",
-        fontsize=10.0,
-        fontweight="bold",
-        color=ink,
-    )
-    fig.text(
-        panel_b_left,
-        0.96,
-        "(b) Beyond stored examples",
-        ha="left",
-        va="top",
-        fontsize=10.0,
-        fontweight="bold",
-        color=ink,
-    )
+    ax_b_labels = fig.add_subplot(outer[0, 0])
+    ax_b_kl = fig.add_subplot(outer[0, 1])
+    ax_b_agreement = fig.add_subplot(outer[0, 2])
 
-    # Panel (a): dataset-native task metrics across the three states.
-    stage_keys = ("initial_training", "no_maintenance", "pfm")
-    x_stage = np.arange(3)
-    task_line_colors = {"QNLI": "#496F95", "Emotion": "#8C7058"}
-    for task in ("QNLI", "Emotion"):
-        means = [100.0 * float(utility[task][key]["mean"]) for key in stage_keys]
-        lows = [100.0 * float(utility[task][key]["min"]) for key in stage_keys]
-        highs = [100.0 * float(utility[task][key]["max"]) for key in stage_keys]
-        ax_a.plot(
-            x_stage,
-            means,
-            color=task_line_colors[task],
-            linewidth=1.25,
-            zorder=2,
-        )
-        marker_spec = (
-            (initial_training_color, "D", 5.0),
-            (no_color, "o", 5.2),
-            (pfm_color, "s", 5.2),
-        )
-        for x, value, low, high, (color, marker, size) in zip(
-            x_stage, means, lows, highs, marker_spec
-        ):
-            add_range_marker(
-                ax_a,
-                x,
-                value,
-                low,
-                high,
-                color=color,
-                marker=marker,
-                size=size,
-            )
-    ax_a.set_xlim(-0.18, 2.15)
-    ax_a.set_ylim(60, 100)
-    ax_a.set_xticks(x_stage, ("Initial", "No\nmaintenance", "PFM-KD"))
-    ax_a.set_yticks((60, 70, 80, 90, 100))
-    ax_a.set_ylabel("Score (%)")
-    ax_a.grid(axis="y", color=grid, linewidth=0.65, zorder=0)
-    ax_a.tick_params(axis="both", length=0)
-    for spine in ax_a.spines.values():
-        spine.set_visible(False)
-    task_handles = [
-        plt.Line2D(
-            [0],
-            [0],
-            color=task_line_colors["QNLI"],
-            linewidth=1.4,
-            label="QNLI acc.",
-        ),
-        plt.Line2D(
-            [0],
-            [0],
-            color=task_line_colors["Emotion"],
-            linewidth=1.4,
-            label="Emotion F1",
-        ),
-    ]
-    panel_a_center = 0.5 * (
-        ax_a.get_position().x0 + ax_a.get_position().x1
-    )
-    task_legend = fig.legend(
-        handles=task_handles,
-        loc="center",
-        bbox_to_anchor=(panel_a_center, 0.825),
-        ncol=2,
-        frameon=False,
-        fontsize=MIN_FONT,
-        handlelength=1.25,
-        columnspacing=1.05,
-        borderaxespad=0.0,
-    )
-
-    # Panel (b): direct fidelity measures on stored and unseen Emotion examples.
+    # Direct fidelity measures on stored and unseen Emotion examples.
     y_rows = np.asarray((2, 1, 0), dtype=float)
-    row_labels = ("Stored", "Unseen train", "Validation")
+    row_labels = ("Stored", "Unstored\ntrain", "Validation")
 
     ax_b_labels.set_xlim(0, 1)
     ax_b_labels.set_ylim(-0.55, 2.55)
-    ax_b_labels.axhspan(-0.45, 1.45, color=never_seen, zorder=0)
     row_label_artists = []
     for y, label in zip(y_rows, row_labels):
         row_label_artists.append(
@@ -635,7 +531,6 @@ def main() -> None:
         xticklabels: tuple[str, ...],
         title: str,
     ) -> None:
-        ax.axhspan(-0.45, 1.45, color=never_seen, zorder=0)
         for y, row in zip(y_rows, generalization):
             no_stats = row[no_key]
             pfm_stats = row[pfm_key]
@@ -656,7 +551,7 @@ def main() -> None:
                 float(no_stats["max"]),
                 color=no_color,
                 marker="o",
-                size=5.4,
+                size=3.1,
             )
             add_horizontal_range_marker(
                 ax,
@@ -666,7 +561,7 @@ def main() -> None:
                 float(pfm_stats["max"]),
                 color=pfm_color,
                 marker="s",
-                size=5.4,
+                size=3.1,
             )
         ax.set_xlim(*xlim)
         ax.set_ylim(-0.55, 2.55)
@@ -685,14 +580,14 @@ def main() -> None:
         "pfm_kl",
         xlim=(0, 1.38),
         xticks=(0, 0.6, 1.2),
-        xticklabels=("0", ".6", "1.2"),
+        xticklabels=("0", "0.6", "1.2"),
         title="KL ↓",
     )
     draw_fidelity_axis(
         ax_b_agreement,
         "no_maintenance_agreement",
         "pfm_agreement",
-        xlim=(0.68, 1.03),
+        xlim=(0.68, 1.06),
         xticks=(0.7, 0.85, 1.0),
         xticklabels=("70", "85", "100%"),
         title="Agreement ↑",
@@ -706,7 +601,7 @@ def main() -> None:
             markerfacecolor=no_color,
             markeredgecolor=white,
             linewidth=1.1,
-            markersize=5.4,
+            markersize=4.4,
             label="No maintenance",
         ),
         plt.Line2D(
@@ -717,17 +612,14 @@ def main() -> None:
             markerfacecolor=pfm_color,
             markeredgecolor=white,
             linewidth=1.1,
-            markersize=5.4,
+            markersize=4.4,
             label="PFM-KD",
         ),
     ]
-    panel_b_center = 0.5 * (
-        ax_b_labels.get_position().x0 + ax_b_agreement.get_position().x1
-    )
     maintenance_legend = fig.legend(
         handles=legend_handles,
-        loc="center",
-        bbox_to_anchor=(panel_b_center, 0.825),
+        loc="upper center",
+        bbox_to_anchor=(0.59, 0.91),
         ncol=2,
         frameon=False,
         fontsize=MIN_FONT,
@@ -736,42 +628,26 @@ def main() -> None:
         borderaxespad=0.0,
     )
 
-    # Fail closed if Panel (b)'s labels ever intrude into Panel (a).
+    # Fail closed if labels or the legend leave their assigned regions.
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
-    panel_a_right_px = ax_a.get_position().x1 * fig.bbox.width
     panel_b_left_px = ax_b_labels.get_position().x0 * fig.bbox.width
-    if panel_a_right_px >= panel_b_left_px:
-        raise RuntimeError(
-            "Panel boundary collision: "
-            f"Panel (a) ends at {panel_a_right_px:.2f}px and "
-            f"Panel (b) begins at {panel_b_left_px:.2f}px."
-        )
     for artist in row_label_artists:
         bbox = artist.get_window_extent(renderer)
         if bbox.x0 < panel_b_left_px - 0.5:
             raise RuntimeError(
-                f"Panel (b) row label {artist.get_text()!r} crosses its "
+                f"Fidelity row label {artist.get_text()!r} crosses its "
                 f"left boundary by {panel_b_left_px - bbox.x0:.2f}px."
             )
-    panel_a_bbox = ax_a.get_window_extent(renderer)
-    task_legend_bbox = task_legend.get_window_extent(renderer)
-    if task_legend_bbox.y0 <= panel_a_bbox.y1:
-        raise RuntimeError("Panel (a) task legend overlaps the plotting area.")
-    if (
-        task_legend_bbox.x0 < 0.055 * fig.bbox.width
-        or task_legend_bbox.x1 >= panel_b_left_px
-    ):
-        raise RuntimeError("Panel (a) task legend leaves the panel boundary.")
     panel_b_plot_top_px = ax_b_agreement.get_position().y1 * fig.bbox.height
     maintenance_legend_bbox = maintenance_legend.get_window_extent(renderer)
     if maintenance_legend_bbox.y0 <= panel_b_plot_top_px:
-        raise RuntimeError("Panel (b) maintenance legend overlaps the plotting area.")
+        raise RuntimeError("Maintenance legend overlaps the plotting area.")
     if (
-        maintenance_legend_bbox.x0 < panel_b_left_px
+        maintenance_legend_bbox.x0 < 0
         or maintenance_legend_bbox.x1 > 0.995 * fig.bbox.width
     ):
-        raise RuntimeError("Panel (b) maintenance legend leaves the panel boundary.")
+        raise RuntimeError("Maintenance legend leaves the figure boundary.")
 
     svg_path = FIGURE_DIR / "function_restoration_main.svg"
     pdf_path = FIGURE_DIR / "function_restoration_main.pdf"

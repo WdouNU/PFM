@@ -1,0 +1,66 @@
+{
+  "status": "method_locked",
+  "experiment": "qnli_pfm_derpp_operating_point_fairness",
+  "scientific_question": "Across an equal, predeclared operating-point budget, what target-retention versus peer-interference trade-off is observed for PFM and a faithful DER++ language port?",
+  "paired_model_seeds": [42, 43, 44],
+  "data_seed": 42,
+  "families": {
+    "pfm": ["pfm_i128_s1", "pfm_i64_s1", "pfm_i32_s1", "pfm_i64_s2"],
+    "derpp": ["derpp_i512_c05", "derpp_i256_c05", "derpp_i128_c05", "derpp_i256_c10"]
+  },
+  "frequency_row_pairs": [
+    ["pfm_i128_s1", "derpp_i512_c05", 512],
+    ["pfm_i64_s1", "derpp_i256_c05", 1024],
+    ["pfm_i32_s1", "derpp_i128_c05", 2048]
+  ],
+  "replay_row_definition": "one old-example row processed by one auxiliary forward/backward objective; DER++ makes independent logit and label draws, so each event contributes two replay batches",
+  "search_parity": {
+    "candidate_count_per_family": 4,
+    "selection": "none; report every operating point",
+    "post_hoc_rescue": false,
+    "heldout_endpoint_used_for_tuning": false
+  },
+  "execution_scope": {
+    "start": "same pretrained initialization after model/data construction",
+    "pfm": "reproduce acquisition, build train-only anchors, run peer overwrite plus private maintenance",
+    "derpp": "run acquisition and peer overwrite with online DER++ replay",
+    "saved_pfm_parent_role": "parity reference only; not loaded in fairness mode",
+    "end": "final target and seven-peer evaluation"
+  },
+  "required_resource_fields": [
+    "replay_rows",
+    "aux_forward_calls",
+    "aux_backward_calls",
+    "total_forward_calls",
+    "total_backward_calls",
+    "main_forward_tokens",
+    "main_backward_tokens",
+    "aux_forward_tokens",
+    "aux_backward_tokens",
+    "total_forward_tokens",
+    "total_backward_tokens",
+    "additional_optimizer_steps",
+    "optimizer_steps_with_auxiliary_gradient",
+    "trainable_parameters",
+    "deployment_parameters",
+    "additional_optimizer_state_bytes",
+    "optimizer_state_bytes",
+    "buffer_or_anchor_tensor_bytes",
+    "wall_seconds",
+    "cuda_milliseconds",
+    "peak_gpu_allocated_bytes",
+    "estimated_auxiliary_flops",
+    "estimated_total_flops"
+  ],
+  "primary_plot": {
+    "x": "peer score delta from the same seed-specific no-maintenance endpoint",
+    "y": "target retention",
+    "uncertainty": "paired seed points; matched-pair PFM-minus-DER++ bootstrap intervals reported separately",
+    "wording": "retention-interference operating-point curve"
+  },
+  "blocked_wording": [
+    "official DER++ benchmark reproduction",
+    "universal Pareto dominance",
+    "strict compute matching based only on replay rows"
+  ]
+}

@@ -50,9 +50,9 @@ INK = "#202734"
 MUTED = "#68717D"
 GRID = "#DCE1E6"
 PFM = "#2F66A5"
-ERROR = "#82A2C8"
+ERROR = "#1B3553"
 WHITE = "#FFFFFF"
-MIN_FONT = 9.6
+MIN_FONT = 9.25
 
 
 def sha256(path: Path) -> str:
@@ -184,12 +184,13 @@ def plot_series(
         yerr=errors,
         color=PFM,
         ecolor=ERROR,
-        linewidth=1.7,
-        elinewidth=1.1,
+        linewidth=1.15,
+        elinewidth=0.85,
         capsize=2.8,
         capthick=1.1,
         marker="s",
-        markersize=5.2,
+        barsabove=True,
+        markersize=3.3,
         markerfacecolor=PFM,
         markeredgecolor=WHITE,
         markeredgewidth=0.7,
@@ -251,19 +252,19 @@ def main() -> None:
     x = np.arange(len(MEMORY_SIZES), dtype=float)
     labels = ("16", "64", "256", "1,024")
     figure, axes = plt.subplots(
-        3,
+        2,
         1,
-        figsize=(3.25, 4.25),
+        figsize=(3.25, 2.45),
         facecolor=WHITE,
         sharex=True,
-        gridspec_kw={"hspace": 0.72},
+        gridspec_kw={"hspace": 0.34},
     )
-    figure.subplots_adjust(left=0.205, right=0.975, top=0.95, bottom=0.11)
+    figure.subplots_adjust(left=0.22, right=0.97, top=0.93, bottom=0.20)
 
     for axis in axes:
         style_axis(axis)
         axis.set_xlim(-0.25, 3.25)
-    axes[-1].set_xticks(x, labels)
+        axis.set_xticks(x, labels)
 
     accuracy_points = 100.0 * accuracy
     accuracy_errors = 100.0 * accuracy_std
@@ -281,19 +282,20 @@ def main() -> None:
         accuracy_errors,
         value_format="{:.2f}",
         label_offset=0.06,
-        label_offsets=(0.10, 0.10, -0.12, -0.12),
+        label_offsets=(0.18, 0.18, -0.28, -0.28),
     )
     axes[0].text(
-        3.18,
-        100.0 * initial_training + 0.10,
+        0.98,
+        100.0 * initial_training + 0.22,
         f"Initial {100.0 * initial_training:.2f}",
         ha="right",
         va="bottom",
         fontsize=MIN_FONT,
         color=MUTED,
+        transform=axes[0].get_yaxis_transform(),
         bbox={"facecolor": WHITE, "edgecolor": "none", "pad": 0.2},
     )
-    axes[0].set_ylim(90.4, 94.65)
+    axes[0].set_ylim(90.4, 94.90)
     axes[0].set_yticks((91, 92, 93, 94))
     axes[0].set_ylabel("Accuracy (%)", fontsize=MIN_FONT)
     axes[0].set_title(
@@ -301,7 +303,7 @@ def main() -> None:
         loc="left",
         fontsize=10.0,
         fontweight=600,
-        pad=8,
+        pad=3,
     )
 
     plot_series(
@@ -310,9 +312,9 @@ def main() -> None:
         validation_kl,
         validation_kl_std,
         value_format="{:.3f}",
-        label_offset=0.0012,
+        label_offset=0.0040,
     )
-    axes[1].set_ylim(0.0, 0.074)
+    axes[1].set_ylim(0.0, 0.080)
     axes[1].set_yticks((0.00, 0.02, 0.04, 0.06))
     axes[1].set_ylabel("KL divergence", fontsize=MIN_FONT)
     axes[1].set_title(
@@ -320,28 +322,7 @@ def main() -> None:
         loc="left",
         fontsize=10.0,
         fontweight=600,
-        pad=8,
-    )
-
-    agreement_points = 100.0 * agreement
-    agreement_errors = 100.0 * agreement_std
-    plot_series(
-        axes[2],
-        x,
-        agreement_points,
-        agreement_errors,
-        value_format="{:.2f}",
-        label_offset=0.12,
-    )
-    axes[2].set_ylim(90.5, 99.0)
-    axes[2].set_yticks((92, 94, 96, 98))
-    axes[2].set_ylabel("Agreement (%)", fontsize=MIN_FONT)
-    axes[2].set_title(
-        "(c) Top-1 agreement",
-        loc="left",
-        fontsize=10.0,
-        fontweight=600,
-        pad=8,
+        pad=3,
     )
 
     figure.supxlabel(

@@ -20,12 +20,15 @@ The aggregate results and quantitative figures can then be checked without a GPU
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-analysis.txt
+pip install -r requirements-training.txt
+pip install pytest matplotlib
 export PYTHONPATH="$PWD"
 bash scripts/run_cpu_checks.sh
 ```
 
-The analysis workflow below was verified with Python 3.11. The training
+For archive checks alone use the lighter analysis environment and
+`python scripts/verify_release.py` as in the README. The full CPU suite also
+imports the training modules. The training
 entry points target Python 3.10; `pyproject.toml` records the supported range.
 
 `rsvg-convert` is additionally required to reproduce the outlined PDF

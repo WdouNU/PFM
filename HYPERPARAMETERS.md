@@ -21,8 +21,10 @@ runs.
 | Attention | FlashAttention-2 | FlashAttention-2 |
 | Maximum sequence length | 256 pair, 128 single | 512 |
 
-The QNLI rank-allocation analysis replaces 4/1 with 2/2 or 1/4 while keeping
-the remaining QNLI settings fixed.
+The QNLI rank-allocation analysis varies both ranks and effective scaling.
+At 2/2 and 1/4 the source no-maintenance comparison enables each task's
+residual; the loaded-parent PFM and Freeze runs enable only QNLI's. These
+are descriptive contrasts, not a single-variable rank intervention.
 
 The supplementary Llama-3.1 check uses
 `meta-llama/Llama-3.1-8B` at revision
@@ -48,7 +50,12 @@ optimization settings below and uses model seeds 42 and 43.
 | Early stopping | none | none | none |
 | Validation-based selection | none | none | none |
 
-QNLI and TweetEval use model seeds 42, 43, and 44 and data seed 42.
+QNLI and the cumulative TweetEval comparisons use model seeds 42, 43, and
+44 and data seed 42. The single-target TweetEval grid instead matches the
+data seed to the model seed. Its two streams share a stratified 70/10/10/10
+split; the 256 maintenance examples cycle through shuffled nonempty classes
+in the final fold without replacement. KD has no gold-label loss, but
+selection uses labels. WinoGrande KD uses gold answer prefixes and positions.
 WinoGrande attempted model seeds 42-45 with data seed 42; the reported
 three-seed aggregate uses 42, 43, and 45 under the prespecified
 initial-training rule documented in the supplement.
@@ -94,7 +101,7 @@ The four prespecified QNLI PFM operating points are:
 | `pfm_i32_s1` | 32 | 1 | 2,048 |
 | `pfm_i64_s2` | 64 | 2 | 2,048 |
 
-All four points are reported; none is selected from validation performance.
+Appendix Table 26 reports the first three row-matched pairs.
 
 The equal-budget timing study separately fixes 32 optimizer updates and 1,024
 stored-example presentations, allocated as 1x32, 4x8, 8x4, or 32x1
@@ -105,8 +112,9 @@ replace the default operating point above.
 
 The QNLI controls in
 `experiments/qnli_locality_controls.py` use the same seed-specific
-post-QNLI checkpoint, subsequent-task batches, 256 stored rows, 2,048
-validation rows, optimizer initialization rule, and 2,048-step horizon.
+post-QNLI checkpoint, subsequent-task batches, 256 stored rows, up to
+2,048 validation rows per task, 2,048
+later-task updates and the same optimizer initialization rule.
 
 | Rule | Stored signal | Timing and exposure | Updated parameters |
 |---|---|---|---|
@@ -119,11 +127,17 @@ Each scheduled PFM event uses one optimizer step. The online DER/DER++ code
 uses the same total later-task horizon and records example presentations, backward
 calls, tokens, optimizer membership, and parameter changes.
 
+## End-to-end operating points (appendix Table 26)
+
+Unlike the loaded-checkpoint controls above, both procedures enable all
+tasks' own residuals. PFM repeats acquisition. DER++ replays a mixed reservoir
+through both stages (32 logit-MSE rows plus 32 task-weighted supervised rows
+per event). Only total auxiliary row presentations are matched, not target
+exposure. The three displayed DER++ points use the first three settings below.
 The four prespecified DER++ points use intervals and replay coefficients
 `(512, 0.5/0.5)`, `(256, 0.5/0.5)`, `(128, 0.5/0.5)`, and
 `(256, 1.0/1.0)`. The first three are row-matched to the first three PFM
-points above at 512, 1,024, and 2,048 replay-example presentations. All points are
-reported rather than selected by validation performance.
+points above at 512, 1,024, and 2,048 replay-example presentations.
 
 ## Isolation and Upper-Resource Comparisons
 

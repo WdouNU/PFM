@@ -10,6 +10,7 @@ export PYTHONPYCACHEPREFIX="${TMPDIR:-/tmp}/pfm-review-test-pycache"
 "$PYTHON_BIN" scripts/materialize_protocols.py
 
 "$PYTHON_BIN" -m pytest -q \
+  tests/test_release_paths.py \
   tests/test_drift_census.py \
   tests/test_qnli_frozen_shared.py \
   tests/test_component_swap.py \

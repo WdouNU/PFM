@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WinoGrande implementation of Private Functional Maintenance (PFM).
 
-The source stage acquires ARC-C/OBQA and writes one adapter parent. Each arm
+The source stage acquires the target and writes one adapter parent. Each arm
 reloads that exact parent, reconstructs train-only teacher anchors, and follows
 the same target-excluded overwrite stream. The private-KD arm implements
 Eq. `pfm`; optimizer membership and pre/post peer probes audit Eq. `locality`.
@@ -202,6 +202,19 @@ def normalize_action_plan(plan: dict, target: str, anchor_rows: int = 256) -> di
         for index in batch["row_indices"]
     }
     anchors = set(normalized["anchor_indices"])
+    if target == "winogrande":
+        split = normalized.get("target_split", {})
+        folds = {name: set(split.get(name, ())) for name in
+                 ("acquisition_fit", "gate_a", "gate_b", "maintenance")}
+        if not all(folds.values()) or len(set.union(*folds.values())) != sum(map(len, folds.values())):
+            raise ValueError("WinoGrande requires four nonempty, disjoint folds; rebuild the plan")
+        if not anchors <= folds["maintenance"] or not initial_training_rows <= folds["acquisition_fit"]:
+            raise ValueError("WinoGrande rows outside reserved folds")
+        for name in ("gate_a", "gate_b"):
+            probe = normalized["gate_probes"][name]
+            if not probe or len(set(probe)) != len(probe) or not set(probe) <= folds[name]:
+                raise ValueError(f"Invalid probe: {name}")
+        normalized["anchor_disjoint_required"] = True
     if len(anchors) != normalized["anchor_rows"]:
         raise RuntimeError("Action anchors must be unique")
     if normalized["anchor_disjoint_required"] and anchors & initial_training_rows:
@@ -589,6 +602,33 @@ def write_prefit_audits(args, output_dir, model, plan, arm, parent_hash, teacher
     return named, masks, effective_count
 
 
+@torch.no_grad()
+def score_gate_probes(model, tokenizer, eval_runtime, plan, rows, target, cutoff):
+    """Score reserved training probes, separately from the validation probe."""
+    set_model_task(model, target)
+    candidates = eval_runtime.candidates_for_task(target)
+    options = SimpleNamespace(adapter="shared_private_lora", cutoff_len=cutoff)
+    was_training = model.training
+    model.eval()
+    results = {}
+    try:
+        for fold, indices in plan["gate_probes"].items():
+            correct = 0
+            for index in indices:
+                item = rows[index]
+                gold = eval_runtime.normalize_answer(target, item.get("answer", item["output"]))
+                scores = eval_runtime.candidate_nll_batch(
+                    model, tokenizer, options, target, item, candidates, "phrase"
+                )
+                if gold not in candidates or any(not n or not math.isfinite(v) for _, v, n in scores):
+                    raise ValueError(f"Invalid forced-choice row: {index}")
+                correct += min(scores, key=lambda s: s[1])[0] == gold
+            results[fold] = {"rows": len(indices), "accuracy": correct / len(indices)}
+    finally:
+        model.train(was_training)
+    return results
+
+
 def run_source(args, plan, rows, train_runtime, eval_runtime, tokenizer, device, output_dir):
     model = build_model(args, train_runtime, tokenizer, device)
     cache = TokenCache(rows, tokenizer, train_runtime, args.cutoff_len)
@@ -626,6 +666,12 @@ def run_source(args, plan, rows, train_runtime, eval_runtime, tokenizer, device,
         "plan_sha256": file_sha256(args.plan),
         "initial_training_stream_sha256": plan["initial_training_stream_sha256"],
     }
+    if args.target == "winogrande":
+        if initial["rows"] != 250 or post_initial_training["rows"] != 250:
+            raise ValueError("WinoGrande acquisition requires the 250-row validation probe")
+        summary["train_only_source_gate"] = score_gate_probes(
+            model, tokenizer, eval_runtime, plan, rows, args.target, args.cutoff_len
+        )
     (output_dir / "source_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 

@@ -7,9 +7,14 @@ import argparse
 import hashlib
 import json
 import random
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pfm.commonsense_split import (
+    VALID_OUTPUTS, normalized_label, stratified_global_four_way_split, stratified_probe,
+)
 
 TASKS = (
     "boolq",
@@ -107,21 +112,32 @@ def build_plan(
     target_id = TASK_TO_ID[target]
     by_task: dict[int, list[int]] = defaultdict(list)
     selected_indices = range(len(rows)) if eligible_indices is None else eligible_indices
+    census = target == "winogrande"
+    if len(set(selected_indices)) != len(selected_indices):
+        raise ValueError("Duplicate eligibility index")
     for index in selected_indices:
         if not 0 <= index < len(rows):
             raise RuntimeError(f"Eligibility index out of bounds: {index}")
         row = rows[index]
+        if census and normalized_label(row["output"]) not in VALID_OUTPUTS[TASKS[int(row["task_id"])]]:
+            continue
         by_task[int(row["task_id"])].append(index)
     target_indices = by_task[target_id]
-    if anchor_rows > len(target_indices):
-        raise RuntimeError(f"anchor_rows={anchor_rows} exceeds target rows={len(target_indices)}")
-
-    anchor_rng = random.Random(stable_seed(data_seed, target, "anchor"))
-    anchor_indices = sorted(anchor_rng.sample(target_indices, anchor_rows))
+    if census:
+        split, manifest = stratified_global_four_way_split(rows, target_indices, data_seed)
+        target_indices = split["acquisition_fit"]
+        maintenance_pool = split["maintenance"]
+    else:
+        maintenance_pool = target_indices
+    if not 0 < anchor_rows <= len(maintenance_pool):
+        raise ValueError("Insufficient maintenance rows for requested memory")
+    anchor_key = "pfm_action_anchor" if census else "anchor"
+    anchor_rng = random.Random(stable_seed(data_seed, target, anchor_key))
+    anchor_indices = sorted(anchor_rng.sample(maintenance_pool, anchor_rows))
     initial_training_draws = cycle_draw(
         target_indices,
         initial_training_steps * batch_size,
-        stable_seed(data_seed, target, "initial_training"),
+        stable_seed(data_seed, target, "census_acquisition" if census else "initial_training"),
     )
     initial_training_batches = [
         {
@@ -136,7 +152,7 @@ def build_plan(
         target_id,
         interference_steps,
         batch_size,
-        stable_seed(data_seed, target, "interference"),
+        stable_seed(data_seed, target, "census_interference" if census else "interference"),
     )
     if any(batch["task_id"] == target_id for batch in interference_batches):
         raise RuntimeError("Target task leaked into interference stream")
@@ -162,6 +178,16 @@ def build_plan(
             TASKS[task]: interference_counts[task] for task in sorted(interference_counts)
         },
     }
+    if census:
+        plan.update(
+            target_split=split, target_split_manifest=manifest,
+            anchor_source="census_target_split.maintenance",
+            anchor_disjoint_required=True,
+            gate_probes={
+                fold: stratified_probe(rows, split[fold], 128, stable_seed(data_seed, target, fold, "probe"))
+                for fold in ("gate_a", "gate_b")
+            },
+        )
     plan["anchor_indices_sha256"] = sha_json(anchor_indices)
     plan["initial_training_stream_sha256"] = sha_json(initial_training_batches)
     plan["interference_stream_sha256"] = sha_json(interference_batches)

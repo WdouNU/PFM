@@ -219,7 +219,7 @@ def build_model(args, tokenizer, device):
     ).to(device).to(torch.bfloat16)
     retention.base.configure_shared_private_trainable_params(
         model=model,
-        sim_modules=sim_modules,
+        shared_private_modules=sim_modules,
         train_task=True,
         train_shared=True,
         train_mixing=True,

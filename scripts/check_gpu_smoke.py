@@ -21,6 +21,7 @@ def main() -> None:
         "completed": payload.get("status") == "completed",
         "smoke_mode": payload.get("smoke") is True,
         "private_kd_arm": payload.get("arm") == "private_kd",
+        "main_profile": payload.get("task_residual_routing_scope") == "target_only",
         "same_seed_parent": integrity.get("same_seed_parent") is True,
         "optimizer_membership": maintenance.get(
             "all_update_optimizer_membership_exact"

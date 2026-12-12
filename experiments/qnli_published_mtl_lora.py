@@ -136,7 +136,7 @@ def _optimizer_and_scheduler(model, lr: float, optimizer_steps: int):
 def _configure_faithful_trainable(model, sim_modules: Iterable[FaithfulMTLLoRALinear]):
     retention.base.configure_shared_private_trainable_params(
         model=model,
-        sim_modules=list(sim_modules),
+        shared_private_modules=list(sim_modules),
         train_task=False,
         train_shared=True,
         train_mixing=True,

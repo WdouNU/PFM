@@ -71,15 +71,43 @@ python experiments/qnli_pfm.py \
   --output_dir "$OUTPUT_ROOT/qnli/pfm/seed${SEED}_${ARM}" \
   --seed "$SEED" \
   --model "$MODEL" \
-  --task_residual_routing_scope all_tasks \
-  --routing_correction_contract \
-    protocols/qnli_replay_comparison/protocol.json
+  --task_residual_routing_scope target_only
 ```
 
 Repeat both stages for seeds 42, 43, and 44. The principal PFM runner accepts
 `no_maintenance`, `private_label`, `private_kd`, and `shuffled_private_kd` for the
 no-maintenance, label-only, output-distillation, and shuffled-output
-conditions. `HYPERPARAMETERS.md` records the formal defaults.
+conditions. For Tables 1 and 2, only QNLI's residual is enabled in the
+later stream: use `no_maintenance` from this runner, not the source run's
+endpoint. The source stage enables each task's residual. Compare
+`private_kd` with `matched_shared_kd` here for Table 2(a); this updates
+a count-matched subset of shared A, not all PEFT weights. The Freeze
+control in `qnli_frozen_shared.py` freezes the shared factors and router.
+
+### End-to-end replay (appendix Table 26 only)
+
+Use the source as a reference, not as a loaded acquisition endpoint.
+For the 1,024-presentation pair (repeat for each seed):
+
+```bash
+P=protocols/qnli_replay_comparison
+python experiments/qnli_pfm.py --arm private_kd --model "$MODEL" --seed "$SEED" \
+  --source_root "$QNLI_SOURCE_ROOT" --source_run_dir "$QNLI_SOURCE_RUN" \
+  --post_initial_training_checkpoint "$QNLI_SOURCE_RUN/post_initial_training_full_trainable.pt" \
+  --task_residual_routing_scope all_tasks --routing_correction_contract "$P/protocol.json" \
+  --method_contract "$P/method.json" --baseline_contract "$P/baseline.json" \
+  --operating_point pfm_i64_s1 --output_dir "$OUTPUT_ROOT/fair/$SEED/pfm_i64_s1"
+python experiments/qnli_derpp.py --arm derpp_budget_matched --model "$MODEL" --seed "$SEED" \
+  --reference_source_dir "$QNLI_SOURCE_RUN" --method_contract "$P/method.json" \
+  --baseline_contract "$P/baseline.json" --operating_point derpp_i256_c05 \
+  --output_dir "$OUTPUT_ROOT/fair/$SEED/derpp_i256_c05"
+```
+
+Use the other two `ROW_MATCHED_PAIRS` in `pfm/replay_accounting.py` for
+512 and 2,048. Change both output paths and both operating points. These
+are auxiliary row counts, not matched QNLI exposure: the DER++ reservoir
+spans tasks and both stages. The method file maps the archived PMT point
+prefix to the public PFM names.
 
 ### Same-Checkpoint Parameter-Set Comparisons
 
@@ -100,9 +128,7 @@ python experiments/qnli_locality_controls.py \
     "$OUTPUT_ROOT/qnli/${RUN_GROUP}/formal_seed${SEED}_${ARM}" \
   --seed "$SEED" \
   --model "$MODEL" \
-  --task_residual_routing_scope all_tasks \
-  --routing_correction_contract \
-    protocols/qnli_replay_comparison/protocol.json
+  --task_residual_routing_scope target_only
 ```
 
 The table comparisons use the paired conditions `private_kd`/`all_peft_kd`,
@@ -169,10 +195,12 @@ python experiments/tweeteval_all_target_drift_census.py \
   --audit_manifest "$TWEETEVAL_MANIFEST" \
   --target_task emotion \
   --seed 42 \
-  --output_dir "$OUTPUT_ROOT/tweeteval/census/emotion_seed42"
+  --model "$MODEL" \
+  --output_dir "$OUTPUT_ROOT/tweeteval/census/runs/emotion/seed42"
 ```
 
-Repeat for the six targets and seeds 42, 43, and 44, preserving all 36
+Use `runs/<target>/seed<seed>` for each run. Leave `--data_seed` unset:
+it follows the model seed. Repeat for all six targets and seeds 42-44, preserving all 36
 combinations. Aggregate the complete population with:
 
 ```bash
@@ -246,7 +274,12 @@ For each seed, first acquire the target adapter:
 ```bash
 export SEED=42
 export WINO_PLAN="$COMMONSENSE_PLAN_ROOT/winogrande_seed${SEED}.json"
-export WINO_SOURCE="$OUTPUT_ROOT/winogrande/seed${SEED}/source"
+export W="$OUTPUT_ROOT/winogrande/seed${SEED}"
+export WINO_SOURCE="$W/source"
+P=protocols/winogrande_confirmation
+profile=formal
+if [ "$SEED" = 45 ]; then profile=seed45_confirmation; fi
+contracts=(--method-contract "$P/${profile}_method.json" --baseline-contract "$P/${profile}_baseline.json")
 
 python experiments/winogrande_pfm.py \
   --stage source \
@@ -258,7 +291,8 @@ python experiments/winogrande_pfm.py \
   --runtime-repo runtime \
   --eligibility-manifest "$COMMONSENSE_ELIGIBILITY" \
   --base-model "$MODEL" \
-  --output-dir "$WINO_SOURCE"
+  "${contracts[@]}" --output-dir "$WINO_SOURCE"
+python tools/check_winogrande_source_gate.py --source-summary "$WINO_SOURCE/source_summary.json"
 ```
 
 Then reload that exact starting checkpoint for one maintenance condition:
@@ -278,17 +312,45 @@ python experiments/winogrande_pfm.py \
   --base-model "$MODEL" \
   --parent "$WINO_SOURCE/post_initial_training_adapter.pt" \
   --source-summary "$WINO_SOURCE/source_summary.json" \
-  --output-dir "$OUTPUT_ROOT/winogrande/seed${SEED}/${ARM}"
+  "${contracts[@]}" --output-dir "$W/$ARM"
 ```
 
-Repeat the declared conditions and attempted seeds. The qualification rule and
-replacement seed are encoded in the protocol files. DER++ and Independent LoRA use
-`experiments/winogrande_derpp.py` and
-`experiments/winogrande_independent_lora.py`, respectively. The complete
-seed directory layout expected by the formal table aggregator is implemented
-and checked in `tools/aggregate_winogrande.py`; inspect its `--help`
-before aggregation rather than combining the separately trained systems as
-same-checkpoint arms.
+Run under Bash. The 250-row acquisition probe and two training probes
+determine eligibility; a failed gate exits 42. Retain all attempts, including
+seed 44 (ineligible in the archived study). Never replace a failing seed 45.
+For the confirmation, run the five `SOURCE_ARMS` in `pfm/winogrande_protocol.py`
+for eligible seeds 42, 43 and 45. The archived contracts call
+`no_maintenance` by its earlier name `noop_kd`. Do not report the arm's
+250-row diagnostics as final scores. Re-evaluate saved endpoints on 1,267
+validation rows and 250 rows per peer, then run the two baselines:
+
+```bash
+common=(--seed "$SEED" --runtime-repo runtime --eval-root "$COMMONSENSE_EVAL_ROOT" --base-model "$MODEL" "${contracts[@]}")
+python experiments/winogrande_full_validation_eval.py "${common[@]}" \
+  --seed-root "$W" --acquisition-source-summary "$WINO_SOURCE/source_summary.json" --output-dir "$W/full_eval"
+stream=(--plan "$WINO_PLAN" --data "$COMMONSENSE_JSON" --eligibility-manifest "$COMMONSENSE_ELIGIBILITY")
+parent="$WINO_SOURCE/post_initial_training_adapter.pt"
+python experiments/winogrande_derpp.py "${common[@]}" "${stream[@]}" --parent "$parent" \
+  --source-summary "$WINO_SOURCE/source_summary.json" --output-dir "$W/derpp_budget_matched"
+python experiments/winogrande_independent_lora.py "${common[@]}" "${stream[@]}" \
+  --source-parent "$parent" --output-dir "$W/independent_total_matched"
+```
+
+The replay control is post-step token KD + CE, not online logit MSE.
+Independent trains separately. After all three confirmation groups:
+
+```bash
+args=()
+for s in 42 43 45; do
+  w="$OUTPUT_ROOT/winogrande/seed$s"
+  args+=("--seed$s" "$w" "--source$s" "$w/source/source_summary.json")
+done
+python tools/aggregate_winogrande_seed45_confirmation.py "${args[@]}" \
+  --output "$OUTPUT_ROOT/winogrande/confirmation.json"
+```
+
+`tools/aggregate_winogrande.py` retains the original 42/43/44 analysis,
+not the passing-seed mean. A missing or ineligible seed is not a success.
 
 ## Analysis and Unit Tests
 

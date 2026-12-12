@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Same-parent, compute-matched DER++ control for WinoGrande PFM."""
+"""Same-parent, presentation-matched token KD + CE replay for WinoGrande."""
 
 from __future__ import annotations
 

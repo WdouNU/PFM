@@ -1,0 +1,33 @@
+{
+  "status": "baseline_locked",
+  "target": "QNLI",
+  "stream": "2048-step QNLI acquisition followed by 2048-step seven-peer overwrite",
+  "row_universe": "official GLUE train streams and deterministic first 2048 validation rows per task",
+  "parent_topology": "Llama-2-7B SimLoRA shared4/task1/B2/gamma0.75/qkvo",
+  "derpp_identity": {
+    "official_repository": "https://github.com/aimagelab/mammoth",
+    "audited_commit": "e75a491c69fd729edeb01431afb753d9157d9a81",
+    "source_files": ["models/derpp.py", "utils/buffer.py"],
+    "local_runner": "experiments/qnli_derpp.py",
+    "provenance_status": "analysis_only",
+    "local_status": "clean-room formula-faithful language/PEFT port",
+    "allowed_claim": "local end-to-end algorithm comparison under the locked QNLI stream",
+    "blocked_claim": "official benchmark reproduction"
+  },
+  "no_maintenance_identity": {
+    "source_artifact_template": "<seed_source>/retention_results.json",
+    "prediction_field": "interference.<final_step>.active_accuracy",
+    "target_column": "GLUE task label",
+    "tasks": ["qnli", "cola", "mnli", "mrpc", "qqp", "rte", "sst2", "stsb"],
+    "split_policy": "official GLUE train/validation splits with deterministic first-2048 validation cap",
+    "aggregation_policy": "QNLI accuracy and seven-peer paper_average",
+    "metric_definition": "target retention and peer endpoint score",
+    "provenance_status": "locked_reproduced",
+    "allowed_claim": "same-seed local no-maintenance reference after stream/hash parity"
+  },
+  "comparison_tiers": {
+    "same_parent_repair_location": "PFM versus existing matched-shared maintenance controls from an identical acquired checkpoint",
+    "end_to_end_algorithm": "PFM pipeline versus DER++ from identical pretrained initialization with identical seed-specific main streams"
+  },
+  "provenance_rule": "The two tiers must never be merged into one causal leaderboard."
+}

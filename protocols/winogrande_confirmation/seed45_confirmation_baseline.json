@@ -1,0 +1,23 @@
+{
+  "status": "baseline_locked",
+  "experiment": "winogrande_fresh_seed45_confirmation",
+  "same_parent_comparison": {
+    "baseline": "DER++ budget-matched language port",
+    "parent": "same seed45 post-acquisition SimLoRA checkpoint",
+    "stream": "same seed45 target-excluded 2048-step Commonsense stream",
+    "storage": "same 256 train-only rows with labels and acquisition logits",
+    "events": "32 replay or maintenance events with 8 rows each",
+    "target_rows": "all 1267 locked WinoGrande validation rows",
+    "peer_rows": "fixed first 250 labeled rows for each of seven peer tasks",
+    "allowed_claim": "same-parent seed45 and prospective 42/43/45 comparison",
+    "blocked_claim": "official Mammoth reproduction or universal DER++ superiority"
+  },
+  "historical_sources": {
+    "seed42": "reuse provenance-complete formal P1 artifacts",
+    "seed43": "reuse provenance-complete formal P1 artifacts",
+    "seed44": "acquisition_gate_blocked and retained in provenance",
+    "seed45": "new untouched source and all arms"
+  },
+  "aggregation_policy": "paired seed means over source-competent seeds 42, 43, and prospectively locked seed45; no per-seed method selection",
+  "stop_rule": "seed45 acquisition failure blocks the extension and authorizes no later replacement seed"
+}

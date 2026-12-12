@@ -1,0 +1,32 @@
+{
+  "status": "baseline_locked",
+  "experiment": "winogrande_formal_confirmation_p1",
+  "same_parent_tier": {
+    "parent": "same seed-specific post-acquisition SimLoRA checkpoint",
+    "stream": "same target-excluded 2048-step peer stream",
+    "target_evaluation": "all 1267 locked labeled WinoGrande validation rows",
+    "peer_evaluation": "fixed first 250 labeled rows for each of seven peer tasks",
+    "storage": "256 train-only rows with labels and acquisition logits",
+    "compute": "32 replay/maintenance events, 8 rows per event",
+    "derpp_semantics": "DER++ label plus logit replay updating all active adapter coordinates"
+  },
+  "end_to_end_tier": {
+    "baseline": "Frozen Independent Task LoRA",
+    "parent": "same pretrained backbone, not the mature SimLoRA checkpoint",
+    "stream": "same acquisition and interference row sequences",
+    "budget": "total adapter parameter storage within 5 percent of SimLoRA",
+    "interpretation": "isolation and storage/transfer upper bound"
+  },
+  "provenance_rule": "Same-parent and end-to-end rows must be displayed in separate table sections.",
+  "old_p0_rule": "The old first-250-row results are candidate-tier only and cannot substitute for full validation confirmation.",
+  "source_competence_rule": {
+    "provenance": "Thresholds imported unchanged from the earlier locked candidate P0.",
+    "requirements": {
+      "post_acquisition_accuracy_min": 0.65,
+      "acquisition_gain_min": 0.05,
+      "both_train_only_fold_accuracy_min": 0.65
+    },
+    "failure_interpretation": "acquisition_gate_blocked; exclude from retention aggregation",
+    "no_retroactive_promotion": true
+  }
+}
